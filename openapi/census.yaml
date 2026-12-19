@@ -1,0 +1,218 @@
+openapi: 3.0.3
+info:
+  title: Blackclaw Census SDK
+  version: 0.1.0
+  description: |
+    Community-maintained JSON contract for the public Daybreak Census API.
+    Daybreak determines the available collections, fields and data for each game.
+externalDocs:
+  description: Daybreak Census API documentation and usage policy
+  url: https://census.daybreakgames.com/
+servers:
+  - url: https://census.daybreakgames.com
+tags:
+  - name: Census
+    description: Discover and query Census game data.
+paths:
+  /s:{serviceId}/get/{namespace}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/Namespace'
+    get:
+      tags: [Census]
+      operationId: listCollections
+      summary: Discover available collections
+      responses:
+        '200':
+          description: Collection inventory or a Census error message.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionInventory'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/get/{namespace}/{collection}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/Namespace'
+      - $ref: '#/components/parameters/Collection'
+    get:
+      tags: [Census]
+      operationId: getRecords
+      summary: Get matching records from a collection
+      description: |
+        Read the results from the collection-specific list, such as achievement_list.
+        Census can return an error message in an HTTP 200 response.
+      parameters:
+        - $ref: '#/components/parameters/Filters'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Start'
+        - $ref: '#/components/parameters/Show'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Language'
+      responses:
+        '200':
+          description: Collection-specific list, result metadata or a Census error.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                achievement_list:
+                  - id: 123
+                    name: Example achievement
+                returned: 1
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/count/{namespace}/{collection}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/Namespace'
+      - $ref: '#/components/parameters/Collection'
+    get:
+      tags: [Census]
+      operationId: countRecords
+      summary: Count records matching a query
+      description: Count availability depends on the collection.
+      parameters:
+        - $ref: '#/components/parameters/Filters'
+      responses:
+        '200':
+          description: Count result or a Census error message.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecordCount'
+        default:
+          $ref: '#/components/responses/HttpError'
+components:
+  parameters:
+    ServiceId:
+      name: serviceId
+      in: path
+      required: true
+      description: "Daybreak service ID without the s: prefix. Use example for casual testing."
+      schema:
+        type: string
+        minLength: 1
+      example: example
+    Namespace:
+      name: namespace
+      in: path
+      required: true
+      description: |
+        EverQuest II uses eq2. PlanetSide 2 uses ps2:v2 (PC), ps2ps4us:v2 (US PlayStation),
+        or ps2ps4eu:v2 (EU PlayStation). DC Universe Online uses dcuo:v1.
+        Magic: The Gathering Online uses mtgo:v1. The unversioned aliases follow
+        Daybreak's current default version.
+      schema:
+        type: string
+        enum: [eq2, 'ps2:v2', 'ps2ps4us:v2', 'ps2ps4eu:v2', 'dcuo:v1', 'mtgo:v1', ps2, ps2ps4us, ps2ps4eu, dcuo, mtgo]
+      example: eq2
+    Collection:
+      name: collection
+      in: path
+      required: true
+      description: A collection name returned by listCollections for this namespace.
+      schema:
+        type: string
+        minLength: 1
+      example: achievement
+    Filters:
+      name: filters
+      in: query
+      description: Collection-specific field names and string values, serialized as individual query parameters.
+      style: form
+      explode: true
+      schema:
+        type: object
+        additionalProperties:
+          type: string
+      example:
+        name: Example achievement
+    Limit:
+      name: c:limit
+      in: query
+      description: Maximum number of records to return.
+      schema:
+        type: integer
+        minimum: 1
+    Start:
+      name: c:start
+      in: query
+      description: Zero-based offset into the matching records.
+      schema:
+        type: integer
+        minimum: 0
+    Show:
+      name: c:show
+      in: query
+      description: Comma-separated fields to include in the response.
+      schema:
+        type: string
+    Sort:
+      name: c:sort
+      in: query
+      description: Comma-separated field and direction pairs using 1 for ascending and -1 for descending.
+      schema:
+        type: string
+    Language:
+      name: c:lang
+      in: query
+      description: Language code for localized fields where the product supports it.
+      schema:
+        type: string
+  responses:
+    HttpError:
+      description: HTTP error from Daybreak Census or its network infrastructure. The body can vary.
+  schemas:
+    CollectionInventory:
+      type: object
+      properties:
+        datatype_list:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionInfo'
+        returned:
+          type: integer
+        error:
+          type: string
+        errorCode:
+          type: string
+        errorMessage:
+          type: string
+    CollectionInfo:
+      type: object
+      description: |
+        Inventory metadata varies by namespace. Counts and hidden flags can
+        differ in JSON type, and fields such as indexes can be omitted.
+      required: [name]
+      properties:
+        name:
+          type: string
+        count: {}
+        hidden: {}
+        resolve_list:
+          type: array
+          items:
+            type: string
+        indexes:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+    RecordCount:
+      type: object
+      properties:
+        count:
+          type: integer
+          format: int64
+          description: Match count, or a negative sentinel when Census cannot provide a count.
+        error:
+          type: string
+        errorCode:
+          type: string
+        errorMessage:
+          type: string

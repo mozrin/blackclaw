@@ -1,0 +1,13 @@
+generatorName: dart-dio
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/dart-dio
+gitUserId: mozrin
+gitRepoId: blackclaw
+additionalProperties:
+  pubName: blackclaw_census
+  pubVersion: 0.1.0
+  pubDescription: Direct Daybreak Census client for Dart and Dio.
+  pubHomepage: https://github.com/mozrin/blackclaw
+  serializationLibrary: json_serializable
+  useEnumExtension: true
+  hideGenerationTimestamp: true

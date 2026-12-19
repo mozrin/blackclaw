@@ -1,0 +1,12 @@
+generatorName: typescript-axios
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/typescript-axios
+gitUserId: mozrin
+gitRepoId: blackclaw
+additionalProperties:
+  npmName: blackclaw-census
+  npmVersion: 0.1.0
+  licenseName: UNLICENSED
+  useSingleRequestParameter: true
+  enumPropertyNaming: original
+  hideGenerationTimestamp: true

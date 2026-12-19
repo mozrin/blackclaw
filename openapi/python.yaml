@@ -1,0 +1,9 @@
+generatorName: python
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/python
+gitUserId: mozrin
+gitRepoId: blackclaw
+additionalProperties:
+  packageName: blackclaw_census
+  packageVersion: 0.1.0
+  hideGenerationTimestamp: true
