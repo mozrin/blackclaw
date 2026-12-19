@@ -1,0 +1,10 @@
+generatorName: go
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/go
+gitUserId: mozrin
+gitRepoId: blackclaw/packages/go
+additionalProperties:
+  packageName: census
+  packageVersion: 0.1.0
+  generateInterfaces: false
+  hideGenerationTimestamp: true
