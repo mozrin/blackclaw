@@ -1,0 +1,7 @@
+name: blackclaw_census_example
+publish_to: none
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+dependencies:
+  blackclaw_census:
+    path: ../../packages/dart-dio
