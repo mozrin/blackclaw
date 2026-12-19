@@ -50,8 +50,17 @@ def fix_wire_serialization(staging: Path) -> None:
         )
 
 
-def normalize_generated_text(package: Path) -> None:
-    """Remove trailing whitespace left by the generator templates."""
+def prepare_package(package: Path) -> None:
+    """Remove unused release scaffolding and normalize generated source."""
+    for relative in (
+        ".gitlab-ci.yml", ".travis.yml", ".openapi-generator-ignore",
+        ".openapi-generator/FILES", "git_push.sh", "test-requirements.txt", "tox.ini",
+    ):
+        (package / relative).unlink(missing_ok=True)
+    workflows = package / ".github"
+    if workflows.exists():
+        shutil.rmtree(workflows)
+
     for path in package.rglob("*"):
         if path.is_file() and path.suffix in {".dart", ".py", ".ts", ".yaml"}:
             source = path.read_text(encoding="utf-8")
@@ -67,7 +76,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(dir=packages, prefix=".generation-") as directory:
         staging = Path(directory)
-        for config in ("census.yaml", "generated.ignore", *(f"{name}.yaml" for name in GENERATORS)):
+        for config in ("census.yaml", *(f"{name}.yaml" for name in GENERATORS)):
             shutil.copy2(openapi / config, staging / config)
 
         docker = [
@@ -85,7 +94,6 @@ def main() -> None:
                     *command, "generate", "-c", f"/workspace/{generator}.yaml",
                     "--global-property",
                     "apiTests=false,modelTests=false,apiDocs=false,modelDocs=false",
-                    "--ignore-file-override", "/workspace/generated.ignore",
                 ],
                 check=True,
             )
@@ -116,7 +124,7 @@ def main() -> None:
                 "- [OpenAPI contract](../../openapi/census.yaml)\n",
                 encoding="utf-8",
             )
-            normalize_generated_text(sdk)
+            prepare_package(sdk)
             destination = packages / generator
             if destination.exists():
                 shutil.rmtree(destination)
