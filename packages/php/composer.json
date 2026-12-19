@@ -1,0 +1,34 @@
+{
+    "name": "mozrin/blackclaw-census",
+    "version": "0.1.0",
+    "description": "Community-maintained JSON contract for the public Daybreak Census API. Daybreak determines the available collections, fields and data for each game.",
+    "keywords": [
+        "openapitools",
+        "openapi-generator",
+        "openapi",
+        "php",
+        "sdk",
+        "rest",
+        "api"
+    ],
+    "homepage": "https://github.com/mozrin/blackclaw",
+    "authors": [
+        {
+            "name": "OpenAPI",
+            "homepage": "https://openapi-generator.tech"
+        }
+    ],
+    "require": {
+        "php": "~8.4.27 || ~8.5.12",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.3",
+        "guzzlehttp/psr7": "^1.7 || ^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blackclaw\\Census\\": "lib/"
+        }
+    }
+}

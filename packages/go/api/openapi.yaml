@@ -1,0 +1,489 @@
+openapi: 3.0.3
+info:
+  description: |
+    Community-maintained JSON contract for the public Daybreak Census API.
+    Daybreak determines the available collections, fields and data for each game.
+  title: Blackclaw Census SDK
+  version: 0.1.0
+externalDocs:
+  description: Daybreak Census API documentation and usage policy
+  url: https://census.daybreakgames.com/
+servers:
+- url: https://census.daybreakgames.com
+tags:
+- description: Discover and query Census game data.
+  name: Census
+paths:
+  /s:{serviceId}/get/{namespace}/:
+    get:
+      operationId: listCollections
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          EverQuest II uses eq2. PlanetSide 2 uses ps2:v2 (PC), ps2ps4us:v2 (US PlayStation),
+          or ps2ps4eu:v2 (EU PlayStation). DC Universe Online uses dcuo:v1.
+          Magic: The Gathering Online uses mtgo:v1. The unversioned aliases follow
+          Daybreak's current default version.
+        example: eq2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          enum:
+          - eq2
+          - ps2:v2
+          - ps2ps4us:v2
+          - ps2ps4eu:v2
+          - dcuo:v1
+          - mtgo:v1
+          - ps2
+          - ps2ps4us
+          - ps2ps4eu
+          - dcuo
+          - mtgo
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CollectionInventory"
+          description: Collection inventory or a Census error message.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Discover available collections
+      tags:
+      - Census
+  /s:{serviceId}/get/{namespace}/{collection}/:
+    get:
+      description: |
+        Read the results from the collection-specific list, such as achievement_list.
+        Census can return an error message in an HTTP 200 response.
+      operationId: getRecords
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          EverQuest II uses eq2. PlanetSide 2 uses ps2:v2 (PC), ps2ps4us:v2 (US PlayStation),
+          or ps2ps4eu:v2 (EU PlayStation). DC Universe Online uses dcuo:v1.
+          Magic: The Gathering Online uses mtgo:v1. The unversioned aliases follow
+          Daybreak's current default version.
+        example: eq2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          enum:
+          - eq2
+          - ps2:v2
+          - ps2ps4us:v2
+          - ps2ps4eu:v2
+          - dcuo:v1
+          - mtgo:v1
+          - ps2
+          - ps2ps4us
+          - ps2ps4eu
+          - dcuo
+          - mtgo
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: "Collection-specific field names and string values, serialized\
+          \ as individual query parameters."
+        example:
+          name: Example achievement
+        explode: true
+        in: query
+        name: filters
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      - description: Maximum number of records to return.
+        explode: true
+        in: query
+        name: c:limit
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+        style: form
+      - description: Zero-based offset into the matching records.
+        explode: true
+        in: query
+        name: c:start
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+        style: form
+      - description: Comma-separated fields to include in the response.
+        explode: true
+        in: query
+        name: c:show
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Comma-separated field and direction pairs using 1 for ascending
+          and -1 for descending.
+        explode: true
+        in: query
+        name: c:sort
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Language code for localized fields where the product supports
+          it.
+        explode: true
+        in: query
+        name: c:lang
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                achievement_list:
+                - id: 123
+                  name: Example achievement
+                returned: 1
+              schema:
+                additionalProperties: true
+                type: object
+          description: "Collection-specific list, result metadata or a Census error."
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Get matching records from a collection
+      tags:
+      - Census
+  /s:{serviceId}/count/{namespace}/{collection}/:
+    get:
+      description: Count availability depends on the collection.
+      operationId: countRecords
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          EverQuest II uses eq2. PlanetSide 2 uses ps2:v2 (PC), ps2ps4us:v2 (US PlayStation),
+          or ps2ps4eu:v2 (EU PlayStation). DC Universe Online uses dcuo:v1.
+          Magic: The Gathering Online uses mtgo:v1. The unversioned aliases follow
+          Daybreak's current default version.
+        example: eq2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          enum:
+          - eq2
+          - ps2:v2
+          - ps2ps4us:v2
+          - ps2ps4eu:v2
+          - dcuo:v1
+          - mtgo:v1
+          - ps2
+          - ps2ps4us
+          - ps2ps4eu
+          - dcuo
+          - mtgo
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: "Collection-specific field names and string values, serialized\
+          \ as individual query parameters."
+        example:
+          name: Example achievement
+        explode: true
+        in: query
+        name: filters
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordCount"
+          description: Count result or a Census error message.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Count records matching a query
+      tags:
+      - Census
+components:
+  parameters:
+    ServiceId:
+      description: "Daybreak service ID without the s: prefix. Use example for casual\
+        \ testing."
+      example: example
+      explode: false
+      in: path
+      name: serviceId
+      required: true
+      schema:
+        minLength: 1
+        type: string
+      style: simple
+    Namespace:
+      description: |
+        EverQuest II uses eq2. PlanetSide 2 uses ps2:v2 (PC), ps2ps4us:v2 (US PlayStation),
+        or ps2ps4eu:v2 (EU PlayStation). DC Universe Online uses dcuo:v1.
+        Magic: The Gathering Online uses mtgo:v1. The unversioned aliases follow
+        Daybreak's current default version.
+      example: eq2
+      explode: false
+      in: path
+      name: namespace
+      required: true
+      schema:
+        enum:
+        - eq2
+        - ps2:v2
+        - ps2ps4us:v2
+        - ps2ps4eu:v2
+        - dcuo:v1
+        - mtgo:v1
+        - ps2
+        - ps2ps4us
+        - ps2ps4eu
+        - dcuo
+        - mtgo
+        type: string
+      style: simple
+    Collection:
+      description: A collection name returned by listCollections for this namespace.
+      example: achievement
+      explode: false
+      in: path
+      name: collection
+      required: true
+      schema:
+        minLength: 1
+        type: string
+      style: simple
+    Filters:
+      description: "Collection-specific field names and string values, serialized\
+        \ as individual query parameters."
+      example:
+        name: Example achievement
+      explode: true
+      in: query
+      name: filters
+      required: false
+      schema:
+        additionalProperties:
+          type: string
+        type: object
+      style: form
+    Limit:
+      description: Maximum number of records to return.
+      explode: true
+      in: query
+      name: c:limit
+      required: false
+      schema:
+        minimum: 1
+        type: integer
+      style: form
+    Start:
+      description: Zero-based offset into the matching records.
+      explode: true
+      in: query
+      name: c:start
+      required: false
+      schema:
+        minimum: 0
+        type: integer
+      style: form
+    Show:
+      description: Comma-separated fields to include in the response.
+      explode: true
+      in: query
+      name: c:show
+      required: false
+      schema:
+        type: string
+      style: form
+    Sort:
+      description: Comma-separated field and direction pairs using 1 for ascending
+        and -1 for descending.
+      explode: true
+      in: query
+      name: c:sort
+      required: false
+      schema:
+        type: string
+      style: form
+    Language:
+      description: Language code for localized fields where the product supports it.
+      explode: true
+      in: query
+      name: c:lang
+      required: false
+      schema:
+        type: string
+      style: form
+  responses:
+    HttpError:
+      description: HTTP error from Daybreak Census or its network infrastructure.
+        The body can vary.
+  schemas:
+    CollectionInventory:
+      example:
+        errorMessage: errorMessage
+        errorCode: errorCode
+        returned: 0
+        error: error
+        datatype_list:
+        - hidden: ""
+          resolve_list:
+          - resolve_list
+          - resolve_list
+          indexes:
+          - - indexes
+            - indexes
+          - - indexes
+            - indexes
+          name: name
+          count: ""
+        - hidden: ""
+          resolve_list:
+          - resolve_list
+          - resolve_list
+          indexes:
+          - - indexes
+            - indexes
+          - - indexes
+            - indexes
+          name: name
+          count: ""
+      properties:
+        datatype_list:
+          items:
+            $ref: "#/components/schemas/CollectionInfo"
+          type: array
+        returned:
+          type: integer
+        error:
+          type: string
+        errorCode:
+          type: string
+        errorMessage:
+          type: string
+      type: object
+    CollectionInfo:
+      description: |
+        Inventory metadata varies by namespace. Counts and hidden flags can
+        differ in JSON type, and fields such as indexes can be omitted.
+      example:
+        hidden: ""
+        resolve_list:
+        - resolve_list
+        - resolve_list
+        indexes:
+        - - indexes
+          - indexes
+        - - indexes
+          - indexes
+        name: name
+        count: ""
+      properties:
+        name:
+          type: string
+        count: {}
+        hidden: {}
+        resolve_list:
+          items:
+            type: string
+          type: array
+        indexes:
+          items:
+            items:
+              type: string
+            type: array
+          type: array
+      required:
+      - name
+      type: object
+    RecordCount:
+      example:
+        count: 0
+        errorMessage: errorMessage
+        errorCode: errorCode
+        error: error
+      properties:
+        count:
+          description: "Match count, or a negative sentinel when Census cannot provide\
+            \ a count."
+          format: int64
+          type: integer
+        error:
+          type: string
+        errorCode:
+          type: string
+        errorMessage:
+          type: string
+      type: object

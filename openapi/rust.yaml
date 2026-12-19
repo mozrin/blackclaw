@@ -1,0 +1,11 @@
+generatorName: rust
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/rust
+gitUserId: mozrin
+gitRepoId: blackclaw
+library: reqwest
+additionalProperties:
+  packageName: blackclaw-census
+  packageVersion: 0.1.0
+  reqwestDefaultFeatures: rustls
+  hideGenerationTimestamp: true

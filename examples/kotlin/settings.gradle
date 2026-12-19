@@ -1,0 +1,2 @@
+rootProject.name = "blackclaw-census-example"
+includeBuild("../../packages/kotlin")

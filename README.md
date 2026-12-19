@@ -1,14 +1,20 @@
-# Blackclaw
+<h1 align="left"><img src="assets/blackclaw-wordmark.png" width="420" alt="Blackclaw"></h1>
 
-Blackclaw provides an OpenAPI contract and generated clients for the public
-Daybreak Census API. Your application talks directly to Census. Blackclaw is
-community-maintained and unaffiliated with Daybreak Game Company or Darkpaw Games.
+Blackclaw provides an OpenAPI contract and eight generated clients for the
+public Daybreak Census API. Your application talks directly to Census.
+Blackclaw is community-maintained and unaffiliated with Daybreak Game Company
+or Darkpaw Games.
 
-| SDK | Package source | Runnable example |
-| --- | --- | --- |
-| Dart with Dio | [Dart package](packages/dart-dio/) | [Dart example](examples/dart-dio/main.dart) |
-| TypeScript with Axios | [npm package](packages/typescript-axios/) | [TypeScript example](examples/typescript-axios/main.ts) |
-| Python | [Python package](packages/python/) | [Python example](examples/python/main.py) |
+| SDK | Package | Runnable example | Reference |
+| --- | --- | --- | --- |
+| Dart Dio | [Dart](packages/dart-dio/) | [Example](examples/dart-dio/) | [Dart reference](https://github.com/mozrin/blackclaw/wiki/SDK-dart-dio) |
+| TypeScript Axios | [TypeScript](packages/typescript-axios/) | [Example](examples/typescript-axios/) | [TypeScript reference](https://github.com/mozrin/blackclaw/wiki/SDK-typescript-axios) |
+| Python | [Python](packages/python/) | [Example](examples/python/) | [Python reference](https://github.com/mozrin/blackclaw/wiki/SDK-python) |
+| Rust | [Rust](packages/rust/) | [Example](examples/rust/) | [Rust reference](https://github.com/mozrin/blackclaw/wiki/SDK-rust) |
+| Go | [Go](packages/go/) | [Example](examples/go/) | [Go reference](https://github.com/mozrin/blackclaw/wiki/SDK-go) |
+| Kotlin | [Kotlin](packages/kotlin/) | [Example](examples/kotlin/) | [Kotlin reference](https://github.com/mozrin/blackclaw/wiki/SDK-kotlin) |
+| Swift | [Swift](packages/swift/) | [Example](examples/swift/) | [Swift reference](https://github.com/mozrin/blackclaw/wiki/SDK-swift) |
+| PHP | [PHP](packages/php/) | [Example](examples/php/) | [PHP reference](https://github.com/mozrin/blackclaw/wiki/SDK-php) |
 
 See the [user wiki](https://github.com/mozrin/blackclaw/wiki) for setup, supported
 games, query examples, and troubleshooting. The [OpenAPI contract](openapi/census.yaml)

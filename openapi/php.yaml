@@ -1,0 +1,11 @@
+generatorName: php
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/php
+gitUserId: mozrin
+gitRepoId: blackclaw
+library: guzzle
+additionalProperties:
+  invokerPackage: Blackclaw\Census
+  composerPackageName: mozrin/blackclaw-census
+  artifactVersion: 0.1.0
+  hideGenerationTimestamp: true

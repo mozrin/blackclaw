@@ -9,3 +9,10 @@
 **/node_modules/
 **/.env
 /examples/dart-dio/pubspec.lock
+**/.build/
+**/.gradle/
+**/.swiftpm/
+**/target/
+**/vendor/
+/examples/rust/Cargo.lock
+/packages/php/composer.lock

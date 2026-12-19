@@ -1,0 +1,13 @@
+generatorName: kotlin
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/kotlin
+gitUserId: mozrin
+gitRepoId: blackclaw
+library: jvm-okhttp4
+additionalProperties:
+  packageName: io.github.mozrin.blackclaw.census
+  groupId: io.github.mozrin.blackclaw
+  artifactId: census
+  artifactVersion: 0.1.0
+  serializationLibrary: gson
+  hideGenerationTimestamp: true

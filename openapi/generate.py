@@ -1,5 +1,6 @@
-"""Regenerate the three SDKs with a pinned OpenAPI Generator container."""
+"""Regenerate the Census SDKs with a pinned OpenAPI Generator container."""
 
+import json
 import shutil
 import subprocess
 import tempfile
@@ -11,6 +12,11 @@ GENERATORS = {
     "dart-dio": "Dart with Dio",
     "typescript-axios": "TypeScript with Axios",
     "python": "Python",
+    "rust": "Rust",
+    "go": "Go",
+    "kotlin": "Kotlin",
+    "swift": "Swift",
+    "php": "PHP",
 }
 
 
@@ -50,11 +56,107 @@ def fix_wire_serialization(staging: Path) -> None:
         )
 
 
+    rust_api = staging / "rust/src/apis/census_api.rs"
+    replace_generated_code(
+        rust_api, 'req_builder.query(&[("filters", &serde_json::to_string(param_value)?)])',
+        "req_builder.query(param_value)", 2,
+    )
+    replace_generated_code(
+        staging / "rust/Cargo.toml",
+        '# Override this license by providing a License Object in the OpenAPI.\nlicense = "Unlicense"\n',
+        "", 1,
+    )
+
+    replace_generated_code(
+        staging / "go/api_census.go",
+        'parameterAddToHeaderOrQuery(localVarQueryParams, "filters", r.filters, "form", "")',
+        "for name, value := range *r.filters {\n\t\t\tlocalVarQueryParams.Set(name, value)\n\t\t}",
+        2,
+    )
+    kotlin = staging / "kotlin/src/main/kotlin/io/github/mozrin/blackclaw/census"
+    replace_generated_code(
+        kotlin / "apis/CensusApi.kt", 'put("filters", toMultiValue(filters.toList(), ""))',
+        "filters.forEach { (name, value) -> put(name, listOf(value)) }", 2,
+    )
+    replace_generated_code(
+        staging / "kotlin/build.gradle",
+        'maven { url "https://repo1.maven.org/maven2" }', "mavenCentral()", 2,
+    )
+
+    swift_api = staging / "swift/Sources/BlackclawCensus/APIs/CensusAPI.swift"
+    replace_generated_code(
+        swift_api,
+        '            "filters": (wrappedValue: filters?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),\n',
+        "", 2,
+    )
+    replace_generated_code(
+        swift_api,
+        "        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([\n        ])\n",
+        "", 1,
+    )
+    for response in ("RecordCount", "[String: JSONValue]"):
+        replace_generated_code(
+            swift_api,
+            f"        let localVariableRequestBuilder: RequestBuilder<{response}>",
+            "        if let filters {\n"
+            "            let options = localVariableUrlComponents?.queryItems ?? []\n"
+            "            localVariableUrlComponents?.queryItems = filters.sorted { $0.key < $1.key }\n"
+            "                .map { URLQueryItem(name: $0.key, value: $0.value) } + options\n"
+            "        }\n"
+            "        if let query = localVariableUrlComponents?.percentEncodedQuery {\n"
+            '            localVariableUrlComponents?.percentEncodedQuery = query.replacingOccurrences(of: "+", with: "%2B")\n'
+            "        }\n\n"
+            f"        let localVariableRequestBuilder: RequestBuilder<{response}>",
+            1,
+        )
+
+    swift_transport = swift_api.parent.parent / "Infrastructure/URLSessionImplementations.swift"
+    replace_generated_code(
+        swift_transport,
+        "#if !os(macOS)\nimport MobileCoreServices\n#endif",
+        "#if canImport(FoundationNetworking)\nimport FoundationNetworking\n#endif\n"
+        "#if canImport(MobileCoreServices)\nimport MobileCoreServices\n"
+        "#elseif canImport(CoreServices)\nimport CoreServices\n#endif",
+        1,
+    )
+    replace_generated_code(
+        swift_transport,
+        "            if let uti = UTTypeCreatePreferredIdentifierForTag",
+        "            #if canImport(MobileCoreServices) || canImport(CoreServices)\n"
+        "            if let uti = UTTypeCreatePreferredIdentifierForTag",
+        1,
+    )
+    replace_generated_code(
+        swift_transport,
+        '                return mimetype as String\n            }\n            return "application/octet-stream"',
+        '                return mimetype as String\n            }\n            #endif\n'
+        '            return "application/octet-stream"',
+        1,
+    )
+
+    replace_generated_code(
+        swift_transport,
+        '        return "application/octet-stream"\n    }\n\n}',
+        '        #if canImport(UniformTypeIdentifiers)\n'
+        '        return "application/octet-stream"\n        #endif\n    }\n\n}',
+        1,
+    )
+
+    composer = staging / "php/composer.json"
+    manifest = json.loads(composer.read_text(encoding="utf-8"))
+    manifest["name"] = "mozrin/blackclaw-census"
+    manifest["homepage"] = "https://github.com/mozrin/blackclaw"
+    manifest["require"]["php"] = "~8.4.27 || ~8.5.12"
+    del manifest["require-dev"], manifest["autoload-dev"], manifest["license"]
+    composer.write_text(json.dumps(manifest, indent=4) + "\n", encoding="utf-8")
+
+
 def prepare_package(package: Path) -> None:
     """Remove unused release scaffolding and normalize generated source."""
     for relative in (
         ".gitlab-ci.yml", ".travis.yml", ".openapi-generator-ignore",
         ".openapi-generator/FILES", "git_push.sh", "test-requirements.txt", "tox.ini",
+        "Cartfile", "BlackclawCensus.podspec", "project.yml", "phpunit.xml.dist", ".php-cs-fixer.dist.php",
     ):
         (package / relative).unlink(missing_ok=True)
     workflows = package / ".github"
@@ -62,7 +164,7 @@ def prepare_package(package: Path) -> None:
         shutil.rmtree(workflows)
 
     for path in package.rglob("*"):
-        if path.is_file() and path.suffix in {".dart", ".py", ".ts", ".yaml"}:
+        if path.is_file() and path.suffix in {".dart", ".py", ".ts", ".yaml", ".php", ".kt", ".swift", ".rs", ".go", ".toml"}:
             source = path.read_text(encoding="utf-8")
             clean = "\n".join(line.rstrip() for line in source.splitlines()).rstrip()
             path.write_text(f"{clean}\n", encoding="utf-8")
@@ -121,6 +223,7 @@ def main() -> None:
                 "Generated client for the public Daybreak Census API.\n\n"
                 "- [Installation and usage](https://github.com/mozrin/blackclaw/wiki/Quickstart)\n"
                 f"- [Runnable example](../../examples/{generator}/)\n"
+                f"- [SDK reference](https://github.com/mozrin/blackclaw/wiki/SDK-{generator})\n"
                 "- [OpenAPI contract](../../openapi/census.yaml)\n",
                 encoding="utf-8",
             )

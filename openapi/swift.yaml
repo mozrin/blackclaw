@@ -1,0 +1,10 @@
+generatorName: swift6
+inputSpec: /workspace/census.yaml
+outputDir: /workspace/swift
+gitUserId: mozrin
+gitRepoId: blackclaw
+library: urlsession
+additionalProperties:
+  projectName: BlackclawCensus
+  podVersion: 0.1.0
+  hideGenerationTimestamp: true
