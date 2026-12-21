@@ -1,0 +1,226 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://browser/census_browser.gd" id="1"]
+[ext_resource type="Script" path="res://browser/response_tree/response_tree.gd" id="2"]
+[ext_resource type="Texture2D" path="res://addons/blackclaw_census/blackclaw_logo.png" id="3"]
+
+[node name="CensusBrowser" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.039, 0.064, 0.091, 1)
+
+[node name="Viewport" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Margin" type="MarginContainer" parent="Viewport"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 24
+
+[node name="Page" type="VBoxContainer" parent="Viewport/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Viewport/Margin/Page"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Mark" type="TextureRect" parent="Viewport/Margin/Page/Header"]
+custom_minimum_size = Vector2(43, 43)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Brand" type="Label" parent="Viewport/Margin/Page/Header"]
+layout_mode = 2
+text = "Blackclaw"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+
+[node name="Languages" type="OptionButton" parent="Viewport/Margin/Page/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 44)
+
+[node name="Title" type="Label" parent="Viewport/Margin/Page"]
+layout_mode = 2
+text = "BROWSER_TITLE"
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="Body" type="BoxContainer" parent="Viewport/Margin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+
+[node name="QueryPanel" type="PanelContainer" parent="Viewport/Margin/Page/Body"]
+layout_mode = 2
+unique_name_in_owner = true
+size_flags_vertical = 0
+
+[node name="Form" type="VBoxContainer" parent="Viewport/Margin/Page/Body/QueryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FormHeader" type="HBoxContainer" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QueryHeading" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form/FormHeader"]
+layout_mode = 2
+text = "QUERY_HEADING"
+theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Query" type="Button" parent="Viewport/Margin/Page/Body/QueryPanel/Form/FormHeader"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_type_variation = "PrimaryAction"
+text = "RUN_QUERY"
+custom_minimum_size = Vector2(0, 46)
+
+[node name="ServiceLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "SERVICE_ID"
+
+[node name="Service" type="LineEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+placeholder_text = "example"
+secret = true
+custom_minimum_size = Vector2(0, 44)
+
+[node name="NamespaceLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "NAMESPACE"
+
+[node name="Presets" type="OptionButton" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+fit_to_longest_item = false
+custom_minimum_size = Vector2(0, 44)
+
+[node name="Namespace" type="LineEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+
+[node name="Discover" type="Button" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "DISCOVER"
+custom_minimum_size = Vector2(0, 44)
+
+[node name="CollectionLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "COLLECTION"
+
+[node name="Collections" type="OptionButton" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+fit_to_longest_item = false
+custom_minimum_size = Vector2(0, 44)
+
+[node name="Collection" type="LineEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+
+[node name="FiltersLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "FILTERS"
+
+[node name="Filters" type="TextEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+placeholder_text = "faction_id=1"
+wrap_mode = 1
+custom_minimum_size = Vector2(0, 84)
+
+[node name="FiltersHint" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "FILTER_HINT"
+theme_type_variation = "SecondaryText"
+autowrap_mode = 3
+
+[node name="ResultPanel" type="PanelContainer" parent="Viewport/Margin/Page/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Result" type="VBoxContainer" parent="Viewport/Margin/Page/Body/ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultTitle" type="Label" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "RESULTS"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "STATUS_IDLE"
+theme_type_variation = "SecondaryText"
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Previous" type="Button" parent="Viewport/Margin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "PREVIOUS"
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="Viewport/Margin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "NEXT"
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+
+[node name="Copy" type="Button" parent="Viewport/Margin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "COPY_JSON"
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+
+[node name="Results" type="Tree" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+columns = 2
+hide_root = true
+custom_minimum_size = Vector2(0, 360)
+size_flags_vertical = 3
+script = ExtResource("2")

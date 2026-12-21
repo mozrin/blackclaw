@@ -18,3 +18,6 @@
 /examples/gdscript/addons/
 **/.godot/
 /packages/php/composer.lock
+
+/app/addons/
+/app/dist/
