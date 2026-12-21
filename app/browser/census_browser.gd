@@ -22,7 +22,7 @@ const PREFERENCES_PATH := "user://preferences.cfg"
 const GAME_NAMESPACES := [CensusClient.EQ2, CensusClient.PS2_PC, CensusClient.DCUO, CensusClient.MTGO]
 const PLANETSIDE_NAMESPACES := [CensusClient.PS2_PC, CensusClient.PS2_PLAYSTATION_US, CensusClient.PS2_PLAYSTATION_EU]
 const GAME_COLLECTIONS := ["character", "item", "character", "tournament_calendar"]
-const EXAMPLE_IDS := ["450971707027", "80", "562949958882512", "184612"]
+const EXAMPLE_IDS := ["502511604703", "80", "562949958882512", "184612"]
 const OPERATION_LABELS := [
 	"OP_QUERY", "OP_LOOKUP", "OP_COUNT", "OP_XML_QUERY", "OP_XML_LOOKUP",
 	"OP_XML_COUNT", "OP_XML_DISCOVER", "OP_IMAGE", "OP_EVENTS",
