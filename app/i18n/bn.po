@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: bn\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "আদমশুমারি অন্বেষণ"
+
+msgid "QUERY_HEADING"
+msgstr "একটি প্রশ্ন তৈরি করুন"
+
+msgid "SERVICE_ID"
+msgstr "পরিষেবা আইডি"
+
+msgid "NAMESPACE"
+msgstr "গেম ডেটার উৎস"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "একটি নামস্থান চয়ন করুন"
+
+msgid "DISCOVER"
+msgstr "সংগ্রহ খুঁজুন"
+
+msgid "COLLECTION"
+msgstr "সংগ্রহ"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "আবিষ্কৃত সংগ্রহ"
+
+msgid "FILTERS"
+msgstr "ফিল্টার এবং আদমশুমারি বিকল্প"
+
+msgid "FILTER_HINT"
+msgstr "প্রতি লাইনে একটি ক্ষেত্র = মান জোড়া লিখুন।"
+
+msgid "RUN_QUERY"
+msgstr "অনুসন্ধান করুন"
+
+msgid "RESULTS"
+msgstr "ফলাফল"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "আগের"
+
+msgid "NEXT"
+msgstr "পরবর্তী"
+
+msgid "COPY_JSON"
+msgstr "JSON কপি করুন"
+
+msgid "FIELD"
+msgstr "মাঠ"
+
+msgid "VALUE"
+msgstr "মান"
+
+msgid "ARRAY"
+msgstr "অ্যারে"
+
+msgid "OBJECT"
+msgstr "অবজেক্ট"
+
+msgid "LANGUAGE"
+msgstr "ভাষা"
+
+msgid "STATUS_IDLE"
+msgstr "এর প্রতিক্রিয়া পরিদর্শন করতে একটি প্রশ্ন চালান।"
+
+msgid "STATUS_DISCOVERING"
+msgstr "সংগ্রহগুলি আবিষ্কার করা হচ্ছে..."
+
+msgid "STATUS_QUERYING"
+msgstr "আদমশুমারির জন্য অপেক্ষা করা হচ্ছে…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "সংগ্রহ পাওয়া গেছে: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "রেকর্ড ফেরত: %d · অফসেট: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "সংগ্রহগুলি আবিষ্কার করতে একটি নামস্থান লিখুন৷"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "একটি নামস্থান এবং সংগ্রহ লিখুন।"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "%d লাইনে ফিল্টার চেক করুন। ক্ষেত্র=মান ব্যবহার করুন এবং পৃষ্ঠা নিয়ন্ত্রণ পৃষ্ঠা নিয়ন্ত্রণে ছেড়ে দিন।"
+
+msgid "STATUS_HTTP"
+msgstr "আদমশুমারি HTTP %d ফেরত দিয়েছে।"
+
+msgid "STATUS_CENSUS"
+msgstr "আদমশুমারি অনুরোধ প্রত্যাখ্যান. পরিষেবা আইডি এবং ক্যোয়ারী চেক করুন."
+
+msgid "STATUS_INVALID"
+msgstr "আদমশুমারি একটি অপ্রত্যাশিত নথি ফিরিয়ে দিয়েছে৷"
+
+msgid "STATUS_NETWORK"
+msgstr "আদমশুমারিতে পৌঁছানো যায়নি। সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "ফলাফল ক্লিপবোর্ডে পাঠানো হয়েছে।"
+
+msgid "HERO_DESCRIPTION"
+msgstr "অক্ষর, আইটেম, এবং গেম রেকর্ড খুঁজুন."
+
+msgid "GUIDE_CHARACTER"
+msgstr "একটি চরিত্র খুঁজুন"
+
+msgid "GUIDE_ITEM"
+msgstr "একটি আইটেম খুঁজুন"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "একটি টুর্নামেন্ট খুঁজুন"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "কাস্টম নামস্থান"
+
+msgid "OPERATION"
+msgstr "কি পুনরুদ্ধার করতে"
+
+msgid "OP_QUERY"
+msgstr "রেকর্ড দেখুন"
+
+msgid "OP_LOOKUP"
+msgstr "ID দিয়ে খুঁজুন"
+
+msgid "OP_COUNT"
+msgstr "মিলে যাওয়া ফল গুনুন"
+
+msgid "OP_XML_QUERY"
+msgstr "XML হিসাবে ক্যোয়ারী"
+
+msgid "OP_XML_LOOKUP"
+msgstr "XML হিসাবে একটি রেকর্ড খুঁজুন"
+
+msgid "OP_XML_COUNT"
+msgstr "XML হিসাবে গণনা করুন"
+
+msgid "OP_XML_DISCOVER"
+msgstr "XML হিসাবে সংগ্রহগুলি আবিষ্কার করুন"
+
+msgid "OP_IMAGE"
+msgstr "একটি পাবলিক আদমশুমারি চিত্র দেখুন"
+
+msgid "OP_EVENTS"
+msgstr "প্ল্যানেটসাইড ইভেন্টগুলি দেখুন"
+
+msgid "RECORD_ID"
+msgstr "রেকর্ড আইডি"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "একটি উদাহরণ রেকর্ড চেষ্টা করুন"
+
+msgid "ASSET_PATH"
+msgstr "পাবলিক ইমেজ পাথ"
+
+msgid "EVENT_CHARACTERS"
+msgstr "অক্ষর আইডি"
+
+msgid "EVENT_WORLDS"
+msgstr "বিশ্ব আইডি"
+
+msgid "EVENT_NAMES"
+msgstr "ইভেন্টের নাম"
+
+msgid "EVENT_HINT"
+msgstr "অন্তত একটি অক্ষর বা বিশ্ব আইডি লিখুন. কমা দিয়ে একাধিক মান আলাদা করুন।"
+
+msgid "ADVANCED"
+msgstr "উন্নত বিকল্প"
+
+msgid "PROJECTION"
+msgstr "দেখানোর জন্য ক্ষেত্র"
+
+msgid "SORT"
+msgstr "অনুসারে সাজান"
+
+msgid "JOIN"
+msgstr "যোগদান করুন"
+
+msgid "RESOLVE"
+msgstr "সমাধান করুন"
+
+msgid "PAGE_SIZE"
+msgstr "পৃষ্ঠা প্রতি রেকর্ড"
+
+msgid "DISCOVER_SHORT"
+msgstr "সংগ্রহ"
+
+msgid "COPY_RESULT"
+msgstr "কপি"
+
+msgid "LOAD_IMAGE"
+msgstr "ছবি লোড করুন"
+
+msgid "LOOKUP_RECORD"
+msgstr "রেকর্ড খুঁজুন"
+
+msgid "START_EVENTS"
+msgstr "স্ট্রীম শুরু করুন"
+
+msgid "STOP_EVENTS"
+msgstr "প্রবাহ বন্ধ করুন"
+
+msgid "STATUS_NEED_ID"
+msgstr "একটি রেকর্ড আইডি লিখুন বা উদাহরণ চেষ্টা করুন."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "একটি জনগণনা রেকর্ড থেকে পাবলিক ইমেজ পাথ লিখুন."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "প্রতি পৃষ্ঠায় রেকর্ডের একটি ইতিবাচক সংখ্যা লিখুন।"
+
+msgid "STATUS_EMPTY"
+msgstr "কোন মিল রেকর্ড. অন্য আইডি চেষ্টা করুন বা আপনার ফিল্টার সমন্বয়."
+
+msgid "STATUS_RECORD"
+msgstr "রেকর্ড পাওয়া গেছে।"
+
+msgid "STATUS_DOCUMENT"
+msgstr "সাড়া পাওয়া গেছে। এটি পরিদর্শন করার জন্য নীচের ক্ষেত্রগুলি খুলুন।"
+
+msgid "STATUS_COUNT"
+msgstr "ম্যাচিং রেকর্ড: %s"
+
+msgid "STATUS_XML"
+msgstr "XML প্রতিক্রিয়া প্রাপ্ত হয়েছে."
+
+msgid "STATUS_IMAGE"
+msgstr "পাবলিক ইমেজ লোড. কপি তার ঠিকানা অন্তর্ভুক্ত."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "এই ছবি প্রদর্শন করা যাবে না. একটি PNG, JPEG, বা WebP পাথ চেষ্টা করুন।"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "আদমশুমারি সংগ্রহের জন্য এই অপারেশন সমর্থন করে না."
+
+msgid "STATUS_REQUEST"
+msgstr "নির্বাচিত অপারেশন এবং এর ক্ষেত্রগুলি পরীক্ষা করুন।"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "ইভেন্ট স্ট্রিমগুলির জন্য একটি প্ল্যানেটসাইড 2 প্ল্যাটফর্ম চয়ন করুন৷"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "অন্তত একটি অক্ষর বা বিশ্ব আইডি লিখুন."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "PlanetSide এর সাথে সংযোগ করা হচ্ছে..."
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "সদস্যতা একটি ইভেন্টের জন্য অপেক্ষা করা হচ্ছে..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "প্রবাহ বন্ধ করা হচ্ছে..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "ইভেন্ট স্ট্রীম বন্ধ."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "লাইভ · %d বার্তা প্রাপ্ত হয়েছে"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · স্তর বা র‍্যাঙ্ক %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "রেকর্ড ইমেজ দেখান"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "রেকর্ড ইমেজ লোড. সম্পূর্ণ রেকর্ড এখনও পাওয়া যায়."
+
+msgid "HOME"
+msgstr "বাড়ি"
+
+msgid "SEARCH_TITLE"
+msgstr "গেম ডেটা খুঁজুন"
+
+msgid "BACK"
+msgstr "ফিরে"
+
+msgid "BACK_TO_SEARCH"
+msgstr "অনুসন্ধানে ফিরে যান"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "ফলাফলে ফিরে যান"
+
+msgid "DONE"
+msgstr "সম্পন্ন"
+
+msgid "SEARCH_DETAILS"
+msgstr "অনুসন্ধান বিবরণ"
+
+msgid "CHARACTER_LEVEL"
+msgstr "লেভেল বা র‍্যাঙ্ক %s"
+
+msgid "LIST_ENTRY"
+msgstr "এন্ট্রি %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "ম্যাচিং রেকর্ড"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "এই প্রতিক্রিয়া সম্পর্কে"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "আদমশুমারির ক্ষেত্র: %s। কোন বর্ণনা পাওয়া যায় না."
+
+msgid "MORE_FIELDS"
+msgstr "আরও দেখান"
+
+msgid "NOTHING_LISTED"
+msgstr "কিছুই তালিকাভুক্ত"
+
+msgid "VIEW_DETAILS"
+msgstr "বিস্তারিত দেখুন"
+
+msgid "NO_VALUE"
+msgstr "কোন মান প্রদান করা হয় না"
+
+msgid "EMPTY_TEXT"
+msgstr "খালি"
+
+msgid "YES"
+msgstr "হ্যাঁ"
+
+msgid "NO"
+msgstr "না"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ক্যারেক্টার ডাটাবেস আইডি"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II মূলত একটি অক্ষর সনাক্ত করতে সার্ভার আইডির সাথে এই নম্বরটি ব্যবহার করেছিল। এখানে সন্ধানের জন্য সর্বজনীন অক্ষর আইডি ব্যবহার করুন।"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "মাধ্যমিক ক্রাফটিং দক্ষতা"
+
+msgid "FIELD_TRADES"
+msgstr "কারুশিল্পের দক্ষতা"
+
+msgid "FIELD_STATS"
+msgstr "চরিত্রের গুণাবলী"
+
+msgid "FIELD_STATISTICS"
+msgstr "গেমপ্লে মোট এবং রেকর্ড"
+
+msgid "FIELD_PVP"
+msgstr "প্লেয়ার বনাম প্লেয়ার যুদ্ধ"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "বিকল্প অগ্রগতি"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "বিকল্প অগ্রগতি আদেশ"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "যন্ত্রপাতি"
+
+msgid "FIELD_APPEARANCE"
+msgstr "চেহারা সরঞ্জাম"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "বর্তমান মাউন্ট"
+
+msgid "FIELD_MOUNTS"
+msgstr "মাউন্ট"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "বর্তমান পরিচিত"
+
+msgid "FIELD_FAMILIARS"
+msgstr "পরিচিতদের"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "মাউন্ট চেহারা জন্য ব্যবহৃত"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "পরিচিত চেহারা জন্য ব্যবহৃত"
+
+msgid "FIELD_LOCATION"
+msgstr "সার্ভার তথ্য"
+
+msgid "FIELD_SERVER_ID"
+msgstr "সার্ভার আইডি"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "সময় খেলেছে"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "খেলার মোট সময়, সেকেন্ডে।"
+
+msgid "FIELD_TIMESTAMP"
+msgstr "আদমশুমারির টাইমস্ট্যাম্প"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "শেষ আপডেট"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "1 জানুয়ারী, 1970 UTC থেকে সেকেন্ডে সেন্সাস দ্বারা রেকর্ড করা সময়।"
+
+msgid "FIELD_PROFILE"
+msgstr "চরিত্রের প্রোফাইল"
+
+msgid "FIELD_RESISTANCES"
+msgstr "ক্ষতি প্রতিরোধ"
+
+msgid "FIELD_LAST_NAME"
+msgstr "পদবি"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "প্রথম নাম"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "কেস-সংবেদনশীল অনুসন্ধানের জন্য ব্যবহৃত নাম"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "প্রদর্শনের নাম"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "অক্ষর আইডি"
+
+msgid "FIELD_ITEM_ID"
+msgstr "আইটেম আইডি"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "পাবলিক আইডি"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "আদমশুমারিতে অক্ষর দেখতে এই সংখ্যাটি ব্যবহার করুন।"
+
+msgid "FIELD_GUILD_ID"
+msgstr "গিল্ড আইডি"
+
+msgid "FIELD_LEVEL"
+msgstr "স্তর"
+
+msgid "FIELD_NAME"
+msgstr "নাম"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "অভিজ্ঞতা"
+
+msgid "FIELD_SKILLS"
+msgstr "দক্ষতা"
+
+msgid "FIELD_GUILD"
+msgstr "গিল্ড"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "অর্জন"
+
+msgid "FIELD_QUESTS"
+msgstr "অনুসন্ধান"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "বর্ণনা"
+
+msgid "FIELD_SPELLS"
+msgstr "বানান"
+
+msgid "FIELD_DUNGEONS"
+msgstr "অন্ধকূপ"
+
+msgid "FIELD_SERVER"
+msgstr "সার্ভার"
+
+msgid "FIELD_VISIBILITY"
+msgstr "সর্বজনীন দৃশ্যমানতা"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "1 এর মান মানে চরিত্রের বিবরণ সর্বজনীন।"
+
+msgid "FIELD_VERSION"
+msgstr "রেকর্ড সংস্করণ"
+
+msgid "FIELD_MERCENARIES"
+msgstr "মালিকানাধীন ভাড়াটে"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "জীবনী"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "সংগ্রহ"
+
+msgid "FIELD_ASCENSION"
+msgstr "অ্যাসেনশন ক্লাস"
+
+msgid "FIELD_HOUSES"
+msgstr "হাউজিং"
+
+msgid "FIELD_FACTIONS"
+msgstr "দলাদলি"
+
+msgid "FIELD_LANGUAGES"
+msgstr "ভাষা"
+
+msgid "FIELD_ACCOUNT"
+msgstr "অ্যাকাউন্ট তথ্য"
+
+msgid "FIELD_ARENA"
+msgstr "এরিনার ফলাফল"
+
+msgid "FIELD_CHECKSUM"
+msgstr "রেকর্ড চেকসাম"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "একটি সংখ্যা যা রেকর্ডে পরিবর্তন সনাক্ত করতে সাহায্য করে।"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "ম্যাচের সংখ্যা"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "অন্যান্য…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "অন্যান্য…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "ডেটা সংগ্রহ বাছুন"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "%s বাছুন"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "চরিত্র"
+
+msgid "COLLECTION_ITEMS"
+msgstr "আইটেম"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "টুর্নামেন্ট"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "সংগ্রহ লোড করা যায়নি। আবার চেষ্টা করুন বা সংগ্রহের নাম লিখুন।"
+
+msgid "COLLECTION_INFO"
+msgstr "এই সংগ্রহ সম্পর্কে"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "আদমশুমারির নাম: %s। আপনি যদি অন্যের অধীনে এটি লিখুন তবে এই সঠিক নামটি ব্যবহার করুন।"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "সর্বজনীন খেলোয়াড়ের প্রোফাইল, নাম এবং অগ্রগতি সহ যেখানে গেমটি সেগুলি ভাগ করে।"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "গেমে উপলব্ধ আইটেমগুলি, যখন উপলব্ধ থাকে তখন নাম, বিবরণ এবং বিভাগের মতো বিবরণ সহ।"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "নির্ধারিত ম্যাজিক অনলাইন টুর্নামেন্ট এবং তাদের ইভেন্টের বিবরণ।"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "পক্ষের খেলোয়াড়রা খেলায় যোগ দিতে পারে।"

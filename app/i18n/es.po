@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Explora el censo"
+
+msgid "QUERY_HEADING"
+msgstr "Construir una consulta"
+
+msgid "SERVICE_ID"
+msgstr "ID de servicio"
+
+msgid "NAMESPACE"
+msgstr "Fuente de datos del juego"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Elija un espacio de nombres"
+
+msgid "DISCOVER"
+msgstr "encontrar colecciones"
+
+msgid "COLLECTION"
+msgstr "Colección"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Colecciones descubiertas"
+
+msgid "FILTERS"
+msgstr "Opciones de filtros y censo"
+
+msgid "FILTER_HINT"
+msgstr "Introduzca un par campo=valor por línea."
+
+msgid "RUN_QUERY"
+msgstr "Buscar"
+
+msgid "RESULTS"
+msgstr "Resultados"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Anterior"
+
+msgid "NEXT"
+msgstr "Siguiente"
+
+msgid "COPY_JSON"
+msgstr "Copiar JSON"
+
+msgid "FIELD"
+msgstr "campo"
+
+msgid "VALUE"
+msgstr "Valor"
+
+msgid "ARRAY"
+msgstr "matriz"
+
+msgid "OBJECT"
+msgstr "Objeto"
+
+msgid "LANGUAGE"
+msgstr "Idioma"
+
+msgid "STATUS_IDLE"
+msgstr "Ejecute una consulta para inspeccionar su respuesta."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Descubriendo colecciones…"
+
+msgid "STATUS_QUERYING"
+msgstr "Esperando el censo..."
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Colecciones encontradas: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Registros devueltos: %d · Desplazamiento: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Ingrese un espacio de nombres para descubrir colecciones."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Introduzca un espacio de nombres y una colección."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Verifique el filtro en la línea %d. Utilice campo=valor y deje la paginación a los controles de la página."
+
+msgid "STATUS_HTTP"
+msgstr "El censo arrojó HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "El censo rechazó la solicitud. Verifique el ID del servicio y realice la consulta."
+
+msgid "STATUS_INVALID"
+msgstr "El censo arrojó un documento inesperado."
+
+msgid "STATUS_NETWORK"
+msgstr "No se pudo llegar al censo. Verifique la conexión y vuelva a intentarlo."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Resultado enviado al portapapeles."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Encuentra personajes, elementos y registros de juegos."
+
+msgid "GUIDE_CHARACTER"
+msgstr "encontrar un personaje"
+
+msgid "GUIDE_ITEM"
+msgstr "encontrar un artículo"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Encuentra un torneo"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Espacio de nombres personalizado"
+
+msgid "OPERATION"
+msgstr "que recuperar"
+
+msgid "OP_QUERY"
+msgstr "Explorar registros"
+
+msgid "OP_LOOKUP"
+msgstr "Buscar por ID"
+
+msgid "OP_COUNT"
+msgstr "Contar coincidencias"
+
+msgid "OP_XML_QUERY"
+msgstr "Consulta como XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Buscar un registro como XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Contar como XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Descubra colecciones como XML"
+
+msgid "OP_IMAGE"
+msgstr "Ver una imagen pública del censo"
+
+msgid "OP_EVENTS"
+msgstr "Mira los eventos de PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "ID de registro"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Pruebe un registro de ejemplo"
+
+msgid "ASSET_PATH"
+msgstr "Ruta de imagen pública"
+
+msgid "EVENT_CHARACTERS"
+msgstr "ID de personajes"
+
+msgid "EVENT_WORLDS"
+msgstr "ID mundiales"
+
+msgid "EVENT_NAMES"
+msgstr "Nombres de eventos"
+
+msgid "EVENT_HINT"
+msgstr "Ingrese al menos un carácter o ID mundial. Separe varios valores con comas."
+
+msgid "ADVANCED"
+msgstr "Opciones avanzadas"
+
+msgid "PROJECTION"
+msgstr "Campos para mostrar"
+
+msgid "SORT"
+msgstr "Ordenar por"
+
+msgid "JOIN"
+msgstr "Unirse"
+
+msgid "RESOLVE"
+msgstr "resolver"
+
+msgid "PAGE_SIZE"
+msgstr "Registros por página"
+
+msgid "DISCOVER_SHORT"
+msgstr "Colecciones"
+
+msgid "COPY_RESULT"
+msgstr "Copiar"
+
+msgid "LOAD_IMAGE"
+msgstr "Cargar imagen"
+
+msgid "LOOKUP_RECORD"
+msgstr "encontrar registro"
+
+msgid "START_EVENTS"
+msgstr "Iniciar transmisión"
+
+msgid "STOP_EVENTS"
+msgstr "Detener transmisión"
+
+msgid "STATUS_NEED_ID"
+msgstr "Introduzca un ID de registro o pruebe el ejemplo."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Ingrese la ruta de la imagen pública de un registro del Censo."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Introduzca un número positivo de registros por página."
+
+msgid "STATUS_EMPTY"
+msgstr "No hay registros coincidentes. Pruebe con otra identificación o ajuste sus filtros."
+
+msgid "STATUS_RECORD"
+msgstr "Registro encontrado."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Respuesta recibida. Abra los campos a continuación para inspeccionarlo."
+
+msgid "STATUS_COUNT"
+msgstr "Registros coincidentes: %s"
+
+msgid "STATUS_XML"
+msgstr "Respuesta XML recibida."
+
+msgid "STATUS_IMAGE"
+msgstr "Imagen pública cargada. La copia incluye su dirección."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Esta imagen no se pudo mostrar. Pruebe con una ruta PNG, JPEG o WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "El Censo no admite esta operación para la recogida."
+
+msgid "STATUS_REQUEST"
+msgstr "Verifique la operación seleccionada y sus campos."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Elija una plataforma PlanetSide 2 para transmisiones de eventos."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Ingrese al menos un carácter o ID mundial."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Conectándose a PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Suscrito. Esperando un evento..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Deteniendo la transmisión…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Se cerró el flujo de eventos."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "En vivo · Mensajes %d recibidos"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Nivel o rango %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Mostrar imagen de registro"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Grabar imagen cargada. El registro completo aún está disponible."
+
+msgid "HOME"
+msgstr "Inicio"
+
+msgid "SEARCH_TITLE"
+msgstr "encontrar datos del juego"
+
+msgid "BACK"
+msgstr "Atrás"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Volver a buscar"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Volver a resultados"
+
+msgid "DONE"
+msgstr "hecho"
+
+msgid "SEARCH_DETAILS"
+msgstr "Detalles de búsqueda"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Nivel o rango %s"
+
+msgid "LIST_ENTRY"
+msgstr "Entrada %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Registros coincidentes"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Acerca de esta respuesta"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Campo censal: %s. No hay descripción disponible."
+
+msgid "MORE_FIELDS"
+msgstr "Mostrar más"
+
+msgid "NOTHING_LISTED"
+msgstr "Nada listado"
+
+msgid "VIEW_DETAILS"
+msgstr "Ver detalles"
+
+msgid "NO_VALUE"
+msgstr "No se proporcionó ningún valor"
+
+msgid "EMPTY_TEXT"
+msgstr "En blanco"
+
+msgid "YES"
+msgstr "si"
+
+msgid "NO"
+msgstr "No"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID de la base de datos de caracteres"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II utilizó originalmente este número junto con la ID del servidor para identificar a un personaje. Utilice el ID de personaje público para realizar búsquedas aquí."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Habilidades de elaboración secundaria."
+
+msgid "FIELD_TRADES"
+msgstr "Habilidades de elaboración"
+
+msgid "FIELD_STATS"
+msgstr "Atributos de personaje"
+
+msgid "FIELD_STATISTICS"
+msgstr "Totales y récords de juego"
+
+msgid "FIELD_PVP"
+msgstr "Combate jugador contra jugador"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Avances alternativos"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Avances alternativos ordenados"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Equipo"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Equipo de apariencia"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Montaje actual"
+
+msgid "FIELD_MOUNTS"
+msgstr "monturas"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Familiar actual"
+
+msgid "FIELD_FAMILIARS"
+msgstr "familiares"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Montura utilizada para la apariencia."
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Familiar usado para apariencia."
+
+msgid "FIELD_LOCATION"
+msgstr "Información del servidor"
+
+msgid "FIELD_SERVER_ID"
+msgstr "ID del servidor"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "tiempo jugado"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Tiempo total jugado, en segundos."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Marca de tiempo del censo"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Última actualización"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Tiempo registrado por el censo, en segundos desde el 1 de enero de 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Perfil del personaje"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Resistencias al daño"
+
+msgid "FIELD_LAST_NAME"
+msgstr "apellido"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "nombre"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Nombre utilizado para búsquedas que no distinguen entre mayúsculas y minúsculas"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Nombre para mostrar"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "ID de personaje"
+
+msgid "FIELD_ITEM_ID"
+msgstr "ID del artículo"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Identificación pública"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Utilice este número para buscar el personaje en el Censo."
+
+msgid "FIELD_GUILD_ID"
+msgstr "ID del gremio"
+
+msgid "FIELD_LEVEL"
+msgstr "Nivel"
+
+msgid "FIELD_NAME"
+msgstr "Nombre"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Experiencia"
+
+msgid "FIELD_SKILLS"
+msgstr "Habilidades"
+
+msgid "FIELD_GUILD"
+msgstr "gremio"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Logros"
+
+msgid "FIELD_QUESTS"
+msgstr "Misiones"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Descripción"
+
+msgid "FIELD_SPELLS"
+msgstr "Hechizos"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Mazmorras"
+
+msgid "FIELD_SERVER"
+msgstr "Servidor"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Visibilidad pública"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "Un valor de 1 significa que los detalles del personaje son públicos."
+
+msgid "FIELD_VERSION"
+msgstr "Versión de grabación"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Mercenarios de propiedad"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Biografía"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Colecciones"
+
+msgid "FIELD_ASCENSION"
+msgstr "clases de ascensión"
+
+msgid "FIELD_HOUSES"
+msgstr "Vivienda"
+
+msgid "FIELD_FACTIONS"
+msgstr "facciones"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Idiomas"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Información de la cuenta"
+
+msgid "FIELD_ARENA"
+msgstr "Resultados de la arena"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Registrar suma de comprobación"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Un número que ayuda a detectar cambios en el registro."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Número de partidos"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Otra…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Otra…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Elige una colección"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Elegir %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Personajes"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Objetos"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Torneos"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "No se pudieron cargar las colecciones. Inténtalo de nuevo o introduce un nombre."
+
+msgid "COLLECTION_INFO"
+msgstr "Acerca de esta colección"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Nombre del censo: %s. Si lo ingresa en Otro, use este nombre exacto."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Perfiles públicos de jugadores, incluidos nombres y progreso, donde el juego los comparte."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Artículos disponibles en el juego, con detalles como nombre, descripción y categoría cuando esté disponible."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Torneos Magic Online programados y detalles de sus eventos."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Los bandos a los que los jugadores pueden unirse en el juego."

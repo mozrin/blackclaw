@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 FIXTURES = json.loads(Path(__file__).with_name("census-fixtures.json").read_text(encoding="utf-8"))
 IMAGE = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jP9sAAAAASUVORK5CYII="
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNQmLABAAI0AWFO/FqaAAAAAElFTkSuQmCC"
 )
 
 
@@ -40,7 +40,8 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
 
         verb, namespace, *record_path = path
         if wire_format == "xml":
-            self.send_document(200, "application/xml", b'<faction_list returned="1"/>')
+            xml = b'<error>No data found.</error>' if namespace == "upstream-error" else b'<faction_list returned="1"><faction faction_id="1"/></faction_list>'
+            self.send_document(200, "application/xml", xml)
             return
         if namespace == "unavailable":
             self.send_fixture("http_error", 503)
@@ -57,6 +58,9 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
 
         collection, *identifiers = record_path
         if verb == "count":
+            if collection == "unsupported-string":
+                self.send_document(200, "application/json", b'{"count":"-1"}')
+                return
             self.send_fixture("unsupported_count" if collection == "map" else "count")
             return
         if (namespace, collection) == ("future:v3", "future.collection"):
@@ -64,9 +68,10 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
             if parameters == repeated:
                 self.send_fixture("collection")
                 return
+            page = parameters.get("c:start", ["0"])[0]
             if not identifiers and parameters != {
                 "name": ["A+B & C"],
-                "c:start": ["1"],
+                "c:start": [page],
                 "c:limit": ["1"],
                 "c:show": ["id,children"],
                 "c:sort": ["id:-1"],
@@ -75,7 +80,7 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
             }:
                 self.send_fixture("http_error", 400)
                 return
-            self.send_fixture("collection")
+            self.send_fixture("empty" if page == "2" else "collection")
             return
         if (namespace, collection) == ("eq2", "character"):
             variants = {"missing": "empty", "omitted": "omitted_level", "null": "null_level"}
@@ -84,6 +89,9 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
             return
         if namespace in ("ps2:v2", "ps2ps4us:v2", "ps2ps4eu:v2") and collection == "faction":
             self.send_fixture("ps2_faction")
+            return
+        if namespace.startswith("ps2") and collection == "item":
+            self.send_fixture("ps2_item")
             return
         if (namespace, collection) == ("dcuo:v1", "character"):
             self.send_fixture("dcuo_character")

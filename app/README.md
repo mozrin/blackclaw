@@ -1,104 +1,131 @@
 # Blackclaw Census browser
 
-A standalone Godot application and an extended example of the Blackclaw
-GDScript SDK. Use it to discover public Daybreak Census collections, run
-read-only queries, and inspect or copy the returned document. The app makes
-requests directly to Daybreak. The service ID field is optional for brief
-tests and stays in memory for the session.
+Explore public Daybreak Census data from a phone, tablet, or desktop. Pick a
+game to find an EverQuest II character, a PlanetSide 2 item, a DC Universe
+Online character, or a Magic Online tournament. The browser is a read-only
+reference app for the public [GDScript SDK](../packages/gdscript/).
+
+[Phone layout](screenshots/phone.jpeg) · [Tablet layout](screenshots/tablet.jpeg) ·
+[Desktop layout](screenshots/desktop.jpeg) · [Phone results](screenshots/phone-record.jpeg) ·
+[Collection help](screenshots/phone-collection.jpeg) · [Arabic layout](screenshots/phone-arabic.jpeg)
 
 ## Run from source
 
-Use Godot 4.7.2 stable and Python 3.10 or later. Run from the repository root:
+Install Godot 4.7.2 stable and Python 3.10 or newer. From the repository root:
 
 ```sh
 python3 app/tools/prepare.py
 godot --path app --editor
 ```
 
-Press **F6** on the browser scene or **F5** to run the project. A terminal
-launch after import is also available:
+Press **F5** to run the project. Preparation stages the generated SDK and logo
+in the ignored `app/addons/` directory. Run it again after any SDK changes.
+
+## Find and inspect data
+
+1. Select a game. Enter a record ID or choose **Try an example record**.
+   Pick a game or platform from **Game data source**. Choose **Other** to enter
+   a Census namespace. The **Collection** picker loads the available names
+   from Census. Related collections sit under expandable families. Choose
+   **Other** there to enter an exact collection name.
+2. Use **What to retrieve** for collection queries, ID lookups, counts,
+   XML, images, or PlanetSide events. **Advanced options** opens a full page
+   for filters, page size, fields to show, sorting, joins, resolves, and a
+   service ID. Leave **Fields to show** blank for the complete upstream record.
+3. Tap a row with an arrow to open its details. The title bar's Back arrow
+   returns one step and Home takes you to the game chooser. Results use
+   plain-language labels for known fields and identify unfamiliar fields by
+   their Census names. **Copy** copies the complete JSON or XML response.
+   **Search details** shows the effective request with its service ID redacted.
+4. **Show record image** loads an advertised public image. For a stand-alone
+   image, choose **View a public Census image** and enter a path such as
+   `/files/ps2/images/static/5391.png`. For PlanetSide events, enter a
+   character or world ID and event names. **Stop stream** closes the subscription.
+
+The globe menu offers all 20 core interface languages. English is the fallback
+and Arabic uses right-to-left layout. The collection picker translates common
+labels, and its info buttons explain them and show the exact Census name.
+A translated label still searches the same collection. Census sometimes
+supplies translations of record values. The documented `c:lang` option can
+filter those existing translations through Advanced options. Raw results retain
+the exact Census field names, values and identifiers.
+[Daybreak Census query controls](https://census.daybreakgames.com/#commands)
+
+The app keeps query inputs and
+results during resizing and rotation. The service ID stays in memory. The
+public `example` ID can be throttled by Daybreak.
+
+Drag from a field or button to scroll with a finger or mouse. Only a quick
+tap or click activates a control on release. Holding or dragging leaves the
+control inactive. The title bar and version footer stay visible.
+
+Blackclaw is an independent community app. See the
+[artwork credits](browser/game_gallery/README.md) and
+[verified Census coverage](../openapi/COVERAGE.md) for source and permission
+details, supported surfaces, and upstream limits.
+
+## Export and verify
+
+Install the Godot 4.7.2 export templates. For Android, configure the Java and
+Android SDK paths in Godot. From the repository root:
+
+```sh
+python3 app/tools/export.py web linux windows android
+```
+
+| Target | Output |
+| --- | --- |
+| Web | Serve `app/dist/web/` over HTTP(S). Its single-threaded Compatibility preset works without cross-origin isolation. |
+| Linux | Run `app/dist/linux/blackclaw.x86_64`. |
+| Windows | Run `app/dist/windows/blackclaw.exe`. |
+| Android | Install the debug-signed `app/dist/android/blackclaw.apk`. The preset includes ARM64 devices and x86-64 emulators. |
+| macOS and iOS | Presets are present. Apple signing, installation, and hardware checks require Apple tooling. |
+
+Keep signing keys in the local environment. Android release distribution
+requires its separately configured signing setup.
+
+Run the fixture suite with a local HTTP server. The optional WebSocket
+server uses Python's `websockets` package and tests the SDK-owned connection,
+subscription acknowledgement, event decoding, and shutdown.
+
+```sh
+python3 verification/fixture_server.py --port 18746
+python -m pip install websockets==16.0  # Use a Python virtual environment.
+python3 verification/event_fixture.py --port 18745
+```
+
+In another terminal:
 
 ```sh
 godot --headless --path app --editor --import
-godot --path app
+godot --headless --path app -- \
+  --blackclaw-smoke-url=http://127.0.0.1:18746 \
+  --blackclaw-stream-url=ws://127.0.0.1:18745
 ```
 
-The preparation script stages the repository's generated GDScript package
-and the Blackclaw logo in the ignored `app/addons/` directory. Run it after
-updating the SDK. The app uses those sources directly.
+The same arguments work on debug desktop exports. The success marker is
+`BLACKCLAW_SMOKE_PASS`. For Web, export in debug mode and use
+`app/tools/smoke_server.py app/dist/web` as the local origin. Open the printed
+URL with `?blackclaw-smoke=1` to run the HTTP fixtures in the browser.
+The WebSocket fixture is optional and is verified separately in native runs.
 
-## Explore a collection
+For Android emulator checks, add the smoke arguments to the Android preset's
+**Command Line > Extra Args** in a temporary project copy. Use
+`adb reverse tcp:18746 tcp:18746` and, for the event test,
+`adb reverse tcp:18745 tcp:18745`. Export the test APK and read the result with
+`adb logcat`. The regular export uses the public endpoints.
 
-1. Choose a known namespace or type another Census namespace. **Discover
-   collections** populates the collection menu. You can also type a collection
-   name directly.
-2. Add optional filters as one `field=value` pair per line. Try
-   `faction_id=1` in the default PlanetSide 2 faction collection. Use
-   `c:show=faction_id,name` for a smaller reply. Repeated fields retain their
-   input order. The page controls supply `c:start` and `c:limit`.
-3. Run the query. Expand objects and arrays in the results tree or use **Copy
-   JSON** to inspect the entire document elsewhere. The SDK presents large
-   integer identifiers as strings when needed to preserve their exact digits.
-
-A **Previous** or **Next** request repeats the last submitted namespace,
-collection, and filters. **Run query** starts at the first page with the
-current inputs. Upstream, HTTP, and transport failures appear without
-displaying the service ID.
-
-The enabled interface languages are English, Thai, and Arabic. English is the
-fallback. Arabic uses right-to-left layout. The locale is stored in Godot's
-local user data.
-
-## Export and test
-
-Install the Godot 4.7.2 export templates. The export script stages the
-SDK, imports the project and places builds in `app/dist/` by default.
-
-```sh
-python3 app/tools/export.py web linux windows
-python3 app/tools/export.py android
-```
-
-| Target | Run the output |
-| --- | --- |
-| Web | Serve the entire `app/dist/web/` directory over HTTP(S). The single-threaded Compatibility preset does not require cross-origin isolation. |
-| Linux x86-64 | Launch `app/dist/linux/blackclaw.x86_64`. |
-| Windows x86-64 | Launch `app/dist/windows/blackclaw.exe`. |
-| Android | Configure the Java and Android SDK paths in Godot and install the debug APK at `app/dist/android/blackclaw.apk`. The preset includes ARM64 devices and x86-64 emulators. |
-| macOS and iOS | Presets reserve the app's bundle identifier. Apple toolchain, signing, installation, and device verification remain pending. |
-
-The Android command exports a debug-signed APK. Keep keystores in local tools
-or the environment, outside the repository. Configure release signing
-separately before publishing an Android build.
-
-For the repeatable local verification workflow, start the test fixture
-listener and use the debug builds:
-
-```sh
-python3 app/tools/export.py --debug web linux windows
-python3 app/tools/smoke_server.py app/dist/web
-```
-
-Open the printed loopback URL with `?blackclaw-smoke=1` in Chrome. For Linux,
-append `-- --blackclaw-smoke-url=http://127.0.0.1:PORT` to the executable
-arguments, using the printed port. The Windows debug console wrapper accepts
-the same arguments. The smoke workflow uses the same scene and controls as
-the app, exercises collection discovery and a query, expands the returned
-record, and prints `BLACKCLAW_SMOKE_PASS` after checking its exact identifier.
-The loopback listener serves synthetic data and build files for verification.
-
-For the same fixture on an Android emulator, add
-`-- --blackclaw-smoke-url=http://127.0.0.1:PORT` to the Android preset’s
-**Command Line > Extra Args** in a temporary project copy. Export a debug APK,
-use `adb reverse tcp:PORT tcp:PORT`, then install and launch the APK. Read the
-result marker from `adb logcat`. Keep those arguments out of the normal export.
-The API 35 emulator validation uses the ANGLE graphics backend (`-gpu
-swangle` with the tested emulator).
+See the [fixture and platform verification record](VERIFICATION.md).
 
 ## Follow the implementation
 
-- [Browser scene and controller](browser/) connects the controls to the SDK.
-- [Query input](browser/query_input/) preserves ordered Census options.
-- [Response tree](browser/response_tree/) lazily renders nested response fields.
-- [GDScript SDK](../packages/gdscript/) owns HTTP, response decoding, and the OpenAPI routes.
-- [Census query guide](https://github.com/mozrin/blackclaw/wiki/Query-guide) explains Census filters and pagination.
+- [Browser scene and controller](browser/) coordinate navigation, operations,
+  and the result state.
+- [Game gallery](browser/game_gallery/) owns the art and theme selection.
+- [Safe area](browser/browser_safe_area/) keeps the focused field in view on phones.
+- [Query input](browser/query_input/) preserves ordered Census arguments and
+  repeated keys. [Response tree](browser/response_tree/) creates nested rows as
+  the user opens them.
+- [The GDScript SDK](../packages/gdscript/) owns URLs, request serialization,
+  HTTP and WebSocket transport, decoding, and results. See the
+  [shared contract](../openapi/census.yaml) for the wire behavior.

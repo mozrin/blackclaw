@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: km\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "រុករកជំរឿន"
+
+msgid "QUERY_HEADING"
+msgstr "បង្កើតសំណួរ"
+
+msgid "SERVICE_ID"
+msgstr "លេខសម្គាល់សេវាកម្ម"
+
+msgid "NAMESPACE"
+msgstr "ប្រភពទិន្នន័យហ្គេម"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "ជ្រើសរើសកន្លែងដាក់ឈ្មោះ"
+
+msgid "DISCOVER"
+msgstr "ស្វែងរកបណ្តុំ"
+
+msgid "COLLECTION"
+msgstr "ការប្រមូល"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "ការប្រមូលដែលបានរកឃើញ"
+
+msgid "FILTERS"
+msgstr "ជម្រើសតម្រង និងជំរឿន"
+
+msgid "FILTER_HINT"
+msgstr "បញ្ចូលវាលមួយ = គូតម្លៃក្នុងមួយជួរ។"
+
+msgid "RUN_QUERY"
+msgstr "ស្វែងរក"
+
+msgid "RESULTS"
+msgstr "លទ្ធផល"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "មុន"
+
+msgid "NEXT"
+msgstr "បន្ទាប់"
+
+msgid "COPY_JSON"
+msgstr "ចម្លង JSON"
+
+msgid "FIELD"
+msgstr "វាល"
+
+msgid "VALUE"
+msgstr "តម្លៃ"
+
+msgid "ARRAY"
+msgstr "អារេ"
+
+msgid "OBJECT"
+msgstr "វត្ថុ"
+
+msgid "LANGUAGE"
+msgstr "ភាសា"
+
+msgid "STATUS_IDLE"
+msgstr "ដំណើរការសំណួរដើម្បីពិនិត្យមើលការឆ្លើយតបរបស់វា។"
+
+msgid "STATUS_DISCOVERING"
+msgstr "កំពុងស្វែងរកបណ្តុំ..."
+
+msgid "STATUS_QUERYING"
+msgstr "កំពុងរង់ចាំជំរឿន..."
+
+msgid "STATUS_COLLECTIONS"
+msgstr "បានរកឃើញបណ្តុំ៖ %d"
+
+msgid "STATUS_RETURNED"
+msgstr "កំណត់ត្រាត្រឡប់មកវិញ៖ %d · អុហ្វសិត៖ %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "បញ្ចូលចន្លោះឈ្មោះដើម្បីស្វែងរកបណ្តុំ។"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "បញ្ចូលចន្លោះឈ្មោះ និងបណ្តុំ។"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "ពិនិត្យតម្រងនៅលើបន្ទាត់ %d ។ ប្រើ field=value ហើយទុក pagination ទៅ page controls ។"
+
+msgid "STATUS_HTTP"
+msgstr "ជំរឿនបានត្រឡប់ HTTP %d ។"
+
+msgid "STATUS_CENSUS"
+msgstr "ជំរឿនបានបដិសេធសំណើនេះ។ ពិនិត្យលេខសម្គាល់សេវាកម្ម និងសំណួរ។"
+
+msgid "STATUS_INVALID"
+msgstr "ជំរឿនបានត្រឡប់ឯកសារដែលមិនបានរំពឹងទុក។"
+
+msgid "STATUS_NETWORK"
+msgstr "មិនអាចទាក់ទងជំរឿនបានទេ។ ពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។"
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "លទ្ធផលបានផ្ញើទៅក្ដារតម្បៀតខ្ទាស់។"
+
+msgid "HERO_DESCRIPTION"
+msgstr "ស្វែងរកតួអង្គ ធាតុ និងកំណត់ត្រាហ្គេម។"
+
+msgid "GUIDE_CHARACTER"
+msgstr "ស្វែងរកតួអក្សរ"
+
+msgid "GUIDE_ITEM"
+msgstr "ស្វែងរកធាតុមួយ។"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "ស្វែងរកការប្រកួត"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "ចន្លោះឈ្មោះផ្ទាល់ខ្លួន"
+
+msgid "OPERATION"
+msgstr "អ្វីដែលត្រូវទាញយក"
+
+msgid "OP_QUERY"
+msgstr "មើលកំណត់ត្រា"
+
+msgid "OP_LOOKUP"
+msgstr "ស្វែងរកតាម ID"
+
+msgid "OP_COUNT"
+msgstr "រាប់លទ្ធផល"
+
+msgid "OP_XML_QUERY"
+msgstr "សំណួរជា XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "ស្វែងរកកំណត់ត្រាជា XML"
+
+msgid "OP_XML_COUNT"
+msgstr "រាប់ជា XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "ស្វែងយល់ពីការប្រមូលជា XML"
+
+msgid "OP_IMAGE"
+msgstr "មើលរូបភាពជំរឿនសាធារណៈ"
+
+msgid "OP_EVENTS"
+msgstr "មើលព្រឹត្តិការណ៍ PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "លេខសម្គាល់កំណត់ត្រា"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "សាកល្បងកំណត់ត្រាឧទាហរណ៍"
+
+msgid "ASSET_PATH"
+msgstr "ផ្លូវរូបភាពសាធារណៈ"
+
+msgid "EVENT_CHARACTERS"
+msgstr "លេខសម្គាល់តួអក្សរ"
+
+msgid "EVENT_WORLDS"
+msgstr "លេខសម្គាល់ពិភពលោក"
+
+msgid "EVENT_NAMES"
+msgstr "ឈ្មោះព្រឹត្តិការណ៍"
+
+msgid "EVENT_HINT"
+msgstr "បញ្ចូលយ៉ាងហោចណាស់តួអក្សរមួយ ឬលេខសម្គាល់ពិភពលោក។ បំបែកតម្លៃច្រើនដោយសញ្ញាក្បៀស។"
+
+msgid "ADVANCED"
+msgstr "ជម្រើសកម្រិតខ្ពស់"
+
+msgid "PROJECTION"
+msgstr "វាលដែលត្រូវបង្ហាញ"
+
+msgid "SORT"
+msgstr "តម្រៀបតាម"
+
+msgid "JOIN"
+msgstr "ចូលរួម"
+
+msgid "RESOLVE"
+msgstr "ដោះស្រាយ"
+
+msgid "PAGE_SIZE"
+msgstr "កំណត់ត្រាក្នុងមួយទំព័រ"
+
+msgid "DISCOVER_SHORT"
+msgstr "បណ្តុំ"
+
+msgid "COPY_RESULT"
+msgstr "ចម្លង"
+
+msgid "LOAD_IMAGE"
+msgstr "ផ្ទុករូបភាព"
+
+msgid "LOOKUP_RECORD"
+msgstr "ស្វែងរកកំណត់ត្រា"
+
+msgid "START_EVENTS"
+msgstr "ចាប់ផ្តើមការផ្សាយ"
+
+msgid "STOP_EVENTS"
+msgstr "បញ្ឈប់ការផ្សាយ"
+
+msgid "STATUS_NEED_ID"
+msgstr "បញ្ចូលលេខសម្គាល់កំណត់ត្រា ឬសាកល្បងឧទាហរណ៍។"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "បញ្ចូលផ្លូវរូបភាពសាធារណៈពីកំណត់ត្រាជំរឿន។"
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "បញ្ចូលចំនួនកំណត់ត្រាវិជ្ជមានក្នុងមួយទំព័រ។"
+
+msgid "STATUS_EMPTY"
+msgstr "មិនមានកំណត់ត្រាដែលត្រូវគ្នាទេ។ សាកល្បងលេខសម្គាល់ផ្សេងទៀត ឬកែតម្រូវតម្រងរបស់អ្នក។"
+
+msgid "STATUS_RECORD"
+msgstr "បានរកឃើញកំណត់ត្រា។"
+
+msgid "STATUS_DOCUMENT"
+msgstr "ការឆ្លើយតបបានទទួល។ បើកវាលខាងក្រោមដើម្បីពិនិត្យមើលវា។"
+
+msgid "STATUS_COUNT"
+msgstr "កំណត់ត្រាដែលត្រូវគ្នា៖ %s"
+
+msgid "STATUS_XML"
+msgstr "បានទទួលការឆ្លើយតប XML ។"
+
+msgid "STATUS_IMAGE"
+msgstr "រូបភាពសាធារណៈត្រូវបានផ្ទុក។ ច្បាប់ចម្លងរួមបញ្ចូលអាសយដ្ឋានរបស់វា។"
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "រូបភាពនេះមិនអាចបង្ហាញបានទេ។ សាកល្បងផ្លូវ PNG, JPEG ឬ WebP ។"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "ជំរឿនមិនគាំទ្រប្រតិបត្តិការនេះសម្រាប់ការប្រមូលនោះទេ។"
+
+msgid "STATUS_REQUEST"
+msgstr "ពិនិត្យប្រតិបត្តិការដែលបានជ្រើសរើស និងវាលរបស់វា។"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "ជ្រើសរើសវេទិកា PlanetSide 2 សម្រាប់ការផ្សាយព្រឹត្តិការណ៍។"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "បញ្ចូលយ៉ាងហោចណាស់តួអក្សរមួយ ឬលេខសម្គាល់ពិភពលោក។"
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "កំពុងភ្ជាប់ទៅ PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "បានជាវ។ កំពុងរង់ចាំព្រឹត្តិការណ៍..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "ការបញ្ឈប់ការផ្សាយ..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "ការផ្សាយព្រឹត្តិការណ៍ត្រូវបានបិទ។"
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "ផ្សាយផ្ទាល់ · សារ %d បានទទួល"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · កម្រិត ឬចំណាត់ថ្នាក់ %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "បង្ហាញរូបភាពថត"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "បានផ្ទុករូបភាពថត។ កំណត់ត្រាពេញលេញនៅតែមាន។"
+
+msgid "HOME"
+msgstr "ផ្ទះ"
+
+msgid "SEARCH_TITLE"
+msgstr "ស្វែងរកទិន្នន័យហ្គេម"
+
+msgid "BACK"
+msgstr "ត្រឡប់មកវិញ"
+
+msgid "BACK_TO_SEARCH"
+msgstr "ត្រលប់ទៅការស្វែងរក"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "ត្រឡប់ទៅលទ្ធផល"
+
+msgid "DONE"
+msgstr "រួចរាល់"
+
+msgid "SEARCH_DETAILS"
+msgstr "ស្វែងរកព័ត៌មានលម្អិត"
+
+msgid "CHARACTER_LEVEL"
+msgstr "កម្រិត ឬចំណាត់ថ្នាក់ %s"
+
+msgid "LIST_ENTRY"
+msgstr "ធាតុ %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "កំណត់ត្រាដែលត្រូវគ្នា។"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "អំពីការឆ្លើយតបនេះ។"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "វាលជំរឿន៖ %s ។ មិនមានការពិពណ៌នាទេ។"
+
+msgid "MORE_FIELDS"
+msgstr "បង្ហាញច្រើនទៀត"
+
+msgid "NOTHING_LISTED"
+msgstr "គ្មាន​អ្វី​ក្នុង​បញ្ជី"
+
+msgid "VIEW_DETAILS"
+msgstr "មើលព័ត៌មានលម្អិត"
+
+msgid "NO_VALUE"
+msgstr "មិនបានផ្តល់តម្លៃទេ។"
+
+msgid "EMPTY_TEXT"
+msgstr "ទទេ"
+
+msgid "YES"
+msgstr "បាទ"
+
+msgid "NO"
+msgstr "ទេ"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "លេខសម្គាល់មូលដ្ឋានទិន្នន័យតួអក្សរ"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II ដើមឡើយបានប្រើលេខនេះរួមជាមួយលេខសម្គាល់ម៉ាស៊ីនមេដើម្បីកំណត់អត្តសញ្ញាណតួអក្សរមួយ។ ប្រើលេខសម្គាល់តួអក្សរសាធារណៈសម្រាប់ការរកមើលនៅទីនេះ។"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "ជំនាញសិប្បកម្មបន្ទាប់បន្សំ"
+
+msgid "FIELD_TRADES"
+msgstr "ជំនាញសិប្បកម្ម"
+
+msgid "FIELD_STATS"
+msgstr "ចរិតលក្ខណៈ"
+
+msgid "FIELD_STATISTICS"
+msgstr "ការលេងហ្គេមសរុប និងកំណត់ត្រា"
+
+msgid "FIELD_PVP"
+msgstr "ការប្រកួតរវាងអ្នកលេងទល់នឹងអ្នកលេង"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "វឌ្ឍនភាពជំនួស"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "បាន​បញ្ជា​ឱ្យ​មាន​ការ​រីក​ចម្រើន​ជំនួស"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "បរិក្ខារ"
+
+msgid "FIELD_APPEARANCE"
+msgstr "ឧបករណ៍រូបរាង"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "ម៉ោនបច្ចុប្បន្ន"
+
+msgid "FIELD_MOUNTS"
+msgstr "ភ្នំ"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "ស្គាល់បច្ចុប្បន្ន"
+
+msgid "FIELD_FAMILIARS"
+msgstr "អ្នកស្គាល់"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "ម៉ោនត្រូវបានប្រើសម្រាប់រូបរាង"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "ធ្លាប់ស្គាល់សម្រាប់រូបរាង"
+
+msgid "FIELD_LOCATION"
+msgstr "ព័ត៌មានម៉ាស៊ីនមេ"
+
+msgid "FIELD_SERVER_ID"
+msgstr "លេខសម្គាល់ម៉ាស៊ីនមេ"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "ពេលវេលាលេង"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "ពេលវេលាលេងសរុបគិតជាវិនាទី។"
+
+msgid "FIELD_TIMESTAMP"
+msgstr "ពេលវេលាជំរឿន"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "បច្ចុប្បន្នភាពចុងក្រោយ"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "ពេលវេលាដែលបានកត់ត្រាដោយជំរឿនគិតជាវិនាទីចាប់តាំងពីថ្ងៃទី 1 ខែមករា ឆ្នាំ 1970 UTC ។"
+
+msgid "FIELD_PROFILE"
+msgstr "ទម្រង់តួអក្សរ"
+
+msgid "FIELD_RESISTANCES"
+msgstr "ភាពធន់នឹងការខូចខាត"
+
+msgid "FIELD_LAST_NAME"
+msgstr "នាមត្រកូល"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "ឈ្មោះដំបូង"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "ឈ្មោះដែលប្រើសម្រាប់ការស្វែងរកដែលមិនប្រកាន់អក្សរតូចធំ"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "បង្ហាញឈ្មោះ"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "លេខសម្គាល់តួអក្សរ"
+
+msgid "FIELD_ITEM_ID"
+msgstr "លេខសម្គាល់ធាតុ"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "លេខសម្គាល់សាធារណៈ"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "ប្រើលេខនេះដើម្បីរកមើលតួអក្សរនៅក្នុងជំរឿន។"
+
+msgid "FIELD_GUILD_ID"
+msgstr "លេខសម្គាល់ Guild"
+
+msgid "FIELD_LEVEL"
+msgstr "កម្រិត"
+
+msgid "FIELD_NAME"
+msgstr "ឈ្មោះ"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "បទពិសោធន៍"
+
+msgid "FIELD_SKILLS"
+msgstr "ជំនាញ"
+
+msgid "FIELD_GUILD"
+msgstr "Guild"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "សមិទ្ធិផល"
+
+msgid "FIELD_QUESTS"
+msgstr "ដំណើរស្វែងរក"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "ការពិពណ៌នា"
+
+msgid "FIELD_SPELLS"
+msgstr "អក្ខរាវិរុទ្ធ"
+
+msgid "FIELD_DUNGEONS"
+msgstr "គុកងងឹត"
+
+msgid "FIELD_SERVER"
+msgstr "ម៉ាស៊ីនមេ"
+
+msgid "FIELD_VISIBILITY"
+msgstr "ភាពមើលឃើញជាសាធារណៈ"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "តម្លៃ 1 មានន័យថាព័ត៌មានលម្អិតរបស់តួអក្សរគឺសាធារណៈ។"
+
+msgid "FIELD_VERSION"
+msgstr "កំណែថត"
+
+msgid "FIELD_MERCENARIES"
+msgstr "ទាហានស៊ីឈ្នួលកាន់កាប់"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "ជីវប្រវត្តិ"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "បណ្តុំ"
+
+msgid "FIELD_ASCENSION"
+msgstr "ថ្នាក់ឡើងសោយរាជ្យ"
+
+msgid "FIELD_HOUSES"
+msgstr "លំនៅដ្ឋាន"
+
+msgid "FIELD_FACTIONS"
+msgstr "បក្សពួក"
+
+msgid "FIELD_LANGUAGES"
+msgstr "ភាសា"
+
+msgid "FIELD_ACCOUNT"
+msgstr "ព័ត៌មានគណនី"
+
+msgid "FIELD_ARENA"
+msgstr "លទ្ធផលសង្វៀន"
+
+msgid "FIELD_CHECKSUM"
+msgstr "កត់ត្រាមូលប្បទានប័ត្រ"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "លេខដែលជួយរកឃើញការផ្លាស់ប្តូរក្នុងកំណត់ត្រា។"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "ចំនួនការប្រកួត"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "ផ្សេងទៀត…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "ផ្សេងទៀត…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "ជ្រើសសំណុំទិន្នន័យ"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "ជ្រើស %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "តួអង្គ"
+
+msgid "COLLECTION_ITEMS"
+msgstr "វត្ថុ"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "ការប្រកួត"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "មិនអាចផ្ទុកសំណុំទិន្នន័យបានទេ។ សាកម្តងទៀត ឬបញ្ចូលឈ្មោះ។"
+
+msgid "COLLECTION_INFO"
+msgstr "អំពីការប្រមូលនេះ។"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "ឈ្មោះជំរឿន៖ %s ។ ប្រសិនបើអ្នកបញ្ចូលវានៅក្រោម ផ្សេងទៀត សូមប្រើឈ្មោះពិតប្រាកដនេះ។"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "ទម្រង់អ្នកលេងសាធារណៈ រួមទាំងឈ្មោះ និងដំណើរការដែលហ្គេមចែករំលែកពួកគេ។"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "ធាតុដែលមាននៅក្នុងហ្គេម ជាមួយនឹងព័ត៌មានលម្អិតដូចជាឈ្មោះ ការពិពណ៌នា និងប្រភេទនៅពេលមាន។"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "កាលវិភាគការប្រកួត Magic Online និងព័ត៌មានលម្អិតអំពីព្រឹត្តិការណ៍របស់ពួកគេ។"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "ភាគីខាងអ្នកលេងអាចចូលរួមក្នុងហ្គេម។"

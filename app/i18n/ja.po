@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "国勢調査を調べる"
+
+msgid "QUERY_HEADING"
+msgstr "クエリを作成する"
+
+msgid "SERVICE_ID"
+msgstr "サービスID"
+
+msgid "NAMESPACE"
+msgstr "ゲームデータの提供元"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "ネームスペースを選択してください"
+
+msgid "DISCOVER"
+msgstr "コレクションを探す"
+
+msgid "COLLECTION"
+msgstr "コレクション"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "発見されたコレクション"
+
+msgid "FILTERS"
+msgstr "フィルターと国勢調査のオプション"
+
+msgid "FILTER_HINT"
+msgstr "1 行に 1 つのフィールド=値のペアを入力します。"
+
+msgid "RUN_QUERY"
+msgstr "検索"
+
+msgid "RESULTS"
+msgstr "結果"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "前へ"
+
+msgid "NEXT"
+msgstr "次へ"
+
+msgid "COPY_JSON"
+msgstr "JSONをコピー"
+
+msgid "FIELD"
+msgstr "フィールド"
+
+msgid "VALUE"
+msgstr "値"
+
+msgid "ARRAY"
+msgstr "配列"
+
+msgid "OBJECT"
+msgstr "オブジェクト"
+
+msgid "LANGUAGE"
+msgstr "言語"
+
+msgid "STATUS_IDLE"
+msgstr "クエリを実行してその応答を検査します。"
+
+msgid "STATUS_DISCOVERING"
+msgstr "コレクションを発見中…"
+
+msgid "STATUS_QUERYING"
+msgstr "国勢調査を待っています…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "見つかったコレクション: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "返されたレコード: %d · オフセット: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "コレクションを検出するには、名前空間を入力します。"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "名前空間とコレクションを入力します。"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "%d 行のフィルタを確認してください。 field=value を使用し、ページネーションはページ コントロールに任せます。"
+
+msgid "STATUS_HTTP"
+msgstr "国勢調査は HTTP %d を返しました。"
+
+msgid "STATUS_CENSUS"
+msgstr "国勢調査は要請を拒否した。サービスIDを確認して問い合わせてください。"
+
+msgid "STATUS_INVALID"
+msgstr "国勢調査から予期せぬ文書が返ってきた。"
+
+msgid "STATUS_NETWORK"
+msgstr "国勢調査に到達できませんでした。接続を確認して再試行してください。"
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "結果はクリップボードに送信されました。"
+
+msgid "HERO_DESCRIPTION"
+msgstr "キャラクター、アイテム、棋譜を検索します。"
+
+msgid "GUIDE_CHARACTER"
+msgstr "キャラクターを探す"
+
+msgid "GUIDE_ITEM"
+msgstr "アイテムを探す"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "トーナメントを探す"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "カスタム名前空間"
+
+msgid "OPERATION"
+msgstr "何を取得するか"
+
+msgid "OP_QUERY"
+msgstr "レコードを表示"
+
+msgid "OP_LOOKUP"
+msgstr "ID で検索"
+
+msgid "OP_COUNT"
+msgstr "一致件数を数える"
+
+msgid "OP_XML_QUERY"
+msgstr "XMLとしてクエリを実行する"
+
+msgid "OP_XML_LOOKUP"
+msgstr "XMLとしてレコードを検索する"
+
+msgid "OP_XML_COUNT"
+msgstr "XMLとしてカウントする"
+
+msgid "OP_XML_DISCOVER"
+msgstr "コレクションを XML として検出する"
+
+msgid "OP_IMAGE"
+msgstr "国勢調査の公開画像を表示する"
+
+msgid "OP_EVENTS"
+msgstr "PlanetSide イベントを見る"
+
+msgid "RECORD_ID"
+msgstr "レコードID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "サンプルレコードを試してみる"
+
+msgid "ASSET_PATH"
+msgstr "パブリックイメージパス"
+
+msgid "EVENT_CHARACTERS"
+msgstr "キャラクターID"
+
+msgid "EVENT_WORLDS"
+msgstr "世界ID"
+
+msgid "EVENT_NAMES"
+msgstr "イベント名"
+
+msgid "EVENT_HINT"
+msgstr "少なくとも 1 つのキャラクターまたはワールド ID を入力します。複数の値はカンマで区切ります。"
+
+msgid "ADVANCED"
+msgstr "詳細オプション"
+
+msgid "PROJECTION"
+msgstr "表示するフィールド"
+
+msgid "SORT"
+msgstr "並べ替え順"
+
+msgid "JOIN"
+msgstr "参加する"
+
+msgid "RESOLVE"
+msgstr "解決する"
+
+msgid "PAGE_SIZE"
+msgstr "ページあたりのレコード数"
+
+msgid "DISCOVER_SHORT"
+msgstr "コレクション"
+
+msgid "COPY_RESULT"
+msgstr "コピー"
+
+msgid "LOAD_IMAGE"
+msgstr "画像の読み込み"
+
+msgid "LOOKUP_RECORD"
+msgstr "レコードの検索"
+
+msgid "START_EVENTS"
+msgstr "ストリームを開始する"
+
+msgid "STOP_EVENTS"
+msgstr "ストリームを停止する"
+
+msgid "STATUS_NEED_ID"
+msgstr "レコード ID を入力するか、例を試してください。"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "国勢調査記録からのパブリック イメージ パスを入力します。"
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "ページごとに正のレコード数を入力します。"
+
+msgid "STATUS_EMPTY"
+msgstr "一致するレコードはありません。別の ID を試すか、フィルターを調整してください。"
+
+msgid "STATUS_RECORD"
+msgstr "レコードが見つかりました。"
+
+msgid "STATUS_DOCUMENT"
+msgstr "応答を受信しました。以下のフィールドを開いて確認してください。"
+
+msgid "STATUS_COUNT"
+msgstr "一致するレコード: %s"
+
+msgid "STATUS_XML"
+msgstr "XML 応答を受信しました。"
+
+msgid "STATUS_IMAGE"
+msgstr "パブリックイメージがロードされました。コピーにはアドレスが含まれます。"
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "この画像は表示できませんでした。 PNG、JPEG、または WebP パスを試してください。"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "国勢調査は、コレクションに対するこの操作をサポートしていません。"
+
+msgid "STATUS_REQUEST"
+msgstr "選択した操作とそのフィールドを確認します。"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "イベント ストリームには PlanetSide 2 プラットフォームを選択してください。"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "少なくとも 1 つのキャラクターまたはワールド ID を入力します。"
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "PlanetSide に接続中…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "購読しました。イベントを待っています…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "ストリームを停止しています…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "イベントストリームは終了しました。"
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "ライブ · %d メッセージを受信しました"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · レベルまたはランク %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "記録画像を表示"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "録画画像が読み込まれました。完全な記録はまだ入手可能です。"
+
+msgid "HOME"
+msgstr "ホーム"
+
+msgid "SEARCH_TITLE"
+msgstr "ゲームデータを探す"
+
+msgid "BACK"
+msgstr "戻る"
+
+msgid "BACK_TO_SEARCH"
+msgstr "検索に戻る"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "結果に戻る"
+
+msgid "DONE"
+msgstr "完了"
+
+msgid "SEARCH_DETAILS"
+msgstr "詳細検索"
+
+msgid "CHARACTER_LEVEL"
+msgstr "レベルまたはランク %s"
+
+msgid "LIST_ENTRY"
+msgstr "エントリ %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "一致するレコード"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "この回答について"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "国勢調査フィールド: %s。説明はありません。"
+
+msgid "MORE_FIELDS"
+msgstr "もっと見る"
+
+msgid "NOTHING_LISTED"
+msgstr "何も記載されていません"
+
+msgid "VIEW_DETAILS"
+msgstr "詳細を見る"
+
+msgid "NO_VALUE"
+msgstr "値が指定されていません"
+
+msgid "EMPTY_TEXT"
+msgstr "空白"
+
+msgid "YES"
+msgstr "はい"
+
+msgid "NO"
+msgstr "いいえ"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "キャラクターデータベースID"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II は当初、キャラクターを識別するためにこの番号をサーバー ID と一緒に使用していました。ここでの検索には公開キャラクター ID を使用します。"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "二次製作スキル"
+
+msgid "FIELD_TRADES"
+msgstr "クラフトスキル"
+
+msgid "FIELD_STATS"
+msgstr "キャラクターの属性"
+
+msgid "FIELD_STATISTICS"
+msgstr "ゲームプレイの合計と記録"
+
+msgid "FIELD_PVP"
+msgstr "プレイヤー対プレイヤーの戦闘"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "代替の進歩"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "注文された代替の進歩"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "設備"
+
+msgid "FIELD_APPEARANCE"
+msgstr "外観装備"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "現在のマウント"
+
+msgid "FIELD_MOUNTS"
+msgstr "マウント"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "現在の使い魔"
+
+msgid "FIELD_FAMILIARS"
+msgstr "使い魔"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "外観に使用したマウント"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "外観に使用されるおなじみ"
+
+msgid "FIELD_LOCATION"
+msgstr "サーバー情報"
+
+msgid "FIELD_SERVER_ID"
+msgstr "サーバーID"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "プレイ時間"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "合計再生時間 (秒単位)。"
+
+msgid "FIELD_TIMESTAMP"
+msgstr "国勢調査のタイムスタンプ"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "最終更新"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "1970 年 1 月 1 日 (協定世界時) からの国勢調査によって記録された時間 (秒単位)。"
+
+msgid "FIELD_PROFILE"
+msgstr "キャラクタープロフィール"
+
+msgid "FIELD_RESISTANCES"
+msgstr "ダメージ耐性"
+
+msgid "FIELD_LAST_NAME"
+msgstr "姓"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "名"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "大文字と小文字を区別しない検索に使用される名前"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "表示名"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "キャラクターID"
+
+msgid "FIELD_ITEM_ID"
+msgstr "アイテムID"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "パブリックID"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "この番号を使用して国勢調査でキャラクターを検索します。"
+
+msgid "FIELD_GUILD_ID"
+msgstr "ギルドID"
+
+msgid "FIELD_LEVEL"
+msgstr "レベル"
+
+msgid "FIELD_NAME"
+msgstr "名前"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "経験"
+
+msgid "FIELD_SKILLS"
+msgstr "スキル"
+
+msgid "FIELD_GUILD"
+msgstr "ギルド"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "業績"
+
+msgid "FIELD_QUESTS"
+msgstr "クエスト"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "説明"
+
+msgid "FIELD_SPELLS"
+msgstr "呪文"
+
+msgid "FIELD_DUNGEONS"
+msgstr "ダンジョン"
+
+msgid "FIELD_SERVER"
+msgstr "サーバー"
+
+msgid "FIELD_VISIBILITY"
+msgstr "一般公開"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "値 1 は、キャラクターの詳細が公開されていることを意味します。"
+
+msgid "FIELD_VERSION"
+msgstr "レコードバージョン"
+
+msgid "FIELD_MERCENARIES"
+msgstr "所有する傭兵"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "略歴"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "コレクション"
+
+msgid "FIELD_ASCENSION"
+msgstr "アセンションクラス"
+
+msgid "FIELD_HOUSES"
+msgstr "ハウジング"
+
+msgid "FIELD_FACTIONS"
+msgstr "派閥"
+
+msgid "FIELD_LANGUAGES"
+msgstr "言語"
+
+msgid "FIELD_ACCOUNT"
+msgstr "アカウント情報"
+
+msgid "FIELD_ARENA"
+msgstr "アリーナの結果"
+
+msgid "FIELD_CHECKSUM"
+msgstr "レコードチェックサム"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "レコードの変更を検出するのに役立つ番号。"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "試合数"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "その他…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "その他…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "コレクションを選択"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "%s を選択"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "キャラクター"
+
+msgid "COLLECTION_ITEMS"
+msgstr "アイテム"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "トーナメント"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "コレクションを読み込めませんでした。再試行するか名前を入力してください。"
+
+msgid "COLLECTION_INFO"
+msgstr "このコレクションについて"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "国勢調査名: %s。 「その他」に入力する場合は、この正確な名前を使用してください。"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "ゲームが共有する名前と進行状況を含むパブリック プレイヤー プロフィール。"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "ゲーム内で利用可能なアイテム。利用可能な場合は、名前、説明、カテゴリなどの詳細が表示されます。"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "予定されている Magic Online トーナメントとそのイベントの詳細。"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "プレイヤーがゲームに参加できるサイド。"

@@ -7,9 +7,12 @@
   "ps2_inventory": {
     "datatype_list": [
       {"name": "character", "indexes": [["character_id"]]},
-      {"name": "faction", "indexes": [["faction_id"]]}
+      {"name": "characters_item", "indexes": [["character_id"]]},
+      {"name": "characters_item_stat", "indexes": [["character_id"]]},
+      {"name": "faction", "indexes": [["faction_id"]]},
+      {"name": "item", "indexes": [["item_id"]]}
     ],
-    "returned": 2
+    "returned": 5
   },
   "stream_event": {
     "service": "event",
@@ -52,6 +55,14 @@
   },
   "dcuo_character": {
     "character_list": [{"character_id": "9007199254740993", "name": "Fixture", "level": "30"}],
+    "returned": 1
+  },
+  "ps2_item": {
+    "item_list": [{
+      "item_id": 9007199254740993,
+      "name": {"en": "Fixture item"},
+      "image_path": "/files/ps2/images/static/5391.png"
+    }],
     "returned": 1
   },
   "mtgo_tournament": {

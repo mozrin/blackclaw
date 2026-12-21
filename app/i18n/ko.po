@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "인구 조사 살펴보기"
+
+msgid "QUERY_HEADING"
+msgstr "쿼리 작성"
+
+msgid "SERVICE_ID"
+msgstr "서비스 ID"
+
+msgid "NAMESPACE"
+msgstr "게임 데이터 출처"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "네임스페이스 선택"
+
+msgid "DISCOVER"
+msgstr "컬렉션 찾기"
+
+msgid "COLLECTION"
+msgstr "컬렉션"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "발견된 컬렉션"
+
+msgid "FILTERS"
+msgstr "필터 및 인구 조사 옵션"
+
+msgid "FILTER_HINT"
+msgstr "한 줄에 하나의 필드=값 쌍을 입력하세요."
+
+msgid "RUN_QUERY"
+msgstr "검색"
+
+msgid "RESULTS"
+msgstr "결과"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "이전"
+
+msgid "NEXT"
+msgstr "다음"
+
+msgid "COPY_JSON"
+msgstr "JSON 복사"
+
+msgid "FIELD"
+msgstr "필드"
+
+msgid "VALUE"
+msgstr "가치"
+
+msgid "ARRAY"
+msgstr "배열"
+
+msgid "OBJECT"
+msgstr "객체"
+
+msgid "LANGUAGE"
+msgstr "언어"
+
+msgid "STATUS_IDLE"
+msgstr "쿼리를 실행하여 응답을 검사합니다."
+
+msgid "STATUS_DISCOVERING"
+msgstr "컬렉션을 발견하는 중…"
+
+msgid "STATUS_QUERYING"
+msgstr "인구조사를 기다리는 중…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "발견된 컬렉션: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "반환된 레코드: %d · 오프셋: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "컬렉션을 검색하려면 네임스페이스를 입력하세요."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "네임스페이스와 컬렉션을 입력합니다."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "%d 라인의 필터를 확인하세요. field=value를 사용하고 페이지 매김을 페이지 컨트롤에 그대로 둡니다."
+
+msgid "STATUS_HTTP"
+msgstr "인구조사에서 HTTP %d를 반환했습니다."
+
+msgid "STATUS_CENSUS"
+msgstr "인구조사팀은 요청을 거부했습니다. 서비스 ID를 확인하고 쿼리하세요."
+
+msgid "STATUS_INVALID"
+msgstr "인구조사에서 예상치 못한 문서를 반환했습니다."
+
+msgid "STATUS_NETWORK"
+msgstr "인구조사에 접속할 수 없습니다. 연결을 확인하고 다시 시도해 보세요."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "결과가 클립보드로 전송되었습니다."
+
+msgid "HERO_DESCRIPTION"
+msgstr "캐릭터, 아이템, 게임 기록을 찾아보세요."
+
+msgid "GUIDE_CHARACTER"
+msgstr "캐릭터 찾기"
+
+msgid "GUIDE_ITEM"
+msgstr "항목 찾기"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "토너먼트 찾기"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "커스텀 네임스페이스"
+
+msgid "OPERATION"
+msgstr "검색할 항목"
+
+msgid "OP_QUERY"
+msgstr "레코드 탐색"
+
+msgid "OP_LOOKUP"
+msgstr "ID로 찾기"
+
+msgid "OP_COUNT"
+msgstr "일치 개수 확인"
+
+msgid "OP_XML_QUERY"
+msgstr "XML로 쿼리"
+
+msgid "OP_XML_LOOKUP"
+msgstr "XML로 레코드 찾기"
+
+msgid "OP_XML_COUNT"
+msgstr "XML로 계산"
+
+msgid "OP_XML_DISCOVER"
+msgstr "XML로 컬렉션 검색"
+
+msgid "OP_IMAGE"
+msgstr "공개 인구조사 이미지 보기"
+
+msgid "OP_EVENTS"
+msgstr "PlanetSide 이벤트 시청"
+
+msgid "RECORD_ID"
+msgstr "레코드 ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "예시 레코드를 사용해 보세요"
+
+msgid "ASSET_PATH"
+msgstr "공개 이미지 경로"
+
+msgid "EVENT_CHARACTERS"
+msgstr "캐릭터 ID"
+
+msgid "EVENT_WORLDS"
+msgstr "세계 ID"
+
+msgid "EVENT_NAMES"
+msgstr "이벤트 이름"
+
+msgid "EVENT_HINT"
+msgstr "캐릭터 또는 월드 ID를 1개 이상 입력하세요. 여러 값을 쉼표로 구분하세요."
+
+msgid "ADVANCED"
+msgstr "고급 옵션"
+
+msgid "PROJECTION"
+msgstr "표시할 필드"
+
+msgid "SORT"
+msgstr "정렬 기준"
+
+msgid "JOIN"
+msgstr "가입"
+
+msgid "RESOLVE"
+msgstr "해결"
+
+msgid "PAGE_SIZE"
+msgstr "페이지당 기록"
+
+msgid "DISCOVER_SHORT"
+msgstr "컬렉션"
+
+msgid "COPY_RESULT"
+msgstr "복사"
+
+msgid "LOAD_IMAGE"
+msgstr "이미지 로드"
+
+msgid "LOOKUP_RECORD"
+msgstr "기록 찾기"
+
+msgid "START_EVENTS"
+msgstr "스트림 시작"
+
+msgid "STOP_EVENTS"
+msgstr "스트림 중지"
+
+msgid "STATUS_NEED_ID"
+msgstr "레코드 ID를 입력하거나 예시를 시도해 보세요."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "인구 조사 기록의 공개 이미지 경로를 입력하세요."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "페이지당 레코드 수를 양수로 입력하세요."
+
+msgid "STATUS_EMPTY"
+msgstr "일치하는 기록이 없습니다. 다른 ID를 시도하거나 필터를 조정하세요."
+
+msgid "STATUS_RECORD"
+msgstr "기록이 발견되었습니다."
+
+msgid "STATUS_DOCUMENT"
+msgstr "응답을 받았습니다. 아래 필드를 열어서 확인해 보세요."
+
+msgid "STATUS_COUNT"
+msgstr "일치 기록: %s"
+
+msgid "STATUS_XML"
+msgstr "XML 응답이 수신되었습니다."
+
+msgid "STATUS_IMAGE"
+msgstr "공개 이미지가 로드되었습니다. 사본에는 주소가 포함되어 있습니다."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "이 이미지를 표시할 수 없습니다. PNG, JPEG 또는 WebP 경로를 사용해 보세요."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "인구 조사에서는 컬렉션에 대해 이 작업을 지원하지 않습니다."
+
+msgid "STATUS_REQUEST"
+msgstr "선택한 작업과 해당 필드를 확인하세요."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "이벤트 스트림을 위해 PlanetSide 2 플랫폼을 선택하세요."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "캐릭터 또는 월드 ID를 1개 이상 입력하세요."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "플래닛사이드에 연결하는 중…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "구독했습니다. 이벤트를 기다리는 중…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "스트림을 중지하는 중…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "이벤트 스트림이 종료되었습니다."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "라이브 · %d 메시지 수신"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · 레벨 또는 순위 %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "기록 이미지 표시"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "녹화 이미지가 로드되었습니다. 전체 기록은 아직 제공됩니다."
+
+msgid "HOME"
+msgstr "홈"
+
+msgid "SEARCH_TITLE"
+msgstr "게임 데이터 찾기"
+
+msgid "BACK"
+msgstr "뒤로"
+
+msgid "BACK_TO_SEARCH"
+msgstr "검색으로 돌아가기"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "결과로 돌아가기"
+
+msgid "DONE"
+msgstr "완료"
+
+msgid "SEARCH_DETAILS"
+msgstr "세부정보 검색"
+
+msgid "CHARACTER_LEVEL"
+msgstr "레벨 또는 순위 %s"
+
+msgid "LIST_ENTRY"
+msgstr "항목 %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "일치하는 기록"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "이 응답 정보"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "인구조사 필드: %s. 설명이 없습니다."
+
+msgid "MORE_FIELDS"
+msgstr "더 보기"
+
+msgid "NOTHING_LISTED"
+msgstr "나열된 항목이 없습니다."
+
+msgid "VIEW_DETAILS"
+msgstr "세부정보 보기"
+
+msgid "NO_VALUE"
+msgstr "제공된 값이 없습니다."
+
+msgid "EMPTY_TEXT"
+msgstr "공백"
+
+msgid "YES"
+msgstr "예"
+
+msgid "NO"
+msgstr "아니요"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "캐릭터 데이터베이스 ID"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II는 원래 캐릭터를 식별하기 위해 서버 ID와 함께 이 번호를 사용했습니다. 여기에서 조회하려면 공개 캐릭터 ID를 사용하세요."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "보조 제작 스킬"
+
+msgid "FIELD_TRADES"
+msgstr "제작 기술"
+
+msgid "FIELD_STATS"
+msgstr "캐릭터 속성"
+
+msgid "FIELD_STATISTICS"
+msgstr "게임플레이 총계 및 기록"
+
+msgid "FIELD_PVP"
+msgstr "플레이어 대 플레이어 전투"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "대체 발전"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "대체 발전 주문"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "장비"
+
+msgid "FIELD_APPEARANCE"
+msgstr "외관 장비"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "현재 마운트"
+
+msgid "FIELD_MOUNTS"
+msgstr "마운트"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "현재 친숙한"
+
+msgid "FIELD_FAMILIARS"
+msgstr "아는 사람"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "외관에 사용되는 마운트"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "외관에 사용되는 익숙한"
+
+msgid "FIELD_LOCATION"
+msgstr "서버정보"
+
+msgid "FIELD_SERVER_ID"
+msgstr "서버ID"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "플레이 시간"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "총 재생 시간(초)입니다."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "인구조사 타임스탬프"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "마지막 업데이트"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "1970년 1월 1일 UTC 이후 인구 조사에 의해 기록된 시간(초)입니다."
+
+msgid "FIELD_PROFILE"
+msgstr "캐릭터 프로필"
+
+msgid "FIELD_RESISTANCES"
+msgstr "손상 저항"
+
+msgid "FIELD_LAST_NAME"
+msgstr "성"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "이름"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "대소문자를 구분하지 않는 검색에 사용되는 이름"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "표시 이름"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "캐릭터ID"
+
+msgid "FIELD_ITEM_ID"
+msgstr "아이템 ID"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "공개 ID"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "이 번호를 사용하여 인구 조사에서 해당 인물을 찾아보세요."
+
+msgid "FIELD_GUILD_ID"
+msgstr "길드 아이디"
+
+msgid "FIELD_LEVEL"
+msgstr "레벨"
+
+msgid "FIELD_NAME"
+msgstr "이름"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "경험"
+
+msgid "FIELD_SKILLS"
+msgstr "기술"
+
+msgid "FIELD_GUILD"
+msgstr "길드"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "업적"
+
+msgid "FIELD_QUESTS"
+msgstr "퀘스트"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "설명"
+
+msgid "FIELD_SPELLS"
+msgstr "주문"
+
+msgid "FIELD_DUNGEONS"
+msgstr "던전"
+
+msgid "FIELD_SERVER"
+msgstr "서버"
+
+msgid "FIELD_VISIBILITY"
+msgstr "공개 가시성"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "값이 1이면 캐릭터의 세부 정보가 공개됨을 의미합니다."
+
+msgid "FIELD_VERSION"
+msgstr "음반 버전"
+
+msgid "FIELD_MERCENARIES"
+msgstr "소유한 용병"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "약력"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "컬렉션"
+
+msgid "FIELD_ASCENSION"
+msgstr "승천 수업"
+
+msgid "FIELD_HOUSES"
+msgstr "주택"
+
+msgid "FIELD_FACTIONS"
+msgstr "세력"
+
+msgid "FIELD_LANGUAGES"
+msgstr "언어"
+
+msgid "FIELD_ACCOUNT"
+msgstr "계정 정보"
+
+msgid "FIELD_ARENA"
+msgstr "아레나 결과"
+
+msgid "FIELD_CHECKSUM"
+msgstr "레코드 체크섬"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "기록의 변경 사항을 감지하는 데 도움이 되는 숫자입니다."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "경기 수"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "기타…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "기타…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "컬렉션 선택"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "%s 선택"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "캐릭터"
+
+msgid "COLLECTION_ITEMS"
+msgstr "아이템"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "토너먼트"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "컬렉션을 불러오지 못했습니다. 다시 시도하거나 이름을 입력하세요."
+
+msgid "COLLECTION_INFO"
+msgstr "이 컬렉션 정보"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "인구 조사 이름: %s. 기타에 입력하는 경우 정확한 이름을 사용하세요."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "게임에서 공유하는 이름 및 진행 상황을 포함한 공개 플레이어 프로필입니다."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "게임에서 사용할 수 있는 항목으로, 사용 가능한 경우 이름, 설명, 카테고리 등의 세부정보가 포함됩니다."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "예정된 매직 온라인 토너먼트 및 이벤트 세부정보."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "측면 플레이어가 게임에 참여할 수 있습니다."

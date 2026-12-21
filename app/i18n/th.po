@@ -1,19 +1,20 @@
+# Blackclaw UI. Initial machine-assisted translation.
 msgid ""
 msgstr ""
 "Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "BROWSER_TITLE"
-msgstr "ตัวเรียกดูข้อมูล Census"
+msgstr "สำรวจ Census"
 
 msgid "QUERY_HEADING"
-msgstr "ค้นหาในคอลเลกชัน"
+msgstr "สร้างคำค้น"
 
 msgid "SERVICE_ID"
 msgstr "รหัสบริการ"
 
 msgid "NAMESPACE"
-msgstr "เนมสเปซ"
+msgstr "แหล่งข้อมูลเกม"
 
 msgid "KNOWN_NAMESPACES"
 msgstr "เลือกเนมสเปซ"
@@ -103,4 +104,454 @@ msgid "STATUS_NETWORK"
 msgstr "เชื่อมต่อ Census ไม่ได้ ตรวจสอบการเชื่อมต่อและลองอีกครั้ง"
 
 msgid "STATUS_COPY_REQUESTED"
-msgstr "ส่ง JSON ไปยังคลิปบอร์ดแล้ว"
+msgstr "ส่งผลลัพธ์ไปยังคลิปบอร์ดแล้ว"
+
+msgid "HERO_DESCRIPTION"
+msgstr "ค้นหาตัวละคร ไอเทม และระเบียนจากข้อมูลเกมสาธารณะ"
+
+msgid "GUIDE_CHARACTER"
+msgstr "ค้นหาตัวละคร"
+
+msgid "GUIDE_ITEM"
+msgstr "ค้นหาไอเทม"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "ค้นหาการแข่งขัน"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "เนมสเปซที่กำหนดเอง"
+
+msgid "OPERATION"
+msgstr "ข้อมูลที่ต้องการ"
+
+msgid "OP_QUERY"
+msgstr "เรียกดูข้อมูล"
+
+msgid "OP_LOOKUP"
+msgstr "ค้นหาด้วยรหัส"
+
+msgid "OP_COUNT"
+msgstr "นับผลการค้นหา"
+
+msgid "OP_XML_QUERY"
+msgstr "ค้นและแสดง XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "ค้นหาระเบียนเป็น XML"
+
+msgid "OP_XML_COUNT"
+msgstr "นับและแสดง XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "ค้นหาคอลเลกชันเป็น XML"
+
+msgid "OP_IMAGE"
+msgstr "แสดงรูปสาธารณะจาก Census"
+
+msgid "OP_EVENTS"
+msgstr "ติดตามเหตุการณ์ PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "รหัสระเบียน"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "ลองระเบียนตัวอย่าง"
+
+msgid "ASSET_PATH"
+msgstr "เส้นทางรูปสาธารณะ"
+
+msgid "EVENT_CHARACTERS"
+msgstr "รหัสตัวละคร"
+
+msgid "EVENT_WORLDS"
+msgstr "รหัสโลก"
+
+msgid "EVENT_NAMES"
+msgstr "ชื่อเหตุการณ์"
+
+msgid "EVENT_HINT"
+msgstr "ใส่รหัสตัวละครหรือโลกอย่างน้อยหนึ่งรายการ คั่นหลายค่าด้วยจุลภาค"
+
+msgid "ADVANCED"
+msgstr "ตัวเลือกขั้นสูง"
+
+msgid "PROJECTION"
+msgstr "ฟิลด์ที่จะแสดง"
+
+msgid "SORT"
+msgstr "เรียงตาม"
+
+msgid "JOIN"
+msgstr "รวมด้วย Join"
+
+msgid "RESOLVE"
+msgstr "ดึงข้อมูลด้วย Resolve"
+
+msgid "PAGE_SIZE"
+msgstr "ระเบียนต่อหน้า"
+
+msgid "DISCOVER_SHORT"
+msgstr "คอลเลกชัน"
+
+msgid "COPY_RESULT"
+msgstr "คัดลอก"
+
+msgid "LOAD_IMAGE"
+msgstr "โหลดรูป"
+
+msgid "LOOKUP_RECORD"
+msgstr "ค้นหาระเบียน"
+
+msgid "START_EVENTS"
+msgstr "เริ่มสตรีม"
+
+msgid "STOP_EVENTS"
+msgstr "หยุดสตรีม"
+
+msgid "STATUS_NEED_ID"
+msgstr "ป้อนรหัสระเบียนหรือลองตัวอย่าง"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "ป้อนเส้นทางรูปสาธารณะจากระเบียน Census"
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "ป้อนจำนวนระเบียนต่อหน้าที่มากกว่าศูนย์"
+
+msgid "STATUS_EMPTY"
+msgstr "ไม่พบระเบียนที่ตรงกัน ลองรหัสอื่นหรือปรับตัวกรอง"
+
+msgid "STATUS_RECORD"
+msgstr "พบระเบียน"
+
+msgid "STATUS_DOCUMENT"
+msgstr "ได้รับคำตอบแล้ว เปิดฟิลด์ด้านล่างเพื่อตรวจสอบ"
+
+msgid "STATUS_COUNT"
+msgstr "ระเบียนที่ตรงกัน: %s"
+
+msgid "STATUS_XML"
+msgstr "ได้รับคำตอบ XML แล้ว"
+
+msgid "STATUS_IMAGE"
+msgstr "โหลดรูปสาธารณะแล้ว คัดลอกเพื่อรับที่อยู่รูป"
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "ไม่สามารถแสดงรูปนี้ได้ ลองเส้นทาง PNG, JPEG หรือ WebP"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Census ไม่รองรับการดำเนินการนี้กับคอลเลกชันนี้"
+
+msgid "STATUS_REQUEST"
+msgstr "ตรวจสอบการดำเนินการที่เลือกและฟิลด์"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "เลือกแพลตฟอร์ม PlanetSide 2 เพื่อรับสตรีมเหตุการณ์"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "ใส่รหัสตัวละครหรือโลกอย่างน้อยหนึ่งรายการ"
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "กำลังเชื่อมต่อ PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "สมัครรับแล้ว กำลังรอเหตุการณ์…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "กำลังหยุดสตรีม…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "ปิดสตรีมเหตุการณ์แล้ว"
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "ถ่ายทอดสด · ได้รับ %d ข้อความ"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · เลเวลหรืออันดับ %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "แสดงรูปของระเบียน"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "โหลดรูปของระเบียนแล้ว คุณยังดูระเบียนเต็มได้"
+
+msgid "HOME"
+msgstr "บ้าน"
+
+msgid "SEARCH_TITLE"
+msgstr "ค้นหาข้อมูลเกม"
+
+msgid "BACK"
+msgstr "กลับ"
+
+msgid "BACK_TO_SEARCH"
+msgstr "กลับไปค้นหา"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "กลับสู่ผลลัพธ์"
+
+msgid "DONE"
+msgstr "เสร็จแล้ว"
+
+msgid "SEARCH_DETAILS"
+msgstr "รายละเอียดการค้นหา"
+
+msgid "CHARACTER_LEVEL"
+msgstr "ระดับหรืออันดับ %s"
+
+msgid "LIST_ENTRY"
+msgstr "รายการ %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "บันทึกที่ตรงกัน"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "เกี่ยวกับการตอบสนองนี้"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "ฟิลด์การสำรวจสำมะโนประชากร: %s ไม่มีคำอธิบาย"
+
+msgid "MORE_FIELDS"
+msgstr "แสดงเพิ่มเติม"
+
+msgid "NOTHING_LISTED"
+msgstr "ไม่มีอะไรอยู่ในรายการ"
+
+msgid "VIEW_DETAILS"
+msgstr "ดูรายละเอียด"
+
+msgid "NO_VALUE"
+msgstr "ไม่มีการระบุค่าใดๆ"
+
+msgid "EMPTY_TEXT"
+msgstr "ว่างเปล่า"
+
+msgid "YES"
+msgstr "ใช่"
+
+msgid "NO"
+msgstr "ไม่"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID ฐานข้อมูลตัวละคร"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "เดิมที EverQuest II ใช้หมายเลขนี้ร่วมกับรหัสเซิร์ฟเวอร์เพื่อระบุอักขระ ใช้รหัสอักขระสาธารณะสำหรับการค้นหาที่นี่"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "ทักษะการประดิษฐ์รอง"
+
+msgid "FIELD_TRADES"
+msgstr "ทักษะการประดิษฐ์"
+
+msgid "FIELD_STATS"
+msgstr "คุณสมบัติตัวละคร"
+
+msgid "FIELD_STATISTICS"
+msgstr "ผลรวมการเล่นเกมและบันทึก"
+
+msgid "FIELD_PVP"
+msgstr "การต่อสู้ระหว่างผู้เล่นกับผู้เล่น"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "ความก้าวหน้าทางเลือก"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "สั่งเลื่อนขั้นอีก"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "อุปกรณ์"
+
+msgid "FIELD_APPEARANCE"
+msgstr "อุปกรณ์รูปลักษณ์"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "เมาท์ปัจจุบัน"
+
+msgid "FIELD_MOUNTS"
+msgstr "ภูเขา"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "ปัจจุบันคุ้นเคย"
+
+msgid "FIELD_FAMILIARS"
+msgstr "คนคุ้นเคย"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "ภูเขาที่ใช้สำหรับการปรากฏตัว"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "คุ้นเคยกับรูปลักษณ์ภายนอก"
+
+msgid "FIELD_LOCATION"
+msgstr "ข้อมูลเซิร์ฟเวอร์"
+
+msgid "FIELD_SERVER_ID"
+msgstr "รหัสเซิร์ฟเวอร์"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "เวลาเล่น"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "เวลาเล่นทั้งหมดเป็นวินาที"
+
+msgid "FIELD_TIMESTAMP"
+msgstr "การประทับเวลาการสำรวจสำมะโนประชากร"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "อัปเดตล่าสุด"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "เวลาที่บันทึกโดยการสำรวจสำมะโนประชากร มีหน่วยเป็นวินาทีนับตั้งแต่วันที่ 1 มกราคม 1970 UTC"
+
+msgid "FIELD_PROFILE"
+msgstr "โปรไฟล์ตัวละคร"
+
+msgid "FIELD_RESISTANCES"
+msgstr "ต้านทานความเสียหาย"
+
+msgid "FIELD_LAST_NAME"
+msgstr "นามสกุล"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "ชื่อ"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "ชื่อที่ใช้สำหรับการค้นหาที่ไม่คำนึงถึงตัวพิมพ์เล็กและตัวพิมพ์ใหญ่"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "ชื่อที่แสดง"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "รหัสตัวละคร"
+
+msgid "FIELD_ITEM_ID"
+msgstr "รหัสรายการ"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "รหัสสาธารณะ"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "ใช้หมายเลขนี้เพื่อค้นหาตัวละครในการสำรวจสำมะโนประชากร"
+
+msgid "FIELD_GUILD_ID"
+msgstr "รหัสกิลด์"
+
+msgid "FIELD_LEVEL"
+msgstr "ระดับ"
+
+msgid "FIELD_NAME"
+msgstr "ชื่อ"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "ประสบการณ์"
+
+msgid "FIELD_SKILLS"
+msgstr "ทักษะ"
+
+msgid "FIELD_GUILD"
+msgstr "กิลด์"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "ความสำเร็จ"
+
+msgid "FIELD_QUESTS"
+msgstr "เควส"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "คำอธิบาย"
+
+msgid "FIELD_SPELLS"
+msgstr "คาถา"
+
+msgid "FIELD_DUNGEONS"
+msgstr "ดันเจี้ยน"
+
+msgid "FIELD_SERVER"
+msgstr "เซิร์ฟเวอร์"
+
+msgid "FIELD_VISIBILITY"
+msgstr "การมองเห็นของสาธารณะ"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "ค่า 1 หมายถึงรายละเอียดของตัวละครเป็นแบบสาธารณะ"
+
+msgid "FIELD_VERSION"
+msgstr "เวอร์ชันบันทึก"
+
+msgid "FIELD_MERCENARIES"
+msgstr "ทหารรับจ้างที่เป็นเจ้าของ"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "ชีวประวัติ"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "คอลเลกชัน"
+
+msgid "FIELD_ASCENSION"
+msgstr "ชั้นเรียนเสด็จขึ้นสู่สวรรค์"
+
+msgid "FIELD_HOUSES"
+msgstr "ที่อยู่อาศัย"
+
+msgid "FIELD_FACTIONS"
+msgstr "ฝ่าย"
+
+msgid "FIELD_LANGUAGES"
+msgstr "ภาษา"
+
+msgid "FIELD_ACCOUNT"
+msgstr "ข้อมูลบัญชี"
+
+msgid "FIELD_ARENA"
+msgstr "ผลการแข่งขันอารีน่า"
+
+msgid "FIELD_CHECKSUM"
+msgstr "บันทึกเช็คซัม"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "ตัวเลขที่ช่วยตรวจจับการเปลี่ยนแปลงในเรกคอร์ด"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "จำนวนการแข่งขัน"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "อื่น ๆ…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "อื่น ๆ…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "เลือกชุดข้อมูล"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "เลือก %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "ตัวละคร"
+
+msgid "COLLECTION_ITEMS"
+msgstr "ไอเทม"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "การแข่งขัน"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "โหลดชุดข้อมูลไม่ได้ ลองอีกครั้งหรือป้อนชื่อชุดข้อมูล"
+
+msgid "COLLECTION_INFO"
+msgstr "เกี่ยวกับคอลเลกชันนี้"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "ชื่อการสำรวจสำมะโนประชากร: %s หากคุณป้อนไว้ใต้ อื่นๆ ให้ใช้ชื่อนี้"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "โปรไฟล์ผู้เล่นสาธารณะ รวมถึงชื่อและความคืบหน้าที่เกมแชร์"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "ไอเท็มที่มีอยู่ในเกม พร้อมรายละเอียด เช่น ชื่อ คำอธิบาย และหมวดหมู่ หากมี"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "การแข่งขัน Magic Online ตามกำหนดการและรายละเอียดกิจกรรม"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "ผู้เล่นฝ่ายสามารถเข้าร่วมในเกมได้"

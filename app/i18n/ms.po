@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: ms\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Terokai Banci"
+
+msgid "QUERY_HEADING"
+msgstr "Bina pertanyaan"
+
+msgid "SERVICE_ID"
+msgstr "ID Perkhidmatan"
+
+msgid "NAMESPACE"
+msgstr "Sumber data permainan"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Pilih ruang nama"
+
+msgid "DISCOVER"
+msgstr "Cari koleksi"
+
+msgid "COLLECTION"
+msgstr "Koleksi"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Koleksi yang ditemui"
+
+msgid "FILTERS"
+msgstr "Penapis dan pilihan Banci"
+
+msgid "FILTER_HINT"
+msgstr "Masukkan satu medan=pasangan nilai setiap baris."
+
+msgid "RUN_QUERY"
+msgstr "Cari"
+
+msgid "RESULTS"
+msgstr "Keputusan"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Sebelumnya"
+
+msgid "NEXT"
+msgstr "Seterusnya"
+
+msgid "COPY_JSON"
+msgstr "Salin JSON"
+
+msgid "FIELD"
+msgstr "Padang"
+
+msgid "VALUE"
+msgstr "Nilai"
+
+msgid "ARRAY"
+msgstr "Susunan"
+
+msgid "OBJECT"
+msgstr "Objek"
+
+msgid "LANGUAGE"
+msgstr "Bahasa"
+
+msgid "STATUS_IDLE"
+msgstr "Jalankan pertanyaan untuk memeriksa responsnya."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Menemui koleksi…"
+
+msgid "STATUS_QUERYING"
+msgstr "Menunggu Banci…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Koleksi ditemui: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Rekod dikembalikan: %d · Offset: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Masukkan ruang nama untuk menemui koleksi."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Masukkan ruang nama dan koleksi."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Semak penapis pada talian %d. Gunakan field=value dan biarkan penomboran pada kawalan halaman."
+
+msgid "STATUS_HTTP"
+msgstr "Banci mengembalikan HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "Banci menolak permintaan itu. Semak ID perkhidmatan dan pertanyaan."
+
+msgid "STATUS_INVALID"
+msgstr "Banci mengembalikan dokumen yang tidak dijangka."
+
+msgid "STATUS_NETWORK"
+msgstr "Tidak dapat mencapai Banci. Semak sambungan dan cuba lagi."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Keputusan dihantar ke papan keratan."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Cari watak, item dan rekod permainan."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Cari watak"
+
+msgid "GUIDE_ITEM"
+msgstr "Cari item"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Cari kejohanan"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Ruang nama tersuai"
+
+msgid "OPERATION"
+msgstr "Apa yang perlu diambil semula"
+
+msgid "OP_QUERY"
+msgstr "Layari rekod"
+
+msgid "OP_LOOKUP"
+msgstr "Cari mengikut ID"
+
+msgid "OP_COUNT"
+msgstr "Kira hasil"
+
+msgid "OP_XML_QUERY"
+msgstr "Pertanyaan sebagai XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Cari rekod sebagai XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Kira sebagai XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Temui koleksi sebagai XML"
+
+msgid "OP_IMAGE"
+msgstr "Lihat imej Banci awam"
+
+msgid "OP_EVENTS"
+msgstr "Tonton acara PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Rekod ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Cuba rekod contoh"
+
+msgid "ASSET_PATH"
+msgstr "Laluan imej awam"
+
+msgid "EVENT_CHARACTERS"
+msgstr "ID watak"
+
+msgid "EVENT_WORLDS"
+msgstr "ID Dunia"
+
+msgid "EVENT_NAMES"
+msgstr "Nama acara"
+
+msgid "EVENT_HINT"
+msgstr "Masukkan sekurang-kurangnya satu aksara atau ID dunia. Pisahkan berbilang nilai dengan koma."
+
+msgid "ADVANCED"
+msgstr "Pilihan lanjutan"
+
+msgid "PROJECTION"
+msgstr "Medan untuk ditunjukkan"
+
+msgid "SORT"
+msgstr "Isih mengikut"
+
+msgid "JOIN"
+msgstr "Sertai"
+
+msgid "RESOLVE"
+msgstr "Selesaikan"
+
+msgid "PAGE_SIZE"
+msgstr "Rekod setiap halaman"
+
+msgid "DISCOVER_SHORT"
+msgstr "Koleksi"
+
+msgid "COPY_RESULT"
+msgstr "salin"
+
+msgid "LOAD_IMAGE"
+msgstr "Muatkan imej"
+
+msgid "LOOKUP_RECORD"
+msgstr "Cari rekod"
+
+msgid "START_EVENTS"
+msgstr "Mulakan strim"
+
+msgid "STOP_EVENTS"
+msgstr "Hentikan strim"
+
+msgid "STATUS_NEED_ID"
+msgstr "Masukkan ID rekod atau cuba contoh."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Masukkan laluan imej awam daripada rekod Banci."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Masukkan bilangan rekod positif setiap halaman."
+
+msgid "STATUS_EMPTY"
+msgstr "Tiada rekod yang sepadan. Cuba ID lain atau laraskan penapis anda."
+
+msgid "STATUS_RECORD"
+msgstr "Rekod ditemui."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Maklum balas diterima. Buka medan di bawah untuk memeriksanya."
+
+msgid "STATUS_COUNT"
+msgstr "Rekod sepadan: %s"
+
+msgid "STATUS_XML"
+msgstr "Respons XML diterima."
+
+msgid "STATUS_IMAGE"
+msgstr "Imej awam dimuatkan. Salinan termasuk alamatnya."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Imej ini tidak dapat dipaparkan. Cuba laluan PNG, JPEG atau WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Banci tidak menyokong operasi ini untuk pengumpulan."
+
+msgid "STATUS_REQUEST"
+msgstr "Semak operasi yang dipilih dan medannya."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Pilih platform PlanetSide 2 untuk strim acara."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Masukkan sekurang-kurangnya satu aksara atau ID dunia."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Menyambung ke PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Dilanggan. Menunggu acara…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Menghentikan strim…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Strim acara ditutup."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "Langsung · Mesej %d diterima"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Tahap atau pangkat %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Tunjukkan imej rekod"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Rakam imej dimuatkan. Rekod penuh masih ada."
+
+msgid "HOME"
+msgstr "Rumah"
+
+msgid "SEARCH_TITLE"
+msgstr "Cari data permainan"
+
+msgid "BACK"
+msgstr "belakang"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Kembali ke carian"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Kembali ke keputusan"
+
+msgid "DONE"
+msgstr "Selesai"
+
+msgid "SEARCH_DETAILS"
+msgstr "Butiran carian"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Tahap atau pangkat %s"
+
+msgid "LIST_ENTRY"
+msgstr "Kemasukan %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Rekod yang sepadan"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Mengenai respons ini"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Medan banci: %s. Tiada penerangan tersedia."
+
+msgid "MORE_FIELDS"
+msgstr "Tunjukkan lagi"
+
+msgid "NOTHING_LISTED"
+msgstr "Tiada apa-apa yang disenaraikan"
+
+msgid "VIEW_DETAILS"
+msgstr "Lihat butiran"
+
+msgid "NO_VALUE"
+msgstr "Tiada nilai disediakan"
+
+msgid "EMPTY_TEXT"
+msgstr "kosong"
+
+msgid "YES"
+msgstr "ya"
+
+msgid "NO"
+msgstr "Tidak"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID pangkalan data aksara"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II pada asalnya menggunakan nombor ini bersama-sama dengan ID pelayan untuk mengenal pasti watak. Gunakan ID aksara awam untuk carian di sini."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Kemahiran kraf menengah"
+
+msgid "FIELD_TRADES"
+msgstr "Kemahiran membuat"
+
+msgid "FIELD_STATS"
+msgstr "Atribut watak"
+
+msgid "FIELD_STATISTICS"
+msgstr "Jumlah permainan dan rekod"
+
+msgid "FIELD_PVP"
+msgstr "Pertarungan pemain lawan pemain"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Kemajuan ganti"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Memerintahkan kemajuan ganti"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "peralatan"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Peralatan penampilan"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Lekapan semasa"
+
+msgid "FIELD_MOUNTS"
+msgstr "Lekapan"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Biasa semasa"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Familiar"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Mount digunakan untuk penampilan"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Biasa digunakan untuk penampilan"
+
+msgid "FIELD_LOCATION"
+msgstr "Maklumat pelayan"
+
+msgid "FIELD_SERVER_ID"
+msgstr "ID pelayan"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Masa dimainkan"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Jumlah masa dimainkan, dalam saat."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Cap masa banci"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Kemas kini terakhir"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Masa yang dicatatkan oleh Banci, dalam saat sejak 1 Januari 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Profil watak"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Rintangan kerosakan"
+
+msgid "FIELD_LAST_NAME"
+msgstr "nama keluarga"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "nama pertama"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Nama yang digunakan untuk carian tidak peka huruf besar-besaran"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Nama paparan"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "ID watak"
+
+msgid "FIELD_ITEM_ID"
+msgstr "ID item"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "ID Awam"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Gunakan nombor ini untuk mencari watak dalam Banci."
+
+msgid "FIELD_GUILD_ID"
+msgstr "ID Persatuan"
+
+msgid "FIELD_LEVEL"
+msgstr "Tahap"
+
+msgid "FIELD_NAME"
+msgstr "Nama"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Pengalaman"
+
+msgid "FIELD_SKILLS"
+msgstr "Kemahiran"
+
+msgid "FIELD_GUILD"
+msgstr "Persatuan"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Pencapaian"
+
+msgid "FIELD_QUESTS"
+msgstr "Pencarian"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Penerangan"
+
+msgid "FIELD_SPELLS"
+msgstr "Jampi"
+
+msgid "FIELD_DUNGEONS"
+msgstr "penjara bawah tanah"
+
+msgid "FIELD_SERVER"
+msgstr "pelayan"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Keterlihatan awam"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "Nilai 1 bermakna butiran watak adalah awam."
+
+msgid "FIELD_VERSION"
+msgstr "Versi rekod"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Tentera upahan yang dimiliki"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Biografi"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Koleksi"
+
+msgid "FIELD_ASCENSION"
+msgstr "Kelas kenaikan"
+
+msgid "FIELD_HOUSES"
+msgstr "Perumahan"
+
+msgid "FIELD_FACTIONS"
+msgstr "Puak-puak"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Bahasa"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Maklumat akaun"
+
+msgid "FIELD_ARENA"
+msgstr "Keputusan gelanggang"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Rekod jumlah semak"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Nombor yang membantu mengesan perubahan pada rekod."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Bilangan perlawanan"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Lain-lain…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Lain-lain…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Pilih koleksi"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Pilih %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Watak"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Item"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Kejohanan"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Koleksi tidak dapat dimuatkan. Cuba lagi atau masukkan nama koleksi."
+
+msgid "COLLECTION_INFO"
+msgstr "Mengenai koleksi ini"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Nama banci: %s. Jika anda memasukkannya di bawah Lain-lain, gunakan nama tepat ini."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Profil pemain awam, termasuk nama dan kemajuan tempat permainan berkongsinya."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Item tersedia dalam permainan, dengan butiran seperti nama, penerangan dan kategori apabila tersedia."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Kejohanan Magic Online yang dijadualkan dan butiran acaranya."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Pemain sisi boleh menyertai permainan."

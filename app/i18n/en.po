@@ -4,22 +4,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "BROWSER_TITLE"
-msgstr "Census browser"
+msgstr "Explore the Census"
 
 msgid "QUERY_HEADING"
-msgstr "Collection query"
+msgstr "Build a query"
 
 msgid "SERVICE_ID"
 msgstr "Service ID"
 
 msgid "NAMESPACE"
-msgstr "Namespace"
+msgstr "Game data source"
 
 msgid "KNOWN_NAMESPACES"
 msgstr "Choose a namespace"
 
 msgid "DISCOVER"
-msgstr "Discover collections"
+msgstr "Find collections"
 
 msgid "COLLECTION"
 msgstr "Collection"
@@ -34,7 +34,7 @@ msgid "FILTER_HINT"
 msgstr "Enter one field=value pair per line."
 
 msgid "RUN_QUERY"
-msgstr "Run query"
+msgstr "Search"
 
 msgid "RESULTS"
 msgstr "Results"
@@ -103,4 +103,454 @@ msgid "STATUS_NETWORK"
 msgstr "Could not reach Census. Check the connection and try again."
 
 msgid "STATUS_COPY_REQUESTED"
-msgstr "JSON sent to the clipboard."
+msgstr "Result sent to the clipboard."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Find characters, items, and game records."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Find a character"
+
+msgid "GUIDE_ITEM"
+msgstr "Find an item"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Find a tournament"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Custom namespace"
+
+msgid "OPERATION"
+msgstr "What to retrieve"
+
+msgid "OP_QUERY"
+msgstr "Browse records"
+
+msgid "OP_LOOKUP"
+msgstr "Find by ID"
+
+msgid "OP_COUNT"
+msgstr "Count matches"
+
+msgid "OP_XML_QUERY"
+msgstr "Query as XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Find a record as XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Count as XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Discover collections as XML"
+
+msgid "OP_IMAGE"
+msgstr "View a public Census image"
+
+msgid "OP_EVENTS"
+msgstr "Watch PlanetSide events"
+
+msgid "RECORD_ID"
+msgstr "Record ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Try an example record"
+
+msgid "ASSET_PATH"
+msgstr "Public image path"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Character IDs"
+
+msgid "EVENT_WORLDS"
+msgstr "World IDs"
+
+msgid "EVENT_NAMES"
+msgstr "Event names"
+
+msgid "EVENT_HINT"
+msgstr "Enter at least one character or world ID. Separate multiple values with commas."
+
+msgid "ADVANCED"
+msgstr "Advanced options"
+
+msgid "PROJECTION"
+msgstr "Fields to show"
+
+msgid "SORT"
+msgstr "Sort by"
+
+msgid "JOIN"
+msgstr "Join"
+
+msgid "RESOLVE"
+msgstr "Resolve"
+
+msgid "PAGE_SIZE"
+msgstr "Records per page"
+
+msgid "DISCOVER_SHORT"
+msgstr "Collections"
+
+msgid "COPY_RESULT"
+msgstr "Copy"
+
+msgid "LOAD_IMAGE"
+msgstr "Load image"
+
+msgid "LOOKUP_RECORD"
+msgstr "Find record"
+
+msgid "START_EVENTS"
+msgstr "Start stream"
+
+msgid "STOP_EVENTS"
+msgstr "Stop stream"
+
+msgid "STATUS_NEED_ID"
+msgstr "Enter a record ID or try the example."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Enter the public image path from a Census record."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Enter a positive number of records per page."
+
+msgid "STATUS_EMPTY"
+msgstr "No matching records. Try another ID or adjust your filters."
+
+msgid "STATUS_RECORD"
+msgstr "Record found."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Response received. Open the fields below to inspect it."
+
+msgid "STATUS_COUNT"
+msgstr "Matching records: %s"
+
+msgid "STATUS_XML"
+msgstr "XML response received."
+
+msgid "STATUS_IMAGE"
+msgstr "Public image loaded. Copy includes its address."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "This image could not be displayed. Try a PNG, JPEG, or WebP path."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Census does not support this operation for the collection."
+
+msgid "STATUS_REQUEST"
+msgstr "Check the selected operation and its fields."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Choose a PlanetSide 2 platform for event streams."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Enter at least one character or world ID."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Connecting to PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Subscribed. Waiting for an event…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Stopping the stream…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Event stream closed."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "Live · %d messages received"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Level or rank %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Show record image"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Record image loaded. The full record is still available."
+
+msgid "HOME"
+msgstr "Home"
+
+msgid "SEARCH_TITLE"
+msgstr "Find game data"
+
+msgid "BACK"
+msgstr "Back"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Back to search"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Return to results"
+
+msgid "DONE"
+msgstr "Done"
+
+msgid "SEARCH_DETAILS"
+msgstr "Search details"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Level or rank %s"
+
+msgid "LIST_ENTRY"
+msgstr "Entry %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Matching records"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "About this response"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Census field: %s. No description is available."
+
+msgid "MORE_FIELDS"
+msgstr "Show more"
+
+msgid "NOTHING_LISTED"
+msgstr "Nothing listed"
+
+msgid "VIEW_DETAILS"
+msgstr "View details"
+
+msgid "NO_VALUE"
+msgstr "No value provided"
+
+msgid "EMPTY_TEXT"
+msgstr "Blank"
+
+msgid "YES"
+msgstr "Yes"
+
+msgid "NO"
+msgstr "No"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "Character database ID"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II originally used this number together with the server ID to identify a character. Use the public character ID for lookups here."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Secondary crafting skills"
+
+msgid "FIELD_TRADES"
+msgstr "Crafting skills"
+
+msgid "FIELD_STATS"
+msgstr "Character attributes"
+
+msgid "FIELD_STATISTICS"
+msgstr "Gameplay totals and records"
+
+msgid "FIELD_PVP"
+msgstr "Player-versus-player combat"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Alternate advancements"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Ordered alternate advancements"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Equipment"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Appearance equipment"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Current mount"
+
+msgid "FIELD_MOUNTS"
+msgstr "Mounts"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Current familiar"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Familiars"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Mount used for appearance"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Familiar used for appearance"
+
+msgid "FIELD_LOCATION"
+msgstr "Server information"
+
+msgid "FIELD_SERVER_ID"
+msgstr "Server ID"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Time played"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Total time played, in seconds."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Census timestamp"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Last update"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Time recorded by Census, in seconds since January 1, 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Character profile"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Damage resistances"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Last name"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "First name"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Name used for case-insensitive searches"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Display name"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Character ID"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Item ID"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Public ID"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Use this number to look up the character in Census."
+
+msgid "FIELD_GUILD_ID"
+msgstr "Guild ID"
+
+msgid "FIELD_LEVEL"
+msgstr "Level"
+
+msgid "FIELD_NAME"
+msgstr "Name"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Experience"
+
+msgid "FIELD_SKILLS"
+msgstr "Skills"
+
+msgid "FIELD_GUILD"
+msgstr "Guild"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Achievements"
+
+msgid "FIELD_QUESTS"
+msgstr "Quests"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Description"
+
+msgid "FIELD_SPELLS"
+msgstr "Spells"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Dungeons"
+
+msgid "FIELD_SERVER"
+msgstr "Server"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Public visibility"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "A value of 1 means the character's details are public."
+
+msgid "FIELD_VERSION"
+msgstr "Record version"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Owned mercenaries"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Biography"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Collections"
+
+msgid "FIELD_ASCENSION"
+msgstr "Ascension classes"
+
+msgid "FIELD_HOUSES"
+msgstr "Housing"
+
+msgid "FIELD_FACTIONS"
+msgstr "Factions"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Languages"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Account information"
+
+msgid "FIELD_ARENA"
+msgstr "Arena results"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Record checksum"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "A number that helps detect changes to the record."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Number of matches"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Other…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Other…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Choose a collection"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Choose %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Characters"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Items"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Tournaments"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Could not load collections. Try again or enter a collection name."
+
+msgid "COLLECTION_INFO"
+msgstr "About this collection"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Census name: %s. If you enter it under Other, use this exact name."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Public player profiles, including names and progress where the game shares them."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Items available in the game, with details such as name, description and category when available."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Scheduled Magic Online tournaments and their event details."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "The sides players can join in the game."
