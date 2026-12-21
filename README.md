@@ -48,6 +48,10 @@ covers collection discovery, record queries, supported counts, XML, and public
 image files. See the [coverage inventory](openapi/COVERAGE.md) for live evidence
 and namespace-specific limitations.
 
+Use [Discussions](https://github.com/mozrin/blackclaw/discussions) for support and
+ideas. Code contributions are by invitation. See [contribution
+guidance](CONTRIBUTING.md) and the [security policy](SECURITY.md).
+
 To regenerate the packages, run `python3 openapi/generate.py` from the repository
 root with Docker available. See the [generation guide](openapi/README.md) for
 fixture verification and how to add an SDK.

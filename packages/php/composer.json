@@ -23,8 +23,8 @@
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "guzzlehttp/guzzle": "^7.3",
-        "guzzlehttp/psr7": "^1.7 || ^2.0"
+        "guzzlehttp/guzzle": "^7.19.1",
+        "guzzlehttp/psr7": "^2.13.8"
     },
     "autoload": {
         "psr-4": {
