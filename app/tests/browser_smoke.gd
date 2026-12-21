@@ -28,6 +28,11 @@ static func _exercise(browser: Control) -> String:
 	if not browser.get_node("%ServicePage").visible or not browser._collection_requests.is_empty():
 		return "a service choice is required before discovery"
 	var service_field := browser.get_node("%Service") as LineEdit
+	if service_field.virtual_keyboard_type != LineEdit.KEYBOARD_TYPE_PASSWORD:
+		return "service ID uses masked mobile keyboard entry"
+	if OS.has_feature("web") and DisplayServer.is_touchscreen_available() \
+			and not DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		return "the Web preset enables the mobile keyboard"
 	service_field.text = "bad/ID"
 	browser.get_node("%UsePersonalService").pressed.emit()
 	if not browser.get_node("%ServiceFeedback").visible or browser._service_chosen:
