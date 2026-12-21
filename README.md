@@ -18,7 +18,9 @@ or Darkpaw Games.
 
 See the [user wiki](https://github.com/mozrin/blackclaw/wiki) for setup, supported
 games, query examples, and troubleshooting. The [OpenAPI contract](openapi/census.yaml)
-covers JSON collection discovery, record queries, and counts where available.
+covers collection discovery, record queries, supported counts, XML, and public
+image files. See the [coverage inventory](openapi/COVERAGE.md) for live evidence
+and namespace-specific limitations.
 
 To regenerate the packages, run `python3 openapi/generate.py` from the repository
 root with Docker available. The script validates the contract and builds the

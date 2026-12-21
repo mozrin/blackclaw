@@ -112,5 +112,8 @@ impl From<&str> for ContentType {
 }
 
 pub mod census_api;
+pub mod census_assets_api;
+pub mod census_xml_api;
+pub mod public_census_api;
 
 pub mod configuration;

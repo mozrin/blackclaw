@@ -1,3 +1,4 @@
+import { isSafeNumber, LosslessNumber, parse } from 'lossless-json';
 /* tslint:disable */
 /* eslint-disable */
 /**
@@ -488,3 +489,985 @@ export const ListCollectionsNamespaceEnum = {
     mtgo: 'mtgo',
 } as const;
 export type ListCollectionsNamespaceEnum = typeof ListCollectionsNamespaceEnum[keyof typeof ListCollectionsNamespaceEnum];
+
+
+/**
+ * CensusAssetsApi - axios parameter creator
+ */
+export const CensusAssetsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         *
+         * @summary Read a file from a public Census image path
+         * @param {string} product
+         * @param {string} imageDirectory
+         * @param {string} filename
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getImageFile: async (product: string, imageDirectory: string, filename: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'product' is not null or undefined
+            assertParamExists('getImageFile', 'product', product)
+            // verify required parameter 'imageDirectory' is not null or undefined
+            assertParamExists('getImageFile', 'imageDirectory', imageDirectory)
+            // verify required parameter 'filename' is not null or undefined
+            assertParamExists('getImageFile', 'filename', filename)
+            const localVarPath = `/files/{product}/images/{imageDirectory}/{filename}`
+                .replace('{product}', encodeURIComponent(String(product)))
+                .replace('{imageDirectory}', encodeURIComponent(String(imageDirectory)))
+                .replace('{filename}', encodeURIComponent(String(filename)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', responseType: 'arraybuffer' as const, ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'image/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * CensusAssetsApi - functional programming interface
+ */
+export const CensusAssetsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = CensusAssetsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         *
+         * @summary Read a file from a public Census image path
+         * @param {string} product
+         * @param {string} imageDirectory
+         * @param {string} filename
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getImageFile(product: string, imageDirectory: string, filename: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ArrayBuffer | Uint8Array>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getImageFile(product, imageDirectory, filename, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CensusAssetsApi.getImageFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * CensusAssetsApi - factory interface
+ */
+export const CensusAssetsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = CensusAssetsApiFp(configuration)
+    return {
+        /**
+         *
+         * @summary Read a file from a public Census image path
+         * @param {CensusAssetsApiGetImageFileRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getImageFile(requestParameters: CensusAssetsApiGetImageFileRequest, options?: RawAxiosRequestConfig): AxiosPromise<ArrayBuffer | Uint8Array> {
+            return localVarFp.getImageFile(requestParameters.product, requestParameters.imageDirectory, requestParameters.filename, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * Request parameters for getImageFile operation in CensusAssetsApi.
+ */
+export interface CensusAssetsApiGetImageFileRequest {
+    readonly product: string
+
+    readonly imageDirectory: string
+
+    readonly filename: string
+}
+
+/**
+ * CensusAssetsApi - object-oriented interface
+ */
+export class CensusAssetsApi extends BaseAPI {
+    /**
+     *
+     * @summary Read a file from a public Census image path
+     * @param {CensusAssetsApiGetImageFileRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getImageFile(requestParameters: CensusAssetsApiGetImageFileRequest, options?: RawAxiosRequestConfig) {
+        return CensusAssetsApiFp(this.configuration).getImageFile(requestParameters.product, requestParameters.imageDirectory, requestParameters.filename, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * CensusXMLApi - axios parameter creator
+ */
+export const CensusXMLApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         *
+         * @summary Discover collections as XML
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        discoverCollectionsXml: async (serviceId: string, namespace: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('discoverCollectionsXml', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('discoverCollectionsXml', 'namespace', namespace)
+            const localVarPath = `/s:{serviceId}/xml/get/{namespace}/`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', responseType: 'text' as const, ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/xml';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         *
+         * @summary Read a record as XML by its upstream identifier
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {string} identifier Opaque Census identifier. Some collections require an indexed filter instead.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        lookupRecordXml: async (serviceId: string, namespace: string, collection: string, identifier: string, query?: { [key: string]: string; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('lookupRecordXml', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('lookupRecordXml', 'namespace', namespace)
+            // verify required parameter 'collection' is not null or undefined
+            assertParamExists('lookupRecordXml', 'collection', collection)
+            // verify required parameter 'identifier' is not null or undefined
+            assertParamExists('lookupRecordXml', 'identifier', identifier)
+            const localVarPath = `/s:{serviceId}/xml/get/{namespace}/{collection}/{identifier}`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)))
+                .replace('{collection}', encodeURIComponent(String(collection)))
+                .replace('{identifier}', encodeURIComponent(String(identifier)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', responseType: 'text' as const, ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (query !== undefined) {
+                for (const [key, value] of Object.entries(query)) {
+                    localVarQueryParameter[key] = value;
+                }
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/xml';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         *
+         * @summary Query or count records using XML
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {ReadCollectionXmlVerbEnum} verb
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        readCollectionXml: async (serviceId: string, namespace: string, collection: string, verb: ReadCollectionXmlVerbEnum, query?: { [key: string]: string; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('readCollectionXml', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('readCollectionXml', 'namespace', namespace)
+            // verify required parameter 'collection' is not null or undefined
+            assertParamExists('readCollectionXml', 'collection', collection)
+            // verify required parameter 'verb' is not null or undefined
+            assertParamExists('readCollectionXml', 'verb', verb)
+            const localVarPath = `/s:{serviceId}/xml/{verb}/{namespace}/{collection}/`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)))
+                .replace('{collection}', encodeURIComponent(String(collection)))
+                .replace('{verb}', encodeURIComponent(String(verb)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', responseType: 'text' as const, ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (query !== undefined) {
+                for (const [key, value] of Object.entries(query)) {
+                    localVarQueryParameter[key] = value;
+                }
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/xml';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * CensusXMLApi - functional programming interface
+ */
+export const CensusXMLApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = CensusXMLApiAxiosParamCreator(configuration)
+    return {
+        /**
+         *
+         * @summary Discover collections as XML
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async discoverCollectionsXml(serviceId: string, namespace: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.discoverCollectionsXml(serviceId, namespace, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CensusXMLApi.discoverCollectionsXml']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         *
+         * @summary Read a record as XML by its upstream identifier
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {string} identifier Opaque Census identifier. Some collections require an indexed filter instead.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async lookupRecordXml(serviceId: string, namespace: string, collection: string, identifier: string, query?: { [key: string]: string; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.lookupRecordXml(serviceId, namespace, collection, identifier, query, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CensusXMLApi.lookupRecordXml']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         *
+         * @summary Query or count records using XML
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {ReadCollectionXmlVerbEnum} verb
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async readCollectionXml(serviceId: string, namespace: string, collection: string, verb: ReadCollectionXmlVerbEnum, query?: { [key: string]: string; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.readCollectionXml(serviceId, namespace, collection, verb, query, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CensusXMLApi.readCollectionXml']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * CensusXMLApi - factory interface
+ */
+export const CensusXMLApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = CensusXMLApiFp(configuration)
+    return {
+        /**
+         *
+         * @summary Discover collections as XML
+         * @param {CensusXMLApiDiscoverCollectionsXmlRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        discoverCollectionsXml(requestParameters: CensusXMLApiDiscoverCollectionsXmlRequest, options?: RawAxiosRequestConfig): AxiosPromise<string> {
+            return localVarFp.discoverCollectionsXml(requestParameters.serviceId, requestParameters.namespace, options).then((request) => request(axios, basePath));
+        },
+        /**
+         *
+         * @summary Read a record as XML by its upstream identifier
+         * @param {CensusXMLApiLookupRecordXmlRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        lookupRecordXml(requestParameters: CensusXMLApiLookupRecordXmlRequest, options?: RawAxiosRequestConfig): AxiosPromise<string> {
+            return localVarFp.lookupRecordXml(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.identifier, requestParameters.query, options).then((request) => request(axios, basePath));
+        },
+        /**
+         *
+         * @summary Query or count records using XML
+         * @param {CensusXMLApiReadCollectionXmlRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        readCollectionXml(requestParameters: CensusXMLApiReadCollectionXmlRequest, options?: RawAxiosRequestConfig): AxiosPromise<string> {
+            return localVarFp.readCollectionXml(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.verb, requestParameters.query, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * Request parameters for discoverCollectionsXml operation in CensusXMLApi.
+ */
+export interface CensusXMLApiDiscoverCollectionsXmlRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+}
+
+/**
+ * Request parameters for lookupRecordXml operation in CensusXMLApi.
+ */
+export interface CensusXMLApiLookupRecordXmlRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+
+    /**
+     * A collection name returned by listCollections for this namespace.
+     */
+    readonly collection: string
+
+    /**
+     * Opaque Census identifier. Some collections require an indexed filter instead.
+     */
+    readonly identifier: string
+
+    /**
+     * Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+     */
+    readonly query?: { [key: string]: string; }
+}
+
+/**
+ * Request parameters for readCollectionXml operation in CensusXMLApi.
+ */
+export interface CensusXMLApiReadCollectionXmlRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+
+    /**
+     * A collection name returned by listCollections for this namespace.
+     */
+    readonly collection: string
+
+    readonly verb: ReadCollectionXmlVerbEnum
+
+    /**
+     * Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+     */
+    readonly query?: { [key: string]: string; }
+}
+
+/**
+ * CensusXMLApi - object-oriented interface
+ */
+export class CensusXMLApi extends BaseAPI {
+    /**
+     *
+     * @summary Discover collections as XML
+     * @param {CensusXMLApiDiscoverCollectionsXmlRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public discoverCollectionsXml(requestParameters: CensusXMLApiDiscoverCollectionsXmlRequest, options?: RawAxiosRequestConfig) {
+        return CensusXMLApiFp(this.configuration).discoverCollectionsXml(requestParameters.serviceId, requestParameters.namespace, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     *
+     * @summary Read a record as XML by its upstream identifier
+     * @param {CensusXMLApiLookupRecordXmlRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public lookupRecordXml(requestParameters: CensusXMLApiLookupRecordXmlRequest, options?: RawAxiosRequestConfig) {
+        return CensusXMLApiFp(this.configuration).lookupRecordXml(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.identifier, requestParameters.query, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     *
+     * @summary Query or count records using XML
+     * @param {CensusXMLApiReadCollectionXmlRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public readCollectionXml(requestParameters: CensusXMLApiReadCollectionXmlRequest, options?: RawAxiosRequestConfig) {
+        return CensusXMLApiFp(this.configuration).readCollectionXml(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.verb, requestParameters.query, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+export const ReadCollectionXmlVerbEnum = {
+    get: 'get',
+    count: 'count',
+} as const;
+export type ReadCollectionXmlVerbEnum = typeof ReadCollectionXmlVerbEnum[keyof typeof ReadCollectionXmlVerbEnum];
+
+
+/**
+ * PublicCensusApi - axios parameter creator
+ */
+export const PublicCensusApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         *
+         * @summary Count matching records where supported
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        countCollection: async (serviceId: string, namespace: string, collection: string, query?: { [key: string]: string; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('countCollection', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('countCollection', 'namespace', namespace)
+            // verify required parameter 'collection' is not null or undefined
+            assertParamExists('countCollection', 'collection', collection)
+            const localVarPath = `/s:{serviceId}/json/count/{namespace}/{collection}/`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)))
+                .replace('{collection}', encodeURIComponent(String(collection)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = {
+                method: 'GET',
+                responseType: 'text' as const,
+                transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
+                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    : data],
+                ...baseOptions,
+                ...options,
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (query !== undefined) {
+                for (const [key, value] of Object.entries(query)) {
+                    localVarQueryParameter[key] = value;
+                }
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         *
+         * @summary Discover collections in any Census namespace
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        discoverCollections: async (serviceId: string, namespace: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('discoverCollections', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('discoverCollections', 'namespace', namespace)
+            const localVarPath = `/s:{serviceId}/json/get/{namespace}/`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = {
+                method: 'GET',
+                responseType: 'text' as const,
+                transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
+                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    : data],
+                ...baseOptions,
+                ...options,
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         *
+         * @summary Read a record by upstream identifier where supported
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {string} identifier Opaque Census identifier. Some collections require an indexed filter instead.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        lookupRecord: async (serviceId: string, namespace: string, collection: string, identifier: string, query?: { [key: string]: string; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('lookupRecord', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('lookupRecord', 'namespace', namespace)
+            // verify required parameter 'collection' is not null or undefined
+            assertParamExists('lookupRecord', 'collection', collection)
+            // verify required parameter 'identifier' is not null or undefined
+            assertParamExists('lookupRecord', 'identifier', identifier)
+            const localVarPath = `/s:{serviceId}/json/get/{namespace}/{collection}/{identifier}`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)))
+                .replace('{collection}', encodeURIComponent(String(collection)))
+                .replace('{identifier}', encodeURIComponent(String(identifier)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = {
+                method: 'GET',
+                responseType: 'text' as const,
+                transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
+                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    : data],
+                ...baseOptions,
+                ...options,
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (query !== undefined) {
+                for (const [key, value] of Object.entries(query)) {
+                    localVarQueryParameter[key] = value;
+                }
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         *
+         * @summary Read records, including collection-specific and joined data
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        queryCollection: async (serviceId: string, namespace: string, collection: string, query?: { [key: string]: string; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'serviceId' is not null or undefined
+            assertParamExists('queryCollection', 'serviceId', serviceId)
+            // verify required parameter 'namespace' is not null or undefined
+            assertParamExists('queryCollection', 'namespace', namespace)
+            // verify required parameter 'collection' is not null or undefined
+            assertParamExists('queryCollection', 'collection', collection)
+            const localVarPath = `/s:{serviceId}/json/get/{namespace}/{collection}/`
+                .replace('{serviceId}', encodeURIComponent(String(serviceId)))
+                .replace('{namespace}', encodeURIComponent(String(namespace)))
+                .replace('{collection}', encodeURIComponent(String(collection)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = {
+                method: 'GET',
+                responseType: 'text' as const,
+                transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
+                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    : data],
+                ...baseOptions,
+                ...options,
+            };
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (query !== undefined) {
+                for (const [key, value] of Object.entries(query)) {
+                    localVarQueryParameter[key] = value;
+                }
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * PublicCensusApi - functional programming interface
+ */
+export const PublicCensusApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = PublicCensusApiAxiosParamCreator(configuration)
+    return {
+        /**
+         *
+         * @summary Count matching records where supported
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async countCollection(serviceId: string, namespace: string, collection: string, query?: { [key: string]: string; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.countCollection(serviceId, namespace, collection, query, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PublicCensusApi.countCollection']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         *
+         * @summary Discover collections in any Census namespace
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async discoverCollections(serviceId: string, namespace: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.discoverCollections(serviceId, namespace, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PublicCensusApi.discoverCollections']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         *
+         * @summary Read a record by upstream identifier where supported
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {string} identifier Opaque Census identifier. Some collections require an indexed filter instead.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async lookupRecord(serviceId: string, namespace: string, collection: string, identifier: string, query?: { [key: string]: string; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.lookupRecord(serviceId, namespace, collection, identifier, query, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PublicCensusApi.lookupRecord']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         *
+         * @summary Read records, including collection-specific and joined data
+         * @param {string} serviceId Daybreak service ID without the s: prefix. Use example for casual testing.
+         * @param {string} namespace Product and optional platform or version accepted by Daybreak Census.
+         * @param {string} collection A collection name returned by listCollections for this namespace.
+         * @param {{ [key: string]: string; }} [query] Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async queryCollection(serviceId: string, namespace: string, collection: string, query?: { [key: string]: string; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: any; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.queryCollection(serviceId, namespace, collection, query, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PublicCensusApi.queryCollection']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * PublicCensusApi - factory interface
+ */
+export const PublicCensusApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = PublicCensusApiFp(configuration)
+    return {
+        /**
+         *
+         * @summary Count matching records where supported
+         * @param {PublicCensusApiCountCollectionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        countCollection(requestParameters: PublicCensusApiCountCollectionRequest, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.countCollection(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.query, options).then((request) => request(axios, basePath));
+        },
+        /**
+         *
+         * @summary Discover collections in any Census namespace
+         * @param {PublicCensusApiDiscoverCollectionsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        discoverCollections(requestParameters: PublicCensusApiDiscoverCollectionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.discoverCollections(requestParameters.serviceId, requestParameters.namespace, options).then((request) => request(axios, basePath));
+        },
+        /**
+         *
+         * @summary Read a record by upstream identifier where supported
+         * @param {PublicCensusApiLookupRecordRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        lookupRecord(requestParameters: PublicCensusApiLookupRecordRequest, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.lookupRecord(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.identifier, requestParameters.query, options).then((request) => request(axios, basePath));
+        },
+        /**
+         *
+         * @summary Read records, including collection-specific and joined data
+         * @param {PublicCensusApiQueryCollectionRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        queryCollection(requestParameters: PublicCensusApiQueryCollectionRequest, options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: any; }> {
+            return localVarFp.queryCollection(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.query, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * Request parameters for countCollection operation in PublicCensusApi.
+ */
+export interface PublicCensusApiCountCollectionRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+
+    /**
+     * A collection name returned by listCollections for this namespace.
+     */
+    readonly collection: string
+
+    /**
+     * Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+     */
+    readonly query?: { [key: string]: string; }
+}
+
+/**
+ * Request parameters for discoverCollections operation in PublicCensusApi.
+ */
+export interface PublicCensusApiDiscoverCollectionsRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+}
+
+/**
+ * Request parameters for lookupRecord operation in PublicCensusApi.
+ */
+export interface PublicCensusApiLookupRecordRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+
+    /**
+     * A collection name returned by listCollections for this namespace.
+     */
+    readonly collection: string
+
+    /**
+     * Opaque Census identifier. Some collections require an indexed filter instead.
+     */
+    readonly identifier: string
+
+    /**
+     * Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+     */
+    readonly query?: { [key: string]: string; }
+}
+
+/**
+ * Request parameters for queryCollection operation in PublicCensusApi.
+ */
+export interface PublicCensusApiQueryCollectionRequest {
+    /**
+     * Daybreak service ID without the s: prefix. Use example for casual testing.
+     */
+    readonly serviceId: string
+
+    /**
+     * Product and optional platform or version accepted by Daybreak Census.
+     */
+    readonly namespace: string
+
+    /**
+     * A collection name returned by listCollections for this namespace.
+     */
+    readonly collection: string
+
+    /**
+     * Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
+     */
+    readonly query?: { [key: string]: string; }
+}
+
+/**
+ * PublicCensusApi - object-oriented interface
+ */
+export class PublicCensusApi extends BaseAPI {
+    /**
+     *
+     * @summary Count matching records where supported
+     * @param {PublicCensusApiCountCollectionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public countCollection(requestParameters: PublicCensusApiCountCollectionRequest, options?: RawAxiosRequestConfig) {
+        return PublicCensusApiFp(this.configuration).countCollection(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.query, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     *
+     * @summary Discover collections in any Census namespace
+     * @param {PublicCensusApiDiscoverCollectionsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public discoverCollections(requestParameters: PublicCensusApiDiscoverCollectionsRequest, options?: RawAxiosRequestConfig) {
+        return PublicCensusApiFp(this.configuration).discoverCollections(requestParameters.serviceId, requestParameters.namespace, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     *
+     * @summary Read a record by upstream identifier where supported
+     * @param {PublicCensusApiLookupRecordRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public lookupRecord(requestParameters: PublicCensusApiLookupRecordRequest, options?: RawAxiosRequestConfig) {
+        return PublicCensusApiFp(this.configuration).lookupRecord(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.identifier, requestParameters.query, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     *
+     * @summary Read records, including collection-specific and joined data
+     * @param {PublicCensusApiQueryCollectionRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public queryCollection(requestParameters: PublicCensusApiQueryCollectionRequest, options?: RawAxiosRequestConfig) {
+        return PublicCensusApiFp(this.configuration).queryCollection(requestParameters.serviceId, requestParameters.namespace, requestParameters.collection, requestParameters.query, options).then((request) => request(this.axios, this.basePath));
+    }
+}

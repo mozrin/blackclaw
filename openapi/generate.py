@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from public_wire import fix_public_wire, fix_xml_wire, replace_generated_code
+
 IMAGE = "openapitools/openapi-generator-cli:v7.22.0"
 DART_IMAGE = "dart:3.14.4"
 GENERATORS = {
@@ -18,14 +20,6 @@ GENERATORS = {
     "swift": "Swift",
     "php": "PHP",
 }
-
-
-def replace_generated_code(path: Path, original: str, replacement: str, count: int) -> None:
-    """Apply a known generator correction and fail if its template changes."""
-    source = path.read_text(encoding="utf-8")
-    if source.count(original) != count:
-        raise ValueError(f"Unexpected generator output in {path.name}: {original}")
-    path.write_text(source.replace(original, replacement), encoding="utf-8")
 
 
 def fix_wire_serialization(staging: Path) -> None:
@@ -201,6 +195,8 @@ def main() -> None:
             )
 
         fix_wire_serialization(staging)
+        fix_public_wire(staging)
+        fix_xml_wire(staging)
         dart_lock = packages / "dart-dio/pubspec.lock"
         pub_get = "dart pub get"
         if dart_lock.is_file():

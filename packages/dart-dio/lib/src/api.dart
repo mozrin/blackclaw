@@ -8,6 +8,9 @@ import 'package:blackclaw_census/src/auth/basic_auth.dart';
 import 'package:blackclaw_census/src/auth/bearer_auth.dart';
 import 'package:blackclaw_census/src/auth/oauth.dart';
 import 'package:blackclaw_census/src/api/census_api.dart';
+import 'package:blackclaw_census/src/api/census_assets_api.dart';
+import 'package:blackclaw_census/src/api/census_xml_api.dart';
+import 'package:blackclaw_census/src/api/public_census_api.dart';
 
 class BlackclawCensus {
   static const String basePath = r'https://census.daybreakgames.com';
@@ -104,5 +107,23 @@ class BlackclawCensus {
   /// by doing that all interceptors will not be executed
   CensusApi getCensusApi() {
     return CensusApi(dio);
+  }
+
+  /// Get CensusAssetsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  CensusAssetsApi getCensusAssetsApi() {
+    return CensusAssetsApi(dio);
+  }
+
+  /// Get CensusXMLApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  CensusXMLApi getCensusXMLApi() {
+    return CensusXMLApi(dio);
+  }
+
+  /// Get PublicCensusApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PublicCensusApi getPublicCensusApi() {
+    return PublicCensusApi(dio);
   }
 }

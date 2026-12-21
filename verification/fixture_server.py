@@ -1,0 +1,113 @@
+"""Serve deterministic Census responses for local cross-SDK verification."""
+
+import argparse
+import base64
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+
+
+FIXTURES = json.loads(Path(__file__).with_name("census-fixtures.json").read_text(encoding="utf-8"))
+IMAGE = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jP9sAAAAASUVORK5CYII="
+)
+
+
+class CensusFixtureHandler(BaseHTTPRequestHandler):
+    """Match the read-only routes and preserve exact integer test data."""
+
+    def do_GET(self) -> None:
+        """Return a fixture matching the decoded Census request."""
+        url = urlsplit(self.path)
+        parts = [unquote(value) for value in url.path.strip("/").split("/")]
+        parameters = parse_qs(url.query, keep_blank_values=True)
+        if parts == ["files", "ps2", "images", "static", "5391.png"]:
+            self.send_document(200, "image/png", IMAGE)
+            return
+        if parts[:1] != ["s:example"]:
+            self.send_fixture("http_error", 404)
+            return
+
+        path = parts[1:]
+        if path and path[0] in ("json", "xml"):
+            wire_format, *path = path
+        else:
+            wire_format = "json"
+        if len(path) < 2 or path[0] not in ("get", "count"):
+            self.send_fixture("http_error", 404)
+            return
+
+        verb, namespace, *record_path = path
+        if wire_format == "xml":
+            self.send_document(200, "application/xml", b'<faction_list returned="1"/>')
+            return
+        if namespace == "unavailable":
+            self.send_fixture("http_error", 503)
+            return
+        if namespace == "upstream-error":
+            self.send_fixture("census_error")
+            return
+        if not record_path:
+            self.send_fixture("inventory")
+            return
+
+        collection, *identifiers = record_path
+        if verb == "count":
+            self.send_fixture("unsupported_count" if collection == "map" else "count")
+            return
+        if (namespace, collection) == ("future:v3", "future.collection"):
+            if not identifiers and parameters != {
+                "name": ["A+B & C"],
+                "c:start": ["1"],
+                "c:limit": ["1"],
+                "c:show": ["id,children"],
+                "c:sort": ["id:-1"],
+                "c:join": ["parent^list:1"],
+                "c:resolve": ["parent"],
+            }:
+                self.send_fixture("http_error", 400)
+                return
+            self.send_fixture("collection")
+            return
+        if (namespace, collection) == ("eq2", "character"):
+            variants = {"missing": "empty", "omitted": "omitted_level", "null": "null_level"}
+            identifier = identifiers[0] if identifiers else parameters.get("id", [""])[0]
+            self.send_fixture(variants.get(identifier, "eq2_character"))
+            return
+        if namespace in ("ps2:v2", "ps2ps4us:v2", "ps2ps4eu:v2") and collection == "faction":
+            self.send_fixture("ps2_faction")
+            return
+        if (namespace, collection) == ("dcuo:v1", "character"):
+            self.send_fixture("dcuo_character")
+            return
+        if (namespace, collection) == ("mtgo:v1", "tournament_calendar"):
+            self.send_fixture("mtgo_tournament")
+            return
+        self.send_fixture("http_error", 404)
+
+    def send_fixture(self, name: str, status: int = 200) -> None:
+        """Send one JSON fixture without altering numeric values."""
+        self.send_document(status, "application/json", json.dumps(FIXTURES[name]).encode("utf-8"))
+
+    def send_document(self, status: int, media_type: str, body: bytes) -> None:
+        """Send the requested fixture response with its media type."""
+        self.send_response(status)
+        self.send_header("Content-Type", media_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def main() -> None:
+    """Start a loopback fixture server and print its address."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=0)
+    options = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", options.port), CensusFixtureHandler) as server:
+        print(f"http://127.0.0.1:{server.server_port}", flush=True)
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

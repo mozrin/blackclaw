@@ -391,6 +391,11 @@ open class URLSessionDecodableRequestBuilder<T: Decodable & Sendable>: URLSessio
             apiConfiguration.interceptor.didComplete(urlRequest: urlRequest, urlSession: urlSession, requestBuilder: self, data: data, response: httpResponse, result: .success(result))
             completion(.success(Response(response: httpResponse, body: result, bodyData: data)))
 
+        case is String.Type where ["application/xml", "text/xml"].contains(httpResponse.mimeType ?? ""):
+            let result = String(decoding: data ?? Data(), as: UTF8.self) as! T
+            apiConfiguration.interceptor.didComplete(urlRequest: urlRequest, urlSession: urlSession, requestBuilder: self, data: data, response: httpResponse, result: .success(result))
+            completion(.success(Response(response: httpResponse, body: result, bodyData: data)))
+
         case is Data.Type:
             let result = data as! T
             apiConfiguration.interceptor.didComplete(urlRequest: urlRequest, urlSession: urlSession, requestBuilder: self, data: data, response: httpResponse, result: .success(result))
