@@ -1,0 +1,32 @@
+; Stage the SDK with python3 app/tools/prepare.py before opening this project.
+config_version=5
+
+[application]
+
+config/name="Blackclaw Census"
+config/version="0.1.0"
+config/icon="res://addons/blackclaw_census/blackclaw_logo.png"
+run/main_scene="res://browser/census_browser.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=400
+window/size/viewport_height=680
+window/size/window_width_override=1180
+window/size/window_height_override=780
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/en.po", "res://i18n/th.po", "res://i18n/ar.po")
+locale/fallback="en"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/vram_compression/import_etc2_astc=true

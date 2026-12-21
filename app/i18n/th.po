@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Language: th\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "ตัวเรียกดูข้อมูล Census"
+
+msgid "QUERY_HEADING"
+msgstr "ค้นหาในคอลเลกชัน"
+
+msgid "SERVICE_ID"
+msgstr "รหัสบริการ"
+
+msgid "NAMESPACE"
+msgstr "เนมสเปซ"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "เลือกเนมสเปซ"
+
+msgid "DISCOVER"
+msgstr "ค้นหาคอลเลกชัน"
+
+msgid "COLLECTION"
+msgstr "คอลเลกชัน"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "คอลเลกชันที่พบ"
+
+msgid "FILTERS"
+msgstr "ตัวกรองและตัวเลือก Census"
+
+msgid "FILTER_HINT"
+msgstr "ใส่ฟิลด์=ค่าทีละบรรทัด"
+
+msgid "RUN_QUERY"
+msgstr "เริ่มค้นหา"
+
+msgid "RESULTS"
+msgstr "ผลลัพธ์"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "ก่อนหน้า"
+
+msgid "NEXT"
+msgstr "ถัดไป"
+
+msgid "COPY_JSON"
+msgstr "คัดลอก JSON"
+
+msgid "FIELD"
+msgstr "ฟิลด์"
+
+msgid "VALUE"
+msgstr "ค่า"
+
+msgid "ARRAY"
+msgstr "อาร์เรย์"
+
+msgid "OBJECT"
+msgstr "ออบเจ็กต์"
+
+msgid "LANGUAGE"
+msgstr "ภาษา"
+
+msgid "STATUS_IDLE"
+msgstr "เริ่มค้นหาเพื่อดูผลลัพธ์"
+
+msgid "STATUS_DISCOVERING"
+msgstr "กำลังค้นหาคอลเลกชัน…"
+
+msgid "STATUS_QUERYING"
+msgstr "กำลังรอ Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "พบคอลเลกชัน: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "จำนวนระเบียน: %d · ตำแหน่ง: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "ใส่เนมสเปซเพื่อค้นหาคอลเลกชัน"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "ใส่เนมสเปซและคอลเลกชัน"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "ตรวจสอบตัวกรองบรรทัด %d ใช้ฟิลด์=ค่าและปุ่มควบคุมหน้า"
+
+msgid "STATUS_HTTP"
+msgstr "Census ส่งสถานะ HTTP %d"
+
+msgid "STATUS_CENSUS"
+msgstr "Census ปฏิเสธคำขอ ตรวจสอบรหัสบริการและการค้นหา"
+
+msgid "STATUS_INVALID"
+msgstr "Census ส่งข้อมูลในรูปแบบที่ไม่คาดหมาย"
+
+msgid "STATUS_NETWORK"
+msgstr "เชื่อมต่อ Census ไม่ได้ ตรวจสอบการเชื่อมต่อและลองอีกครั้ง"
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "ส่ง JSON ไปยังคลิปบอร์ดแล้ว"

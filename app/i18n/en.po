@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Census browser"
+
+msgid "QUERY_HEADING"
+msgstr "Collection query"
+
+msgid "SERVICE_ID"
+msgstr "Service ID"
+
+msgid "NAMESPACE"
+msgstr "Namespace"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Choose a namespace"
+
+msgid "DISCOVER"
+msgstr "Discover collections"
+
+msgid "COLLECTION"
+msgstr "Collection"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Discovered collections"
+
+msgid "FILTERS"
+msgstr "Filters and Census options"
+
+msgid "FILTER_HINT"
+msgstr "Enter one field=value pair per line."
+
+msgid "RUN_QUERY"
+msgstr "Run query"
+
+msgid "RESULTS"
+msgstr "Results"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Previous"
+
+msgid "NEXT"
+msgstr "Next"
+
+msgid "COPY_JSON"
+msgstr "Copy JSON"
+
+msgid "FIELD"
+msgstr "Field"
+
+msgid "VALUE"
+msgstr "Value"
+
+msgid "ARRAY"
+msgstr "Array"
+
+msgid "OBJECT"
+msgstr "Object"
+
+msgid "LANGUAGE"
+msgstr "Language"
+
+msgid "STATUS_IDLE"
+msgstr "Run a query to inspect its response."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Discovering collections…"
+
+msgid "STATUS_QUERYING"
+msgstr "Waiting for Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Collections found: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Records returned: %d · Offset: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Enter a namespace to discover collections."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Enter a namespace and collection."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Check the filter on line %d. Use field=value and leave pagination to the page controls."
+
+msgid "STATUS_HTTP"
+msgstr "Census returned HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "Census declined the request. Check the service ID and query."
+
+msgid "STATUS_INVALID"
+msgstr "Census returned an unexpected document."
+
+msgid "STATUS_NETWORK"
+msgstr "Could not reach Census. Check the connection and try again."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "JSON sent to the clipboard."

@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "متصفح بيانات Census"
+
+msgid "QUERY_HEADING"
+msgstr "استعلام المجموعة"
+
+msgid "SERVICE_ID"
+msgstr "معرّف الخدمة"
+
+msgid "NAMESPACE"
+msgstr "نطاق الأسماء"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "اختر نطاق الأسماء"
+
+msgid "DISCOVER"
+msgstr "استكشف المجموعات"
+
+msgid "COLLECTION"
+msgstr "المجموعة"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "المجموعات المكتشفة"
+
+msgid "FILTERS"
+msgstr "المرشحات وخيارات Census"
+
+msgid "FILTER_HINT"
+msgstr "أدخل زوج حقل=قيمة في كل سطر."
+
+msgid "RUN_QUERY"
+msgstr "تشغيل الاستعلام"
+
+msgid "RESULTS"
+msgstr "النتائج"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "السابق"
+
+msgid "NEXT"
+msgstr "التالي"
+
+msgid "COPY_JSON"
+msgstr "نسخ JSON"
+
+msgid "FIELD"
+msgstr "الحقل"
+
+msgid "VALUE"
+msgstr "القيمة"
+
+msgid "ARRAY"
+msgstr "مصفوفة"
+
+msgid "OBJECT"
+msgstr "كائن"
+
+msgid "LANGUAGE"
+msgstr "اللغة"
+
+msgid "STATUS_IDLE"
+msgstr "شغّل استعلامًا لفحص استجابته."
+
+msgid "STATUS_DISCOVERING"
+msgstr "جارٍ استكشاف المجموعات…"
+
+msgid "STATUS_QUERYING"
+msgstr "جارٍ انتظار Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "المجموعات المكتشفة: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "السجلات المستلمة: %d · الإزاحة: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "أدخل نطاق الأسماء لاستكشاف المجموعات."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "أدخل نطاق الأسماء والمجموعة."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "تحقق من المرشح في السطر %d. استخدم حقل=قيمة وأزرار التنقل للصفحات."
+
+msgid "STATUS_HTTP"
+msgstr "أعاد Census حالة HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "رفض Census الطلب. تحقق من معرّف الخدمة والاستعلام."
+
+msgid "STATUS_INVALID"
+msgstr "أعاد Census مستندًا غير متوقع."
+
+msgid "STATUS_NETWORK"
+msgstr "تعذر الاتصال بـ Census. تحقق من الاتصال وحاول مجددًا."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "أُرسل JSON إلى الحافظة."

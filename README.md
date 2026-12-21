@@ -5,6 +5,9 @@ public Daybreak Census API. Your application talks directly to Census.
 Blackclaw is community-maintained and unaffiliated with Daybreak Game Company
 or Darkpaw Games.
 
+The [Godot Census browser](app/README.md) is a standalone read-only tool and
+an extended example of the GDScript SDK.
+
 | SDK | Package | Runnable example | Reference |
 | --- | --- | --- | --- |
 | Dart Dio | [Dart](packages/dart-dio/) | [Example](examples/dart-dio/) | [Dart reference](https://github.com/mozrin/blackclaw/wiki/SDK-dart-dio) |
