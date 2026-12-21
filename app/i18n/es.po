@@ -726,3 +726,21 @@ msgstr "Guardianes"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Avance %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Datos en bruto"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Salud máxima"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Poder máximo"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Equipado"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Apariencia"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Ranura"

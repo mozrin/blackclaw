@@ -726,3 +726,21 @@ msgstr "الحراس"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "تقدّم %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "البيانات الخام"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "الحد الأقصى للصحة"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "الحد الأقصى للطاقة"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "المجهّز"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "المظهر"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "خانة التجهيز"

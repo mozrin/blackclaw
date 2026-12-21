@@ -726,3 +726,21 @@ msgstr "I námo yantaina ú-marila."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Census lá polë tulta i námo yantaina."
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Parmar úvaina"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Anvë almë"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Anvë túrë"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Colina"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Canta"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Nómë"

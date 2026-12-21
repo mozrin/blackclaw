@@ -726,3 +726,21 @@ msgstr "ウォーダー"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "成長項目 %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "生データ"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "最大体力"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "最大パワー"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "装備中"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "外見"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "スロット"

@@ -726,3 +726,21 @@ msgstr "রক্ষক"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "উন্নয়ন %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "মূল ডেটা"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "সর্বোচ্চ স্বাস্থ্য"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "সর্বোচ্চ শক্তি"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "সজ্জিত"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "চেহারা"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "সরঞ্জামের স্থান"

@@ -726,3 +726,21 @@ msgstr "Спутники"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Улучшение %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Исходные данные"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Макс. здоровье"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Макс. энергия"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Экипировано"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Внешний вид"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Ячейка"

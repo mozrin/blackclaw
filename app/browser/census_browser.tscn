@@ -139,6 +139,39 @@ theme_type_variation = &"GameBarText"
 vertical_alignment = 1
 text_overrun_behavior = 3
 
+[node name="CharacterBar" type="PanelContainer" parent="SafeArea/Screen"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(0, 26)
+theme_type_variation = &"CharacterBar"
+mouse_filter = 2
+
+[node name="Context" type="HBoxContainer" parent="SafeArea/Screen/CharacterBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="CharacterContext" type="Label" parent="SafeArea/Screen/CharacterBar/Context"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CharacterContext"
+auto_translate_mode = 2
+text_direction = 0
+text_overrun_behavior = 3
+mouse_filter = 2
+
+[node name="CharacterSection" type="Label" parent="SafeArea/Screen/CharacterBar/Context"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CharacterSection"
+auto_translate_mode = 2
+horizontal_alignment = 2
+text_overrun_behavior = 3
+mouse_filter = 2
+
 [node name="HomePage" type="MarginContainer" parent="SafeArea/Screen"]
 layout_mode = 2
 unique_name_in_owner = true

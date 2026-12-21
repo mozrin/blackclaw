@@ -726,3 +726,21 @@ msgstr "สัตว์คู่หู"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "ความก้าวหน้า %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "ข้อมูลดิบ"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "พลังชีวิตสูงสุด"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "พลังงานสูงสุด"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "ที่สวมใส่"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "รูปลักษณ์"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "ช่องอุปกรณ์"

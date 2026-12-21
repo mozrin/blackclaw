@@ -726,3 +726,21 @@ msgstr "Gardiens"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Progression %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Données brutes"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Santé maximale"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Puissance maximale"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Équipé"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Apparence"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Emplacement"

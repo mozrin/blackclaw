@@ -726,3 +726,21 @@ msgstr "Warder"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Kemajuan %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Data mentah"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Kesihatan maksimum"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Kuasa maksimum"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Dilengkapi"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Penampilan"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Slot"

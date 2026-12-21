@@ -44,16 +44,34 @@
       {
         "id": 9007199254740993,
         "name": {"first": "Fixture"},
-        "type": {"level": 125},
+        "type": {"level": 125, "class": "Conjuror"},
         "locationdata": {"world": "Example"},
         "pvp": {"deaths": 0, "last_killer": 4294967295},
         "alternateadvancements": {
           "availablepoints": 0,
           "alternateadvancement_list": [{"tier": 8, "treeID": 11, "id": 1123119477}]
         },
+        "stats": {"health": {"max": 16729732890}, "power": {"max": 666075499}},
+        "equipmentslot_list": [
+          {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 9007199254740997}},
+          {"id": 2, "name": "head", "displayname": "Head"},
+          {"id": 12, "name": "ears2", "displayname": "Ear", "item": {"id": 9007199254740998}}
+        ],
+        "appearanceslot_list": [
+          {"id": 2, "name": "head", "displayname": "Head", "item": {"id": 9007199254740997}}
+        ],
         "equipment": [{"id": 9007199254740997, "enchanted": null}]
       }
     ],
+    "returned": 1
+  },
+  "eq2_item": {
+    "item_list": [{
+      "id": 9007199254740997,
+      "displayname": "Fixture Staff of Balance",
+      "leveltouse": 130,
+      "modifiers": {"agility": {"displayname": "Agility", "value": 7534}}
+    }],
     "returned": 1
   },
   "eq2_advancement": {

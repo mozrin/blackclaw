@@ -3,7 +3,12 @@ extends VBoxContainer
 
 signal changed(scroll_position: int, focus_index: int)
 
+const Equipment := preload("../character_equipment/character_equipment.gd")
 const BATCH_SIZE := 48
+const PROFILE_FIELDS := [
+	Equipment.EQUIPPED, Equipment.APPEARANCE, "stats", "alternateadvancements", "pvp",
+	"statistics", "skills", "guild", "spell_list", "mount_list", "familiar_list", "bio",
+]
 const FIELD_LABELS := {
 	"dbid": "FIELD_DATABASE_ID", "secondarytradeskills": "FIELD_SECONDARY_TRADES",
 	"tradeskills": "FIELD_TRADES", "stats": "FIELD_STATS", "statistics": "FIELD_STATISTICS",
@@ -50,6 +55,8 @@ const EQ2_ONLY := ["dbid", "ts", "last_update", "playedtime", "crc", "visible", 
 
 var resolve_reference: Callable
 var resolve_advancement_names: Callable
+var resolve_equipment_previews: Callable
+var resolve_equipment_item: Callable
 
 var _pages: Array[Dictionary] = []
 var _rows: Array = []
@@ -57,10 +64,14 @@ var _shown := 0
 var _buttons: Dictionary = {}
 var _more: Button
 var _eq2_character := false
+var _character_profile := false
 
 
-func show_document(document: Dictionary, eq2_character: bool, list_key := "", unwrap := false) -> void:
+func show_document(
+	document: Dictionary, eq2_character: bool, list_key := "", unwrap := false, profile := false
+) -> void:
 	_eq2_character = eq2_character
+	_character_profile = profile
 	var metadata: Dictionary = {}
 	var root := document
 	if unwrap and document.get(list_key) is Array and document[list_key].size() == 1 and document[list_key][0] is Dictionary:
@@ -79,6 +90,18 @@ func current_title() -> String:
 	return "" if at_root() else _title(_pages.back().row)
 
 
+func on_equipment_grid() -> bool:
+	return not _pages.is_empty() and _pages.back().has("equipment_key")
+
+
+func in_equipment() -> bool:
+	return on_equipment_grid() or (not _pages.is_empty() and _pages.back().has("equipment_slot"))
+
+
+func equipment_owner() -> Dictionary:
+	return _pages.back().get("equipment_owner", {})
+
+
 func back() -> void:
 	if at_root():
 		return
@@ -94,7 +117,9 @@ func reset_navigation() -> void:
 
 func refresh() -> void:
 	if not _pages.is_empty():
-		_render(scroll.scroll_vertical)
+		var focused := get_viewport().gui_get_focus_owner()
+		var index: int = _buttons.find_key(focused) if focused in _buttons.values() else -1
+		_render(scroll.scroll_vertical, index)
 
 
 func focus_row(index: int) -> void:
@@ -111,6 +136,22 @@ func _render(position := 0, focus_index := -1) -> void:
 	_more = null
 	_shown = 0
 	var page: Dictionary = _pages.back()
+	if on_equipment_grid():
+		_render_equipment(page)
+		changed.emit(position, focus_index)
+		return
+	if _character_profile and at_root():
+		_render_profile(page.value)
+		_append_rows()
+		changed.emit(position, focus_index)
+		return
+	if page.has("equipment_slot"):
+		var selection: Dictionary = page.equipment_slot
+		_rows.append({
+			"key": "displayname", "label": "EQUIPMENT_SLOT", "value": Equipment.slot_name(selection), "help": "",
+		})
+		if page.get("item_loading", false):
+			add_child(_label(tr("STATUS_QUERYING"), "RecordHint"))
 	var page_key: String = page.get("row", {}).get("key", "")
 	var value: Variant = page.value
 	if value is Dictionary:
@@ -137,6 +178,118 @@ func _render(position := 0, focus_index := -1) -> void:
 	while focus_index >= _shown and _shown < _rows.size():
 		_append_rows()
 	changed.emit(position, focus_index)
+
+
+func _render_profile(record: Dictionary) -> void:
+	var vitals := HBoxContainer.new()
+	vitals.add_theme_constant_override("separation", 8)
+	var stats: Variant = record.get("stats")
+	if stats is Dictionary:
+		for key: String in ["health", "power"]:
+			var group: Variant = stats.get(key)
+			var maximum: Variant = group.get("max") if group is Dictionary else null
+			if maximum is int or maximum is float:
+				var tile := PanelContainer.new()
+				tile.theme_type_variation = &"RecordValuePanel"
+				tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var stack := VBoxContainer.new()
+				tile.add_child(stack)
+				var label := "CHARACTER_MAX_HEALTH" if key == "health" else "CHARACTER_MAX_POWER"
+				stack.add_child(_label(tr(label), "RecordHint"))
+				stack.add_child(_label(_value_text(maximum), "RecordValue"))
+				vitals.add_child(tile)
+	if vitals.get_child_count() > 0:
+		add_child(vitals)
+	else:
+		vitals.free()
+	var has_equipment := not Equipment.slots(record, Equipment.EQUIPPED).is_empty()
+	for key: String in PROFILE_FIELDS:
+		if (key == Equipment.APPEARANCE and has_equipment) or not _has_data(record.get(key)):
+			continue
+		_rows.append(_describe(key, record[key], false, true))
+	_rows.append({"label": "CHARACTER_RAW_DATA", "value": record, "help": "", "raw": true})
+
+
+func _render_equipment(page: Dictionary) -> void:
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 8)
+	add_child(tabs)
+	var owner: Dictionary = page.equipment_owner
+	for key: String in [Equipment.EQUIPPED, Equipment.APPEARANCE]:
+		var tab := Button.new()
+		tab.text = tr("EQUIPMENT_EQUIPPED" if key == Equipment.EQUIPPED else "EQUIPMENT_APPEARANCE")
+		tab.custom_minimum_size.y = 48
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tab.toggle_mode = true
+		tab.set_pressed_no_signal(key == page.equipment_key)
+		if tab.button_pressed:
+			tab.theme_type_variation = &"PrimaryAction"
+		tab.pressed.connect(_select_equipment_set.bind(key))
+		tabs.add_child(tab)
+		_buttons[-2 if key == Equipment.EQUIPPED else -3] = tab
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	add_child(grid)
+	var slots := Equipment.slots(owner, page.equipment_key)
+	if slots.is_empty():
+		add_child(_label(tr("NOTHING_LISTED"), "RecordHint"))
+		return
+	var previews: Dictionary = page.get("previews", {})
+	for index: int in slots.size():
+		var slot := slots[index]
+		var preview: Dictionary = previews.get(str(Equipment.item(slot).get("id", "")), {})
+		var button := Equipment.tile(slot, preview, _open_equipment_item.bind(slot, index))
+		grid.add_child(button)
+		_buttons[index] = button
+
+
+func _select_equipment_set(key: String) -> void:
+	var page: Dictionary = _pages.back()
+	page.equipment_key = key
+	_render()
+	focus_row(-2 if key == Equipment.EQUIPPED else -3)
+
+
+func _load_equipment_previews(page: Dictionary) -> void:
+	if not resolve_equipment_previews.is_valid():
+		return
+	page.previews = await resolve_equipment_previews.call(page.equipment_owner)
+	if _pages.is_empty() or not is_same(_pages.back(), page) or not is_visible_in_tree():
+		return
+	var slots := Equipment.slots(page.equipment_owner, page.equipment_key)
+	for index: int in slots.size():
+		var slot := slots[index]
+		var preview: Dictionary = page.previews.get(str(Equipment.item(slot).get("id", "")), {})
+		Equipment.describe_tile(_buttons[index], slot, preview)
+
+
+func _open_equipment_item(slot: Dictionary, index: int) -> void:
+	var item := Equipment.item(slot)
+	var identifier := str(item.get("id", ""))
+	var parent: Dictionary = _pages.back()
+	var preview: Dictionary = parent.get("previews", {}).get(identifier, {})
+	var title: String = preview.get("displayname", item.get("displayname", Equipment.slot_name(slot)))
+	var lookup := identifier.is_valid_int() and resolve_equipment_item.is_valid()
+	var page := {
+		"value": item, "row": {"title": title}, "scroll": scroll.scroll_vertical, "index": index,
+		"equipment_slot": slot, "equipment_owner": parent.equipment_owner, "item_loading": lookup,
+	}
+	_pages.append(page)
+	_render()
+	if not lookup:
+		return
+	var record: Dictionary = await resolve_equipment_item.call(identifier)
+	page.item_loading = false
+	if not record.is_empty():
+		page.value = record
+		page.row.title = record.get("displayname", title)
+	if not _pages.is_empty() and is_same(_pages.back(), page):
+		var focused := get_viewport().gui_get_focus_owner()
+		var index_after_lookup: int = _buttons.find_key(focused) if focused in _buttons.values() else -1
+		_render(scroll.scroll_vertical, index_after_lookup)
 
 
 func _describe(key: String, value: Variant, record_list: bool, root_field: bool) -> Dictionary:
@@ -176,6 +329,8 @@ func _last_killer_row(value: Variant) -> Dictionary:
 
 
 func _title(row: Dictionary) -> String:
+	if row.has("title"):
+		return row.title
 	if row.has("number"):
 		var entry_name: String = row.get("entry_name", "")
 		if entry_name.is_empty() and row.value is Dictionary:
@@ -357,8 +512,18 @@ func _open(row: Dictionary, index: int) -> void:
 			return
 		value = result.document
 	var page := {"value": value, "row": row, "scroll": scroll.scroll_vertical, "index": index}
+	page.raw = row.get("raw", false) or _pages.back().get("raw", false)
+	var key: String = row.get("key", "")
+	if _eq2_character and not page.raw and key in [Equipment.EQUIPPED, Equipment.APPEARANCE] and value is Array:
+		var record: Variant = _pages.back().value
+		if record is Dictionary and not Equipment.slots(record, key).is_empty():
+			page.equipment_owner = record
+			page.equipment_key = key
 	_pages.append(page)
 	_render()
+	if page.has("equipment_key"):
+		_load_equipment_previews(page)
+		return
 	if _eq2_character and row.get("key") == "alternateadvancement_list" and value is Array and resolve_advancement_names.is_valid():
 		page.advancement_names = await resolve_advancement_names.call(value)
 		if not _pages.is_empty() and is_same(_pages.back(), page) and is_visible_in_tree():

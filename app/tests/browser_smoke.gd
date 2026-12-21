@@ -114,6 +114,9 @@ static func _exercise(browser: Control) -> String:
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
 		if index == 0:
+			var equipment_error := await _exercise_equipment(browser, results)
+			if not equipment_error.is_empty():
+				return equipment_error
 			var language_error := await _exercise_localized_advancements(browser, results)
 			if not language_error.is_empty():
 				return language_error
@@ -322,6 +325,63 @@ static func _exercise_collection_drilldown(browser: Control, results: VBoxContai
 		browser.get_node("%Back").pressed.emit()
 	if results.current_title() != origin:
 		return "Back restores the originating record"
+	return ""
+
+
+static func _exercise_equipment(browser: Control, results: VBoxContainer) -> String:
+	var tree := browser.get_tree()
+	var back: Button = browser.get_node("%Back")
+	var bar: Control = browser.get_node("%CharacterBar")
+	var heading: Label = browser.get_node("%CharacterSection")
+	var title: Label = browser.get_node("%ResultTitle")
+	var viewport: ScrollContainer = browser.get_node("%Viewport")
+	if not bar.visible or browser.get_node("%Brand").text != "Blackclaw EQ2":
+		return "EQ2 profile uses the game title and pinned character bar"
+	if browser.get_node("%CharacterContext").text != "Fixture · Example" or not _has_label(results, "16729732890"):
+		return "profile shows the Census server and exact health"
+	if not _open_field(results, "Equipment") or not results.on_equipment_grid() or title.visible:
+		return "Equipment opens a grid without a duplicate page heading"
+	await tree.process_frame
+	if not heading.is_visible_in_tree() or heading.text != "EQUIPMENT" or viewport.is_ancestor_of(bar):
+		return "section label lives in the pinned character bar"
+	var empty: Button = results.get_child(1).get_child(0)
+	if empty.accessibility_name != "Head" or not empty.disabled:
+		return "an unoccupied slot is labeled and does not open item details"
+	var primary: Button = results.get_child(1).get_child(1)
+	var deadline := Time.get_ticks_msec() + 6000
+	while not primary.tooltip_text.contains("Fixture Staff of Balance") and Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+	if not primary.tooltip_text.contains("Fixture Staff of Balance"):
+		return "occupied slot exposes the item name as a desktop preview"
+	primary.pressed.emit()
+	deadline = Time.get_ticks_msec() + 6000
+	while not _has_label(results, "130") and Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+	if results.on_equipment_grid() or title.text != "Fixture Staff of Balance" or not _has_label(results, "130"):
+		return "tap opens the equipment item's Census details"
+	back.pressed.emit()
+	await tree.process_frame
+	await tree.process_frame
+	var restored := browser.get_viewport().gui_get_focus_owner()
+	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary":
+		return "item Back restores the equipment slot and focus"
+	var appearance: Button = results.get_child(0).get_child(1)
+	appearance.pressed.emit()
+	if results.get_child(1).get_child_count() != 1:
+		return "appearance shows its separate slot list"
+	browser._apply_locale(browser.LANGUAGES.keys().find("ar"))
+	browser._update_language_text()
+	if heading.text != browser.tr("FIELD_EQUIPMENT") or not bar.is_layout_rtl():
+		return "equipment bar is localized and mirrored in Arabic"
+	browser._apply_locale(0)
+	browser._update_language_text()
+	back.pressed.emit()
+	if not _open_field(results, "Raw data") or not _open_field(results, "Equipment"):
+		return "profile exposes the original Census record"
+	if results.on_equipment_grid() or not _has_label(results, "Census key · equipmentslot_list"):
+		return "raw equipment retains its exact Census key"
+	back.pressed.emit()
+	back.pressed.emit()
 	return ""
 
 

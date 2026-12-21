@@ -726,3 +726,21 @@ msgstr "रक्षक"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "उन्नति %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "मूल डेटा"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "अधिकतम स्वास्थ्य"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "अधिकतम शक्ति"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "सुसज्जित"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "रूप"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "स्लॉट"
