@@ -703,8 +703,6 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 text_direction = 1
-secret = true
-virtual_keyboard_type = 6
 
 [node name="RememberService" type="CheckButton" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
 layout_mode = 2
