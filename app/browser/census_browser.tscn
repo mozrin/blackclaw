@@ -83,7 +83,7 @@ size_flags_horizontal = 3
 theme_type_variation = &"BrandText"
 text_overrun_behavior = 3
 
-[node name="Languages" type="MenuButton" parent="SafeArea/Screen/TopBar/Header"]
+[node name="Languages" type="Button" parent="SafeArea/Screen/TopBar/Header"]
 layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
@@ -850,6 +850,23 @@ layout_mode = 2
 text = "CREDITS_TITLE"
 theme_type_variation = &"SectionTitle"
 autowrap_mode = 3
+
+[node name="LanguagePage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="LanguageTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/LanguagePage"]
+layout_mode = 2
+text = "LANGUAGE"
+theme_type_variation = &"SectionTitle"
+autowrap_mode = 3
+
+[node name="LanguageList" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/LanguagePage"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_constants/separation = 5
 
 [node name="FooterBar" type="PanelContainer" parent="SafeArea/Screen"]
 layout_mode = 2

@@ -29,12 +29,13 @@ const OPERATION_LABELS := [
 ]
 
 enum { QUERY, LOOKUP, COUNT, XML_QUERY, XML_LOOKUP, XML_COUNT, XML_DISCOVER, IMAGE, EVENTS }
-enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS, SERVICE, CREDITS, GAME, PLATFORM, NAMESPACE }
+enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS, SERVICE, CREDITS, GAME, PLATFORM, NAMESPACE, LANGUAGES_PAGE }
 
 @onready var _body: BoxContainer = %Body
 @onready var _scroll: ScrollContainer = %Viewport
 @onready var _settings: PanelContainer = %QueryPanel
-@onready var _languages: MenuButton = %Languages
+@onready var _languages: Button = %Languages
+@onready var _language_list: VBoxContainer = %LanguageList
 @onready var _gallery: GameGallery = %Games
 @onready var _namespace: LineEdit = %Namespace
 @onready var _service: LineEdit = %Service
@@ -79,6 +80,8 @@ var _fixture_stream_endpoint := ""
 var _page := Page.HOME
 var _credits_origin := Page.HOME
 var _credits_scroll := 0
+var _language_origin := Page.HOME
+var _language_scroll := 0
 var _service_origin := Page.HOME
 var _service_scroll := 0
 var _active_service := ""
@@ -123,9 +126,19 @@ func _ready() -> void:
 
 
 func _setup_languages() -> void:
-	var menu := _languages.get_popup()
-	for locale: String in LANGUAGES:
-		menu.add_radio_check_item(LANGUAGES[locale])
+	var group := ButtonGroup.new()
+	for index: int in LANGUAGES.size():
+		var button := Button.new()
+		button.custom_minimum_size.y = 48
+		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		button.text = LANGUAGES.values()[index]
+		button.toggle_mode = true
+		button.button_group = group
+		button.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.pressed.connect(_select_language.bind(index))
+		_language_list.add_child(button)
+	_languages.pressed.connect(_open_languages)
 	var preferences := ConfigFile.new()
 	preferences.load(PREFERENCES_PATH)
 	var locale: String = preferences.get_value("appearance", "locale", OS.get_locale())
@@ -138,13 +151,11 @@ func _setup_languages() -> void:
 			selected = LANGUAGES.keys().find(supported)
 			break
 	_apply_locale(selected)
-	menu.index_pressed.connect(_select_language)
 
 
 func _apply_locale(index: int) -> void:
-	var menu := _languages.get_popup()
-	for item: int in menu.item_count:
-		menu.set_item_checked(item, item == index)
+	var active: Button = _language_list.get_child(index)
+	active.set_pressed_no_signal(true)
 	TranslationServer.set_locale(LANGUAGES.keys()[index])
 
 
@@ -350,6 +361,8 @@ func _select_language(index: int) -> void:
 	preferences.save(PREFERENCES_PATH)
 	_update_language_text()
 	_update_result_title()
+	if _page == Page.LANGUAGES_PAGE:
+		_close_languages()
 
 
 func _update_language_text() -> void:
@@ -405,9 +418,10 @@ func _update_page_visibility() -> void:
 	%CollectionPage.visible = _page == Page.COLLECTIONS
 	%ServicePage.visible = _page == Page.SERVICE
 	%CreditsPage.visible = _page == Page.CREDITS
+	%LanguagePage.visible = _page == Page.LANGUAGES_PAGE
 	%Home.disabled = not _service_chosen
 	var root_result := _page != Page.DETAILS
-	%Back.visible = _page == Page.CREDITS or (_page != Page.HOME and _service_chosen)
+	%Back.visible = _page in [Page.CREDITS, Page.LANGUAGES_PAGE] or (_page != Page.HOME and _service_chosen)
 	_update_back_icon()
 	%StatusPanel.visible = root_result and (_record_title.is_empty() or _status_key not in ["STATUS_RECORD", "STATUS_RETURNED"])
 	_summary.visible = root_result and not _summary.text.is_empty()
@@ -445,10 +459,9 @@ func _update_back_icon() -> void:
 func _go_home() -> void:
 	if not _service_chosen:
 		return
-	if _page == Page.SERVICE or (_page == Page.CREDITS and _credits_origin == Page.SERVICE):
-		_service.clear()
-		ServiceAccess.configure_web_keyboard(false)
 	_dismiss_keyboard()
+	_service.clear()
+	ServiceAccess.configure_web_keyboard(false)
 	if _stream_open:
 		_stream.stop()
 	_clear_game_flight()
@@ -460,8 +473,29 @@ func _go_home() -> void:
 	_scroll_to(0, %Home)
 
 
+func _open_languages() -> void:
+	if _page == Page.LANGUAGES_PAGE:
+		_close_languages()
+		return
+	_dismiss_keyboard()
+	_language_origin = _page
+	_language_scroll = _scroll.scroll_vertical
+	_page = Page.LANGUAGES_PAGE
+	_update_page_visibility()
+	_scroll_to(0, %Back)
+
+
+func _close_languages() -> void:
+	_page = _language_origin
+	_update_page_visibility()
+	_scroll_to(_language_scroll, _languages)
+
+
 func _open_credits() -> void:
 	if _page == Page.CREDITS:
+		return
+	if _page == Page.LANGUAGES_PAGE and _language_origin == Page.CREDITS:
+		_close_languages()
 		return
 	_dismiss_keyboard()
 	_credits_origin = _page
@@ -561,6 +595,9 @@ func _notification(what: int) -> void:
 
 
 func _navigate_back() -> bool:
+	if _page == Page.LANGUAGES_PAGE:
+		_close_languages()
+		return true
 	if _page == Page.CREDITS:
 		_page = _credits_origin
 		_update_page_visibility()

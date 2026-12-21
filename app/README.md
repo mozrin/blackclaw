@@ -10,6 +10,7 @@ reference app for the public [GDScript SDK](../packages/gdscript/).
 [Collection help](screenshots/phone-collection.jpeg) ·
 [EverQuest II game bar](screenshots/phone-game.jpeg) ·
 [Arabic game bar](screenshots/phone-game-arabic.jpeg) ·
+[Language picker](screenshots/phone-language-picker.jpeg) ·
 [Credits](screenshots/phone-credits.jpeg)
 
 ## Run from source
@@ -62,8 +63,9 @@ PlanetSide live events require a personal service ID.
    `/files/ps2/images/static/5391.png`. For PlanetSide events, enter a
    character or world ID and event names. **Stop stream** closes the subscription.
 
-The globe menu offers all 20 core interface languages plus experimental
-Klingon, Golic Vulcan, Quenya, and Sindarin. Longer technical copy in the
+Tap the globe to open the full-page language picker. It offers the 20 core
+interface languages plus experimental Klingon, Golic Vulcan, Quenya, and
+Sindarin. Choosing a language returns you to the screen you were on. Longer technical copy in the
 experimental languages may fall back to English. Arabic uses right-to-left
 layout. The collection picker translates common
 labels, and its info buttons explain them and show the exact Census name.

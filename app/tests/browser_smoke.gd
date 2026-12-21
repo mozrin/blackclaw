@@ -238,16 +238,22 @@ static func _exercise(browser: Control) -> String:
 			return "scoped WebSocket subscription and exact payload"
 		query.pressed.emit()
 
-	var languages := browser.get_node("%Languages") as MenuButton
-	var menu := languages.get_popup()
-	if menu.item_count != 24 or not languages.text.is_empty() or languages.icon == null:
-		return "24-language icon menu"
+	var languages := browser.get_node("%Languages") as Button
+	var choices := browser.get_node("%LanguageList") as VBoxContainer
+	if choices.get_child_count() != 24 or not languages.text.is_empty() or languages.icon == null:
+		return "24-language globe picker"
 	browser.get_node("%Home").pressed.emit()
 	_choose_game(browser, 0)
-	for index: int in menu.item_count:
-		menu.index_pressed.emit(index)
+	for index: int in choices.get_child_count():
+		languages.pressed.emit()
+		if not choices.is_visible_in_tree() or bar.visible:
+			return "language picker opens as a page"
+		var button: Button = choices.get_child(index)
+		button.pressed.emit()
 		await tree.process_frame
 		var expected: String = browser.LANGUAGES.keys()[index]
+		if choices.is_visible_in_tree() or not bar.visible or not button.button_pressed:
+			return "language selection returns to the game and marks its choice"
 		if TranslationServer.get_locale() != expected or browser.tr("FIELD_DATABASE_ID_HELP") == "FIELD_DATABASE_ID_HELP":
 			return "locale activation and catalog " + expected
 		copyright.pressed.emit()
@@ -262,7 +268,8 @@ static func _exercise(browser: Control) -> String:
 			return "credits Back returns to game " + expected
 		if browser.is_layout_rtl() != (expected == "ar"):
 			return "locale direction " + expected
-	menu.index_pressed.emit(0)
+	languages.pressed.emit()
+	choices.get_child(0).pressed.emit()
 	return ""
 
 
