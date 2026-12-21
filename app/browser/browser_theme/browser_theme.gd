@@ -95,8 +95,6 @@ static func create(accent: Color) -> Theme:
 	_label(result, "RecordArrow", 22, accent)
 	_label(result, "BrandText", 23, TEXT)
 	_label(result, "GameBarText", 14, accent.lightened(0.24))
-	_label(result, "DisplayTitle", 38, TEXT)
-	_label(result, "HeroText", 15, TEXT)
 	_label(result, "SectionTitle", 23, TEXT)
 	_label(result, "FieldLabel", 14, MUTED)
 	_label(result, "AccentText", 16, accent)

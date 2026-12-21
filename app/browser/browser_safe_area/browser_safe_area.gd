@@ -45,7 +45,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _begin_pointer(event: InputEventMouseButton) -> void:
-	if not scroll.is_visible_in_tree() or not get_global_rect().has_point(event.position):
+	if not get_global_rect().has_point(event.position):
 		return
 	_press = event.duplicate()
 	_pressed_at = Time.get_ticks_msec()
@@ -61,7 +61,7 @@ func _move_pointer(event: InputEventMouseMotion) -> void:
 		var focused := get_viewport().gui_get_focus_owner()
 		if focused is LineEdit or focused is TextEdit:
 			focused.release_focus()
-	if _dragging:
+	if _dragging and scroll.is_visible_in_tree():
 		scroll.scroll_vertical = _initial_scroll - roundi(movement.y)
 	get_viewport().set_input_as_handled()
 

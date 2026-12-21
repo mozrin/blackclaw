@@ -31,7 +31,7 @@ func _ready() -> void:
 	_progress.accessibility_name = tr("STARTUP_LOADING")
 	_frame.resized.connect(_fit_scenes)
 	%Retry.pressed.connect(_start)
-	_start()
+	_start.call_deferred()
 
 
 func _start() -> void:

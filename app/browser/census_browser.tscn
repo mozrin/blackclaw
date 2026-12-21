@@ -139,6 +139,36 @@ theme_type_variation = &"GameBarText"
 vertical_alignment = 1
 text_overrun_behavior = 3
 
+[node name="HomePage" type="MarginContainer" parent="SafeArea/Screen"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Contents" type="VBoxContainer" parent="SafeArea/Screen/HomePage"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Games" type="GridContainer" parent="SafeArea/Screen/HomePage/Contents"]
+layout_mode = 2
+unique_name_in_owner = true
+size_flags_vertical = 3
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+script = ExtResource("4")
+
+[node name="OtherNamespace" type="Button" parent="SafeArea/Screen/HomePage/Contents"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "OTHER_NAMESPACE"
+text_overrun_behavior = 3
+
 [node name="Viewport" type="ScrollContainer" parent="SafeArea/Screen"]
 layout_mode = 2
 unique_name_in_owner = true
@@ -158,76 +188,6 @@ theme_override_constants/margin_bottom = 26
 [node name="Page" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
-
-[node name="Hero" type="Control" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
-layout_mode = 2
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 142)
-clip_contents = true
-
-[node name="HeroArt" type="TextureRect" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-unique_name_in_owner = true
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 6
-
-[node name="HeroShade" type="TextureRect" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-unique_name_in_owner = true
-mouse_filter = 2
-expand_mode = 1
-
-[node name="HeroPadding" type="MarginContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_bottom = 12
-
-[node name="HeroText" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero/HeroPadding"]
-layout_mode = 2
-theme_override_constants/separation = 5
-alignment = 1
-mouse_filter = 2
-
-[node name="HeroTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero/HeroPadding/HeroText"]
-layout_mode = 2
-text = "BROWSER_TITLE"
-unique_name_in_owner = true
-theme_type_variation = &"DisplayTitle"
-autowrap_mode = 3
-
-[node name="Games" type="GridContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
-layout_mode = 2
-unique_name_in_owner = true
-columns = 4
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-script = ExtResource("4")
-
-[node name="OtherNamespace" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
-layout_mode = 2
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-text = "OTHER_NAMESPACE"
-text_overrun_behavior = 3
 
 [node name="PlatformPage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
 layout_mode = 2
