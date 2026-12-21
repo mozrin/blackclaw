@@ -73,10 +73,17 @@ static func create(accent: Color) -> Theme:
 	result.set_stylebox("panel", "FooterBar", footer)
 	_label(result, "FooterText", 11, MUTED)
 	result.set_type_variation("FooterLink", "LinkButton")
+	var footer_link_font := font.duplicate() as FontVariation
+	footer_link_font.spacing_top = 0
+	footer_link_font.spacing_bottom = 0
+	var footer_link_focus := focus.duplicate() as StyleBoxFlat
+	footer_link_focus.set_expand_margin_all(2)
+	result.set_font("font", "FooterLink", footer_link_font)
 	result.set_font_size("font_size", "FooterLink", 11)
 	result.set_color("font_color", "FooterLink", MUTED)
 	result.set_color("font_hover_color", "FooterLink", TEXT)
-	result.set_stylebox("focus", "FooterLink", focus)
+	result.set_color("font_focus_color", "FooterLink", TEXT)
+	result.set_stylebox("focus", "FooterLink", footer_link_focus)
 	result.set_type_variation("StatusPanel", "PanelContainer")
 	result.set_stylebox("panel", "StatusPanel", _box(Color("#192941"), OUTLINE, 9))
 	result.set_type_variation("FullResult", "PanelContainer")
