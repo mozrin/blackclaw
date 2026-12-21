@@ -22,7 +22,12 @@ Requests return a dictionary with an `ok` flag and either `data` or failure
 details. An empty typed lookup returns `null` data. Ordered query pairs allow
 repeated Census filters. The `raw` dictionary retains the complete JSON
 record, with large JSON integer tokens decoded as strings to preserve exact
-identifiers. Use `event_subscription.gd` with a Godot `WebSocketPeer` to prepare
-a subscription and decode incoming frames.
+identifiers. Use `event_stream.gd` for a scoped PlanetSide 2 event subscription. The node
+owns its socket and emits `state_changed`, `frame_received`, and `failed`
+signals. Add it to the scene, connect the signals, and call
+`open_subscription(service_id, environment, characters, worlds, events)`. Pass
+at least one character or world ID, and call `stop()` when leaving the view.
+Choose `ps2`, `ps2ps4us`, or `ps2ps4eu` for the environment. The original
+`event_subscription.gd` descriptor and decoder also support caller-owned sockets.
 
 [Runnable Godot example](../../examples/gdscript/) · [OpenAPI contract](../../openapi/census.yaml)
