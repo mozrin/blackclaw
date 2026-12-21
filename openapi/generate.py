@@ -6,6 +6,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from public_wire import fix_public_wire, fix_xml_wire, replace_generated_code
+from native_targets import generate_native, materialize_overlay
+
 IMAGE = "openapitools/openapi-generator-cli:v7.22.0"
 DART_IMAGE = "dart:3.14.4"
 GENERATORS = {
@@ -18,14 +21,6 @@ GENERATORS = {
     "swift": "Swift",
     "php": "PHP",
 }
-
-
-def replace_generated_code(path: Path, original: str, replacement: str, count: int) -> None:
-    """Apply a known generator correction and fail if its template changes."""
-    source = path.read_text(encoding="utf-8")
-    if source.count(original) != count:
-        raise ValueError(f"Unexpected generator output in {path.name}: {original}")
-    path.write_text(source.replace(original, replacement), encoding="utf-8")
 
 
 def fix_wire_serialization(staging: Path) -> None:
@@ -244,6 +239,8 @@ def main() -> None:
             )
 
         fix_wire_serialization(staging)
+        fix_public_wire(staging)
+        fix_xml_wire(staging)
         dart_lock = packages / "dart-dio/pubspec.lock"
         pub_get = "dart pub get"
         if dart_lock.is_file():
@@ -259,17 +256,23 @@ def main() -> None:
         )
         shutil.rmtree(staging / "dart-dio/.dart_tool")
 
-        for generator, title in GENERATORS.items():
+        native_targets, contract_tokens = generate_native(command, staging, openapi / "sdk")
+        for generator, title in {**GENERATORS, **native_targets}.items():
             sdk = staging / generator
-            (sdk / "README.md").write_text(
-                f"# Blackclaw for {title}\n\n"
-                "Generated client for the public Daybreak Census API.\n\n"
-                "- [Installation and usage](https://github.com/mozrin/blackclaw/wiki/Quickstart)\n"
-                f"- [Runnable example](../../examples/{generator}/)\n"
-                f"- [SDK reference](https://github.com/mozrin/blackclaw/wiki/SDK-{generator})\n"
-                "- [OpenAPI contract](../../openapi/census.yaml)\n",
-                encoding="utf-8",
-            )
+            overlay = openapi / "sdk" / generator
+            if overlay.is_dir():
+                materialize_overlay(overlay, sdk, contract_tokens)
+            readme = sdk / "README.md"
+            if not readme.exists() or generator in GENERATORS:
+                readme.write_text(
+                    f"# Blackclaw for {title}\n\n"
+                    "Generated client for the public Daybreak Census API.\n\n"
+                    "- [Installation and usage](https://github.com/mozrin/blackclaw/wiki/Quickstart)\n"
+                    f"- [Runnable example](../../examples/{generator}/)\n"
+                    f"- [SDK reference](https://github.com/mozrin/blackclaw/wiki/SDK-{generator})\n"
+                    "- [OpenAPI contract](../../openapi/census.yaml)\n",
+                    encoding="utf-8",
+                )
             prepare_package(sdk)
             destination = packages / generator
             if destination.exists():

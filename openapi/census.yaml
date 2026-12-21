@@ -8,11 +8,38 @@ info:
 externalDocs:
   description: Daybreak Census API documentation and usage policy
   url: https://census.daybreakgames.com/
+x-blackclaw-namespaces:
+  eq2: eq2
+  ps2_pc: 'ps2:v2'
+  ps2_playstation_us: 'ps2ps4us:v2'
+  ps2_playstation_eu: 'ps2ps4eu:v2'
+  dcuo: 'dcuo:v1'
+  mtgo: 'mtgo:v1'
+x-blackclaw-event-stream:
+  endpoint: wss://push.planetside2.com/streaming
+  environments: [ps2, ps2ps4us, ps2ps4eu]
+  query:
+    environment: Select the PlanetSide platform.
+    service-id: "Send the registered Census service ID with its s: prefix."
+  subscription:
+    service: event
+    action: subscribe
+    fields: [worlds, characters, eventNames, logicalAndCharactersWithWorlds]
+  messages:
+    status: Connection and service status arrive as complete JSON objects.
+    event: A serviceMessage carries the product event under payload.
+    additionalProperties: true
 servers:
   - url: https://census.daybreakgames.com
 tags:
   - name: Census
     description: Discover and query Census game data.
+  - name: Public Census
+    description: Discover and read records from any Census namespace.
+  - name: Census Assets
+    description: Read public files and character images.
+  - name: Census XML
+    description: Read the XML representation of Census discovery, retrieval and counts.
 paths:
   /s:{serviceId}/get/{namespace}/:
     parameters:
@@ -86,6 +113,144 @@ paths:
                 $ref: '#/components/schemas/RecordCount'
         default:
           $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/json/get/{namespace}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+    get:
+      tags: [Public Census]
+      operationId: discoverCollections
+      summary: Discover collections in any Census namespace
+      responses:
+        '200':
+          $ref: '#/components/responses/PublicJson'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/json/get/{namespace}/{collection}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+      - $ref: '#/components/parameters/Collection'
+    get:
+      tags: [Public Census]
+      operationId: queryCollection
+      summary: Read records, including collection-specific and joined data
+      parameters:
+        - $ref: '#/components/parameters/QueryParameters'
+      responses:
+        '200':
+          $ref: '#/components/responses/PublicJson'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/json/get/{namespace}/{collection}/{identifier}:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+      - $ref: '#/components/parameters/Collection'
+      - $ref: '#/components/parameters/Identifier'
+    get:
+      tags: [Public Census]
+      operationId: lookupRecord
+      summary: Read a record by upstream identifier where supported
+      parameters:
+        - $ref: '#/components/parameters/QueryParameters'
+      responses:
+        '200':
+          $ref: '#/components/responses/PublicJson'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/json/count/{namespace}/{collection}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+      - $ref: '#/components/parameters/Collection'
+    get:
+      tags: [Public Census]
+      operationId: countCollection
+      summary: Count matching records where supported
+      parameters:
+        - $ref: '#/components/parameters/QueryParameters'
+      responses:
+        '200':
+          $ref: '#/components/responses/PublicJson'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /files/{product}/images/{imageDirectory}/{filename}:
+    get:
+      tags: [Census Assets]
+      operationId: getImageFile
+      summary: Read a file from a public Census image path
+      parameters:
+        - name: product
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+          example: ps2
+        - name: imageDirectory
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+          example: static
+        - name: filename
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+          example: 5391.png
+      responses:
+        '200':
+          $ref: '#/components/responses/ImageFile'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/xml/get/{namespace}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+    get:
+      tags: [Census XML]
+      operationId: discoverCollectionsXml
+      summary: Discover collections as XML
+      responses:
+        '200':
+          $ref: '#/components/responses/XmlDocument'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/xml/{verb}/{namespace}/{collection}/:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+      - $ref: '#/components/parameters/Collection'
+      - name: verb
+        in: path
+        required: true
+        schema: {type: string, enum: [get, count]}
+    get:
+      tags: [Census XML]
+      operationId: readCollectionXml
+      summary: Query or count records using XML
+      parameters:
+        - $ref: '#/components/parameters/QueryParameters'
+      responses:
+        '200':
+          $ref: '#/components/responses/XmlDocument'
+        default:
+          $ref: '#/components/responses/HttpError'
+  /s:{serviceId}/xml/get/{namespace}/{collection}/{identifier}:
+    parameters:
+      - $ref: '#/components/parameters/ServiceId'
+      - $ref: '#/components/parameters/OpenNamespace'
+      - $ref: '#/components/parameters/Collection'
+      - $ref: '#/components/parameters/Identifier'
+    get:
+      tags: [Census XML]
+      operationId: lookupRecordXml
+      summary: Read a record as XML by its upstream identifier
+      parameters:
+        - $ref: '#/components/parameters/QueryParameters'
+      responses:
+        '200':
+          $ref: '#/components/responses/XmlDocument'
+        default:
+          $ref: '#/components/responses/HttpError'
 components:
   parameters:
     ServiceId:
@@ -110,6 +275,15 @@ components:
         type: string
         enum: [eq2, 'ps2:v2', 'ps2ps4us:v2', 'ps2ps4eu:v2', 'dcuo:v1', 'mtgo:v1', ps2, ps2ps4us, ps2ps4eu, dcuo, mtgo]
       example: eq2
+    OpenNamespace:
+      name: namespace
+      in: path
+      required: true
+      description: Product and optional platform or version accepted by Daybreak Census.
+      schema:
+        type: string
+        minLength: 1
+      example: 'ps2:v2'
     Collection:
       name: collection
       in: path
@@ -119,6 +293,15 @@ components:
         type: string
         minLength: 1
       example: achievement
+    Identifier:
+      name: identifier
+      in: path
+      required: true
+      description: Opaque Census identifier. Some collections require an indexed filter instead.
+      schema:
+        type: string
+        minLength: 1
+      example: '450971707027'
     Filters:
       name: filters
       in: query
@@ -131,6 +314,26 @@ components:
           type: string
       example:
         name: Example achievement
+    QueryParameters:
+      name: query
+      in: query
+      description: |
+        Send each entry as a separate query parameter. Use collection field names for
+        filters and Census command names such as c:start, c:limit, c:show, c:hide,
+        c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+        collection. Leave projections out to receive the record Census normally returns.
+        Some filters use repeated keys, such as level=]10&level=[50. This
+        exploded map describes the single value form. Clients that accept
+        ordered pairs can send repeated keys verbatim on the same operation.
+      style: form
+      explode: true
+      schema:
+        type: object
+        additionalProperties:
+          type: string
+      example:
+        faction_id: '1'
+        'c:show': name,image_path
     Limit:
       name: c:limit
       in: query
@@ -164,9 +367,45 @@ components:
       schema:
         type: string
   responses:
+    PublicJson:
+      description: |
+        Census JSON document. A record response can contain a collection-specific
+        list key, such as character_list, and fields such as returned, limit or
+        timestamp boundaries. A discovery response contains datatype_list.
+        A count response normally contains count, with a negative value where
+        Census cannot provide a count. An HTTP 200 error document can contain
+        error, errorCode or errorMessage. Additional fields are supplied by the
+        selected product, collection and query.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CensusDocument'
+          examples:
+            empty:
+              value: {character_list: [], returned: 0}
+            error:
+              value: {error: No data found.}
+    ImageFile:
+      description: Public image data. The representation is determined by the file.
+      content:
+        'image/*':
+          schema:
+            type: string
+            format: binary
+    XmlDocument:
+      description: |
+        An XML document from Census. Collection names determine record element
+        names. The document can also report a Census error.
+      content:
+        application/xml:
+          schema:
+            type: string
     HttpError:
       description: HTTP error from Daybreak Census or its network infrastructure. The body can vary.
   schemas:
+    CensusDocument:
+      type: object
+      additionalProperties: true
     CollectionInventory:
       type: object
       properties:

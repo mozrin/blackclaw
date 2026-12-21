@@ -13,6 +13,12 @@ servers:
 tags:
 - description: Discover and query Census game data.
   name: Census
+- description: Discover and read records from any Census namespace.
+  name: Public Census
+- description: Read public files and character images.
+  name: Census Assets
+- description: "Read the XML representation of Census discovery, retrieval and counts."
+  name: Census XML
 paths:
   /s:{serviceId}/get/{namespace}/:
     get:
@@ -273,6 +279,573 @@ paths:
       summary: Count records matching a query
       tags:
       - Census
+  /s:{serviceId}/json/get/{namespace}/:
+    get:
+      operationId: discoverCollections
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                empty:
+                  value:
+                    character_list: []
+                    returned: 0
+                error:
+                  value:
+                    error: No data found.
+              schema:
+                $ref: "#/components/schemas/CensusDocument"
+          description: |
+            Census JSON document. A record response can contain a collection-specific
+            list key, such as character_list, and fields such as returned, limit or
+            timestamp boundaries. A discovery response contains datatype_list.
+            A count response normally contains count, with a negative value where
+            Census cannot provide a count. An HTTP 200 error document can contain
+            error, errorCode or errorMessage. Additional fields are supplied by the
+            selected product, collection and query.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Discover collections in any Census namespace
+      tags:
+      - Public Census
+  /s:{serviceId}/json/get/{namespace}/{collection}/:
+    get:
+      operationId: queryCollection
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          Send each entry as a separate query parameter. Use collection field names for
+          filters and Census command names such as c:start, c:limit, c:show, c:hide,
+          c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+          collection. Leave projections out to receive the record Census normally returns.
+          Some filters use repeated keys, such as level=]10&level=[50. This
+          exploded map describes the single value form. Clients that accept
+          ordered pairs can send repeated keys verbatim on the same operation.
+        example:
+          faction_id: "1"
+          c:show: "name,image_path"
+        explode: true
+        in: query
+        name: query
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                empty:
+                  value:
+                    character_list: []
+                    returned: 0
+                error:
+                  value:
+                    error: No data found.
+              schema:
+                $ref: "#/components/schemas/CensusDocument"
+          description: |
+            Census JSON document. A record response can contain a collection-specific
+            list key, such as character_list, and fields such as returned, limit or
+            timestamp boundaries. A discovery response contains datatype_list.
+            A count response normally contains count, with a negative value where
+            Census cannot provide a count. An HTTP 200 error document can contain
+            error, errorCode or errorMessage. Additional fields are supplied by the
+            selected product, collection and query.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: "Read records, including collection-specific and joined data"
+      tags:
+      - Public Census
+  /s:{serviceId}/json/get/{namespace}/{collection}/{identifier}:
+    get:
+      operationId: lookupRecord
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Opaque Census identifier. Some collections require an indexed
+          filter instead.
+        example: "450971707027"
+        explode: false
+        in: path
+        name: identifier
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          Send each entry as a separate query parameter. Use collection field names for
+          filters and Census command names such as c:start, c:limit, c:show, c:hide,
+          c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+          collection. Leave projections out to receive the record Census normally returns.
+          Some filters use repeated keys, such as level=]10&level=[50. This
+          exploded map describes the single value form. Clients that accept
+          ordered pairs can send repeated keys verbatim on the same operation.
+        example:
+          faction_id: "1"
+          c:show: "name,image_path"
+        explode: true
+        in: query
+        name: query
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                empty:
+                  value:
+                    character_list: []
+                    returned: 0
+                error:
+                  value:
+                    error: No data found.
+              schema:
+                $ref: "#/components/schemas/CensusDocument"
+          description: |
+            Census JSON document. A record response can contain a collection-specific
+            list key, such as character_list, and fields such as returned, limit or
+            timestamp boundaries. A discovery response contains datatype_list.
+            A count response normally contains count, with a negative value where
+            Census cannot provide a count. An HTTP 200 error document can contain
+            error, errorCode or errorMessage. Additional fields are supplied by the
+            selected product, collection and query.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Read a record by upstream identifier where supported
+      tags:
+      - Public Census
+  /s:{serviceId}/json/count/{namespace}/{collection}/:
+    get:
+      operationId: countCollection
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          Send each entry as a separate query parameter. Use collection field names for
+          filters and Census command names such as c:start, c:limit, c:show, c:hide,
+          c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+          collection. Leave projections out to receive the record Census normally returns.
+          Some filters use repeated keys, such as level=]10&level=[50. This
+          exploded map describes the single value form. Clients that accept
+          ordered pairs can send repeated keys verbatim on the same operation.
+        example:
+          faction_id: "1"
+          c:show: "name,image_path"
+        explode: true
+        in: query
+        name: query
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                empty:
+                  value:
+                    character_list: []
+                    returned: 0
+                error:
+                  value:
+                    error: No data found.
+              schema:
+                $ref: "#/components/schemas/CensusDocument"
+          description: |
+            Census JSON document. A record response can contain a collection-specific
+            list key, such as character_list, and fields such as returned, limit or
+            timestamp boundaries. A discovery response contains datatype_list.
+            A count response normally contains count, with a negative value where
+            Census cannot provide a count. An HTTP 200 error document can contain
+            error, errorCode or errorMessage. Additional fields are supplied by the
+            selected product, collection and query.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Count matching records where supported
+      tags:
+      - Public Census
+  /files/{product}/images/{imageDirectory}/{filename}:
+    get:
+      operationId: getImageFile
+      parameters:
+      - example: ps2
+        explode: false
+        in: path
+        name: product
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - example: static
+        explode: false
+        in: path
+        name: imageDirectory
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - example: 5391.png
+        explode: false
+        in: path
+        name: filename
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            image/*:
+              schema:
+                format: binary
+                type: string
+          description: Public image data. The representation is determined by the
+            file.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Read a file from a public Census image path
+      tags:
+      - Census Assets
+  /s:{serviceId}/xml/get/{namespace}/:
+    get:
+      operationId: discoverCollectionsXml
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/xml:
+              schema:
+                type: string
+          description: |
+            An XML document from Census. Collection names determine record element
+            names. The document can also report a Census error.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Discover collections as XML
+      tags:
+      - Census XML
+  /s:{serviceId}/xml/{verb}/{namespace}/{collection}/:
+    get:
+      operationId: readCollectionXml
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: verb
+        required: true
+        schema:
+          enum:
+          - get
+          - count
+          type: string
+        style: simple
+      - description: |
+          Send each entry as a separate query parameter. Use collection field names for
+          filters and Census command names such as c:start, c:limit, c:show, c:hide,
+          c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+          collection. Leave projections out to receive the record Census normally returns.
+          Some filters use repeated keys, such as level=]10&level=[50. This
+          exploded map describes the single value form. Clients that accept
+          ordered pairs can send repeated keys verbatim on the same operation.
+        example:
+          faction_id: "1"
+          c:show: "name,image_path"
+        explode: true
+        in: query
+        name: query
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      responses:
+        "200":
+          content:
+            application/xml:
+              schema:
+                type: string
+          description: |
+            An XML document from Census. Collection names determine record element
+            names. The document can also report a Census error.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Query or count records using XML
+      tags:
+      - Census XML
+  /s:{serviceId}/xml/get/{namespace}/{collection}/{identifier}:
+    get:
+      operationId: lookupRecordXml
+      parameters:
+      - description: "Daybreak service ID without the s: prefix. Use example for casual\
+          \ testing."
+        example: example
+        explode: false
+        in: path
+        name: serviceId
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Product and optional platform or version accepted by Daybreak
+          Census.
+        example: ps2:v2
+        explode: false
+        in: path
+        name: namespace
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: A collection name returned by listCollections for this namespace.
+        example: achievement
+        explode: false
+        in: path
+        name: collection
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: Opaque Census identifier. Some collections require an indexed
+          filter instead.
+        example: "450971707027"
+        explode: false
+        in: path
+        name: identifier
+        required: true
+        schema:
+          minLength: 1
+          type: string
+        style: simple
+      - description: |
+          Send each entry as a separate query parameter. Use collection field names for
+          filters and Census command names such as c:start, c:limit, c:show, c:hide,
+          c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+          collection. Leave projections out to receive the record Census normally returns.
+          Some filters use repeated keys, such as level=]10&level=[50. This
+          exploded map describes the single value form. Clients that accept
+          ordered pairs can send repeated keys verbatim on the same operation.
+        example:
+          faction_id: "1"
+          c:show: "name,image_path"
+        explode: true
+        in: query
+        name: query
+        required: false
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+        style: form
+      responses:
+        "200":
+          content:
+            application/xml:
+              schema:
+                type: string
+          description: |
+            An XML document from Census. Collection names determine record element
+            names. The document can also report a Census error.
+        default:
+          description: HTTP error from Daybreak Census or its network infrastructure.
+            The body can vary.
+      summary: Read a record as XML by its upstream identifier
+      tags:
+      - Census XML
 components:
   parameters:
     ServiceId:
@@ -313,12 +886,35 @@ components:
         - mtgo
         type: string
       style: simple
+    OpenNamespace:
+      description: Product and optional platform or version accepted by Daybreak Census.
+      example: ps2:v2
+      explode: false
+      in: path
+      name: namespace
+      required: true
+      schema:
+        minLength: 1
+        type: string
+      style: simple
     Collection:
       description: A collection name returned by listCollections for this namespace.
       example: achievement
       explode: false
       in: path
       name: collection
+      required: true
+      schema:
+        minLength: 1
+        type: string
+      style: simple
+    Identifier:
+      description: Opaque Census identifier. Some collections require an indexed filter
+        instead.
+      example: "450971707027"
+      explode: false
+      in: path
+      name: identifier
       required: true
       schema:
         minLength: 1
@@ -332,6 +928,27 @@ components:
       explode: true
       in: query
       name: filters
+      required: false
+      schema:
+        additionalProperties:
+          type: string
+        type: object
+      style: form
+    QueryParameters:
+      description: |
+        Send each entry as a separate query parameter. Use collection field names for
+        filters and Census command names such as c:start, c:limit, c:show, c:hide,
+        c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by
+        collection. Leave projections out to receive the record Census normally returns.
+        Some filters use repeated keys, such as level=]10&level=[50. This
+        exploded map describes the single value form. Clients that accept
+        ordered pairs can send repeated keys verbatim on the same operation.
+      example:
+        faction_id: "1"
+        c:show: "name,image_path"
+      explode: true
+      in: query
+      name: query
       required: false
       schema:
         additionalProperties:
@@ -387,10 +1004,49 @@ components:
         type: string
       style: form
   responses:
+    PublicJson:
+      content:
+        application/json:
+          examples:
+            empty:
+              value:
+                character_list: []
+                returned: 0
+            error:
+              value:
+                error: No data found.
+          schema:
+            $ref: "#/components/schemas/CensusDocument"
+      description: |
+        Census JSON document. A record response can contain a collection-specific
+        list key, such as character_list, and fields such as returned, limit or
+        timestamp boundaries. A discovery response contains datatype_list.
+        A count response normally contains count, with a negative value where
+        Census cannot provide a count. An HTTP 200 error document can contain
+        error, errorCode or errorMessage. Additional fields are supplied by the
+        selected product, collection and query.
+    ImageFile:
+      content:
+        image/*:
+          schema:
+            format: binary
+            type: string
+      description: Public image data. The representation is determined by the file.
+    XmlDocument:
+      content:
+        application/xml:
+          schema:
+            type: string
+      description: |
+        An XML document from Census. Collection names determine record element
+        names. The document can also report a Census error.
     HttpError:
       description: HTTP error from Daybreak Census or its network infrastructure.
         The body can vary.
   schemas:
+    CensusDocument:
+      additionalProperties: true
+      type: object
     CollectionInventory:
       example:
         errorMessage: errorMessage
@@ -487,3 +1143,31 @@ components:
         errorMessage:
           type: string
       type: object
+x-blackclaw-namespaces:
+  eq2: eq2
+  ps2_pc: ps2:v2
+  ps2_playstation_us: ps2ps4us:v2
+  ps2_playstation_eu: ps2ps4eu:v2
+  dcuo: dcuo:v1
+  mtgo: mtgo:v1
+x-blackclaw-event-stream:
+  endpoint: wss://push.planetside2.com/streaming
+  environments:
+  - ps2
+  - ps2ps4us
+  - ps2ps4eu
+  query:
+    environment: Select the PlanetSide platform.
+    service-id: "Send the registered Census service ID with its s: prefix."
+  subscription:
+    service: event
+    action: subscribe
+    fields:
+    - worlds
+    - characters
+    - eventNames
+    - logicalAndCharactersWithWorlds
+  messages:
+    status: Connection and service status arrive as complete JSON objects.
+    event: A serviceMessage carries the product event under payload.
+    additionalProperties: true

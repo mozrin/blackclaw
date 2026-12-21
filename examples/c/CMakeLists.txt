@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18)
+project(blackclaw_c_example LANGUAGES C)
+add_subdirectory(../../packages/c blackclaw)
+add_executable(blackclaw-c-example main.c)
+target_link_libraries(blackclaw-c-example PRIVATE Blackclaw::C)

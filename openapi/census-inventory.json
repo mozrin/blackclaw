@@ -1,0 +1,3128 @@
+{
+  "observed": "2026-12-21",
+  "namespaces": {
+    "eq2": {
+      "advertised": 33,
+      "collections": [
+        {
+          "name": "achievement",
+          "count": 11019,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "adventure_sets",
+          "count": 205442,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "alternateadvancement",
+          "count": 158,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "alternateadvancementgroup",
+          "count": 1,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "alternateadvancementtree",
+          "count": 0,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": []
+        },
+        {
+          "name": "appearance_sets",
+          "count": 169747,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "character",
+          "count": 2527426,
+          "resolve_list": [
+            "statistics",
+            "statistics-all",
+            "statistics-worldwide",
+            "statistics-worldwide-class",
+            "statistics-world",
+            "statistics-world-class",
+            "spells",
+            "factions",
+            "appearanceslots",
+            "equipmentslots",
+            "achievements",
+            "warders",
+            "dungeon_items"
+          ],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "displayname"
+            ],
+            [
+              "name.first"
+            ],
+            [
+              "guild.id"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.kills.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.kills.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.deaths.value"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.deaths.value"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.max_melee_hit.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.max_melee_hit.value"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.max_magic_hit.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.max_magic_hit.value"
+            ],
+            [
+              "visible"
+            ],
+            [
+              "last_update"
+            ],
+            [
+              "ts"
+            ],
+            [
+              "locationdata.worldid",
+              "dbid"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.kills_deaths_ratio.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.kills_deaths_ratio.value"
+            ],
+            [
+              "name.first_lower"
+            ],
+            [
+              "account.link_id"
+            ],
+            [
+              "achievements.achievement_list.id",
+              "achievements.achievement_list.completed_timestamp"
+            ],
+            [
+              "type.level"
+            ],
+            [
+              "type.classid",
+              "statistics.kills.value"
+            ],
+            [
+              "statistics.kills.value"
+            ],
+            [
+              "type.classid",
+              "statistics.deaths.value"
+            ],
+            [
+              "statistics.deaths.value"
+            ],
+            [
+              "type.classid",
+              "statistics.kills_deaths_ratio.value"
+            ],
+            [
+              "statistics.kills_deaths_ratio.value"
+            ],
+            [
+              "type.classid",
+              "statistics.max_melee_hit.value"
+            ],
+            [
+              "statistics.max_melee_hit.value"
+            ],
+            [
+              "type.classid",
+              "statistics.max_magic_hit.value"
+            ],
+            [
+              "statistics.max_magic_hit.value"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.items_crafted.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.items_crafted.value"
+            ],
+            [
+              "type.classid",
+              "statistics.items_crafted.value"
+            ],
+            [
+              "statistics.items_crafted.value"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "statistics.rare_harvests.value"
+            ],
+            [
+              "locationdata.worldid",
+              "statistics.rare_harvests.value"
+            ],
+            [
+              "type.classid",
+              "statistics.rare_harvests.value"
+            ],
+            [
+              "statistics.rare_harvests.value"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "achievements.completed"
+            ],
+            [
+              "locationdata.worldid",
+              "achievements.completed"
+            ],
+            [
+              "type.classid",
+              "achievements.completed"
+            ],
+            [
+              "achievements.completed"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "achievements.points"
+            ],
+            [
+              "locationdata.worldid",
+              "achievements.points"
+            ],
+            [
+              "type.classid",
+              "achievements.points"
+            ],
+            [
+              "achievements.points"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "collections.complete"
+            ],
+            [
+              "locationdata.worldid",
+              "collections.complete"
+            ],
+            [
+              "type.classid",
+              "collections.complete"
+            ],
+            [
+              "collections.complete"
+            ],
+            [
+              "locationdata.worldid",
+              "type.classid",
+              "quests.complete"
+            ],
+            [
+              "locationdata.worldid",
+              "quests.complete"
+            ],
+            [
+              "type.classid",
+              "quests.complete"
+            ],
+            [
+              "quests.complete"
+            ]
+          ]
+        },
+        {
+          "name": "character.attachment",
+          "count": 5273357,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "asset_id",
+              "category"
+            ],
+            [
+              "owner_id",
+              "category",
+              "ts"
+            ],
+            [
+              "owner_id",
+              "category",
+              "last_update"
+            ]
+          ]
+        },
+        {
+          "name": "character.stat",
+          "count": 1097,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ]
+          ]
+        },
+        {
+          "name": "character.stat.global",
+          "count": 27,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ]
+          ]
+        },
+        {
+          "name": "character.stat.world",
+          "count": 57,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ]
+          ]
+        },
+        {
+          "name": "character_misc",
+          "count": 6211507,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "charactermisc",
+          "count": 0,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": []
+        },
+        {
+          "name": "collection",
+          "count": 2298,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "constants",
+          "count": 1,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "faction",
+          "count": 352,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "guild",
+          "count": 142379,
+          "resolve_list": [
+            "members"
+          ],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "name"
+            ],
+            [
+              "name_lower"
+            ],
+            [
+              "world"
+            ],
+            [
+              "worldid",
+              "guildid"
+            ],
+            [
+              "level"
+            ],
+            [
+              "members"
+            ],
+            [
+              "dateformed"
+            ],
+            [
+              "recruiting.minlevel"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "icons.attachment",
+          "count": 12385,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "owner_id",
+              "category",
+              "last_update"
+            ],
+            [
+              "owner_id",
+              "category",
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "icons.attachments",
+          "count": 5849,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ]
+          ]
+        },
+        {
+          "name": "item",
+          "count": 520095,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "visible"
+            ],
+            [
+              "displayname"
+            ],
+            [
+              "displayname_lower"
+            ],
+            [
+              "dungeon_item_id"
+            ],
+            [
+              "ts"
+            ],
+            [
+              "_extended.discovered.world_list.charid"
+            ],
+            [
+              "_extended.discovered.timestamp"
+            ],
+            [
+              "_extended.discovered.charid",
+              "_extended.discovered.timestamp"
+            ],
+            [
+              "last_update"
+            ],
+            [
+              "itemlevel"
+            ]
+          ]
+        },
+        {
+          "name": "itemtable",
+          "count": 665,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "marketplace",
+          "count": 1,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "marketplace_item",
+          "count": 5225,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "mercenary",
+          "count": 1477438,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "npc",
+          "count": 2648,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "quest",
+          "count": 15461,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ],
+            [
+              "crc"
+            ]
+          ]
+        },
+        {
+          "name": "questgiver",
+          "count": 3190,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "recipe",
+          "count": 67461,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "spawncamp",
+          "count": 10999,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "spell",
+          "count": 167325,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "crc",
+              "tier"
+            ],
+            [
+              "name"
+            ],
+            [
+              "name_lower"
+            ],
+            [
+              "last_update"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "treasureclass",
+          "count": 699,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "world",
+          "count": 44,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        },
+        {
+          "name": "zone",
+          "count": 58,
+          "resolve_list": [],
+          "hidden": false,
+          "indexes": [
+            [
+              "id"
+            ],
+            [
+              "ts"
+            ]
+          ]
+        }
+      ]
+    },
+    "ps2:v2": {
+      "advertised": 113,
+      "collections": [
+        {
+          "name": "ability",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "ability_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "achievement",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "armor_facing",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "armor_info",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "character",
+          "hidden": false,
+          "count": 15869004,
+          "resolve_list": [
+            "item",
+            "item_full",
+            "profile",
+            "faction",
+            "stat",
+            "stat_by_faction",
+            "weapon_stat",
+            "weapon_stat_by_faction",
+            "stat_history",
+            "online_status",
+            "friends",
+            "world",
+            "outfit",
+            "outfit_member",
+            "outfit_member_extended",
+            "currency"
+          ]
+        },
+        {
+          "name": "character_name",
+          "hidden": false,
+          "count": 15869004,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_achievement",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_currency",
+          "hidden": false,
+          "count": 15869004,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_tier",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_tree",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_event",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "attacker",
+            "attacker_name",
+            "attackers_stat_history"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_event_grouped",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_friend",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "world"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_item",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_leaderboard",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "world"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_online_status",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_skill",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat",
+          "hidden": false,
+          "count": 15869156,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat_by_faction",
+          "hidden": false,
+          "count": 15869156,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat_history",
+          "hidden": false,
+          "count": 14498320,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_weapon_stat",
+          "hidden": false,
+          "count": 15869156,
+          "resolve_list": [
+            "item",
+            "vehicle"
+          ]
+        },
+        {
+          "name": "characters_weapon_stat_by_faction",
+          "hidden": false,
+          "count": 15869156,
+          "resolve_list": [
+            "item",
+            "vehicle"
+          ]
+        },
+        {
+          "name": "characters_world",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "currency",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tier",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tree",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tree_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "effect",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "effect_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "empire_scores",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "event",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "attacker",
+            "attacker_name",
+            "attackers_stat_history"
+          ]
+        },
+        {
+          "name": "experience",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "experience_award_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "experience_rank",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "facility_link",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "facility_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "faction",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_group_to_fire_mode",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_to_projectile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fish",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image_set_default",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_profile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_to_weapon",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "leaderboard",
+          "resolve_list": [
+            "character",
+            "world",
+            "character_name",
+            "characters_stat_history"
+          ]
+        },
+        {
+          "name": "loadout",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "map",
+          "resolve_list": []
+        },
+        {
+          "name": "map_hex",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "map_region",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle_item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle_with_1_item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "metagame_event",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "metagame_event_state",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective_set_to_objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "outfit",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": [
+            "leader",
+            "leader_name",
+            "leaders_stat_history",
+            "member",
+            "rank",
+            "member_character",
+            "member_character_name",
+            "member_characters_stat_history",
+            "member_online_status"
+          ]
+        },
+        {
+          "name": "outfit_member",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "online_status",
+            "outfit"
+          ]
+        },
+        {
+          "name": "outfit_member_extended",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "outfit_rank",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state_group_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_armor_map",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_resist_map",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "projectile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "projectile_flight_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "region",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resist_info",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resist_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resource_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_group_to_reward",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_set_to_reward_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "single_character_by_id",
+          "resolve_list": [
+            "online_status",
+            "friends",
+            "world",
+            "outfit",
+            "item",
+            "profile",
+            "faction"
+          ]
+        },
+        {
+          "name": "skill",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_line",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "target_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "title",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_faction",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_skill_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_ammo_slot",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_datasheet",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_to_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_to_fire_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "world",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "world_event",
+          "resolve_list": []
+        },
+        {
+          "name": "world_stat_history",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone_effect",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone_effect_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        }
+      ]
+    },
+    "ps2ps4us:v2": {
+      "advertised": 113,
+      "collections": [
+        {
+          "name": "ability",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "ability_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "achievement",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "armor_facing",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "armor_info",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "character",
+          "hidden": false,
+          "count": 5462357,
+          "resolve_list": [
+            "item",
+            "item_full",
+            "profile",
+            "faction",
+            "stat",
+            "stat_by_faction",
+            "weapon_stat",
+            "weapon_stat_by_faction",
+            "stat_history",
+            "online_status",
+            "friends",
+            "world",
+            "outfit",
+            "outfit_member",
+            "outfit_member_extended",
+            "currency"
+          ]
+        },
+        {
+          "name": "character_name",
+          "hidden": false,
+          "count": 5462357,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_achievement",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_currency",
+          "hidden": false,
+          "count": 5462357,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_tier",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_tree",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_event",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "attacker",
+            "attacker_name",
+            "attackers_stat_history"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_event_grouped",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_friend",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "world"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_item",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_leaderboard",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "world"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_online_status",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_skill",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat",
+          "hidden": false,
+          "count": 5463467,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat_by_faction",
+          "hidden": false,
+          "count": 5463467,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat_history",
+          "hidden": false,
+          "count": 5463656,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_weapon_stat",
+          "hidden": false,
+          "count": 5463467,
+          "resolve_list": [
+            "item",
+            "vehicle"
+          ]
+        },
+        {
+          "name": "characters_weapon_stat_by_faction",
+          "hidden": false,
+          "count": 5463467,
+          "resolve_list": [
+            "item",
+            "vehicle"
+          ]
+        },
+        {
+          "name": "characters_world",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "currency",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tier",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tree",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tree_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "effect",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "effect_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "empire_scores",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "event",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "attacker",
+            "attacker_name",
+            "attackers_stat_history"
+          ]
+        },
+        {
+          "name": "experience",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "experience_award_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "experience_rank",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "facility_link",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "facility_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "faction",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_group_to_fire_mode",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_to_projectile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fish",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image_set_default",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_profile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_to_weapon",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "leaderboard",
+          "resolve_list": [
+            "character",
+            "world",
+            "character_name",
+            "characters_stat_history"
+          ]
+        },
+        {
+          "name": "loadout",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "map",
+          "resolve_list": []
+        },
+        {
+          "name": "map_hex",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "map_region",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle_item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle_with_1_item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "metagame_event",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "metagame_event_state",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective_set_to_objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "outfit",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": [
+            "leader",
+            "leader_name",
+            "leaders_stat_history",
+            "member",
+            "rank",
+            "member_character",
+            "member_character_name",
+            "member_characters_stat_history",
+            "member_online_status"
+          ]
+        },
+        {
+          "name": "outfit_member",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "online_status",
+            "outfit"
+          ]
+        },
+        {
+          "name": "outfit_member_extended",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "outfit_rank",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state_group_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_armor_map",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_resist_map",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "projectile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "projectile_flight_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "region",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resist_info",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resist_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resource_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_group_to_reward",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_set_to_reward_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "single_character_by_id",
+          "resolve_list": [
+            "online_status",
+            "friends",
+            "world",
+            "outfit",
+            "item",
+            "profile",
+            "faction"
+          ]
+        },
+        {
+          "name": "skill",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_line",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "target_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "title",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_faction",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_skill_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_ammo_slot",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_datasheet",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_to_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_to_fire_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "world",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "world_event",
+          "resolve_list": []
+        },
+        {
+          "name": "world_stat_history",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone_effect",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone_effect_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        }
+      ]
+    },
+    "ps2ps4eu:v2": {
+      "advertised": 113,
+      "collections": [
+        {
+          "name": "ability",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "ability_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "achievement",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "armor_facing",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "armor_info",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "character",
+          "hidden": false,
+          "count": 3513058,
+          "resolve_list": [
+            "item",
+            "item_full",
+            "profile",
+            "faction",
+            "stat",
+            "stat_by_faction",
+            "weapon_stat",
+            "weapon_stat_by_faction",
+            "stat_history",
+            "online_status",
+            "friends",
+            "world",
+            "outfit",
+            "outfit_member",
+            "outfit_member_extended",
+            "currency"
+          ]
+        },
+        {
+          "name": "character_name",
+          "hidden": false,
+          "count": 3513058,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_achievement",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_currency",
+          "hidden": false,
+          "count": 3513058,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_tier",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_directive_tree",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_event",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "attacker",
+            "attacker_name",
+            "attackers_stat_history"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_event_grouped",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_friend",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "world"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_item",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_leaderboard",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "world"
+          ]
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "characters_online_status",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_skill",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat",
+          "hidden": false,
+          "count": 3513086,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat_by_faction",
+          "hidden": false,
+          "count": 3513086,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_stat_history",
+          "hidden": false,
+          "count": 3513070,
+          "resolve_list": []
+        },
+        {
+          "name": "characters_weapon_stat",
+          "hidden": false,
+          "count": 3513086,
+          "resolve_list": [
+            "item",
+            "vehicle"
+          ]
+        },
+        {
+          "name": "characters_weapon_stat_by_faction",
+          "hidden": false,
+          "count": 3513086,
+          "resolve_list": [
+            "item",
+            "vehicle"
+          ]
+        },
+        {
+          "name": "characters_world",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "currency",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tier",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tree",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "directive_tree_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "effect",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "effect_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "empire_scores",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "event",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "attacker",
+            "attacker_name",
+            "attackers_stat_history"
+          ]
+        },
+        {
+          "name": "experience",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "experience_award_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "experience_rank",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "facility_link",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "facility_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "faction",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_group_to_fire_mode",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_to_projectile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fire_mode_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "fish",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "image_set_default",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_profile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_to_weapon",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "item_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "leaderboard",
+          "resolve_list": [
+            "character",
+            "world",
+            "character_name",
+            "characters_stat_history"
+          ]
+        },
+        {
+          "name": "loadout",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "map",
+          "resolve_list": []
+        },
+        {
+          "name": "map_hex",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "map_region",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle_item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "marketing_bundle_with_1_item",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "metagame_event",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "metagame_event_state",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective_set_to_objective",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "objective_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "outfit",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": [
+            "leader",
+            "leader_name",
+            "leaders_stat_history",
+            "member",
+            "rank",
+            "member_character",
+            "member_character_name",
+            "member_characters_stat_history",
+            "member_online_status"
+          ]
+        },
+        {
+          "name": "outfit_member",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": [
+            "character",
+            "character_name",
+            "characters_stat_history",
+            "online_status",
+            "outfit"
+          ]
+        },
+        {
+          "name": "outfit_member_extended",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "outfit_rank",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "player_state_group_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_2",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_armor_map",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "profile_resist_map",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "projectile",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "projectile_flight_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "region",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resist_info",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resist_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "resource_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_group_to_reward",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_set_to_reward_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "reward_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "single_character_by_id",
+          "resolve_list": [
+            "online_status",
+            "friends",
+            "world",
+            "outfit",
+            "item",
+            "profile",
+            "faction"
+          ]
+        },
+        {
+          "name": "skill",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_category",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_line",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "skill_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "target_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "title",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_faction",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "vehicle_skill_set",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_ammo_slot",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_datasheet",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_to_attachment",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "weapon_to_fire_group",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "world",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "count": "dynamic",
+          "hidden": "false",
+          "name": "world_event",
+          "resolve_list": []
+        },
+        {
+          "name": "world_stat_history",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone_effect",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        },
+        {
+          "name": "zone_effect_type",
+          "hidden": false,
+          "count": "?",
+          "resolve_list": []
+        }
+      ]
+    },
+    "dcuo:v1": {
+      "advertised": 11,
+      "collections": [
+        {
+          "name": "auth_character",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "auth_characters_house_item",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "auth_characters_item",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "char_id_mapping",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "character",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "characters_active_feat",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "characters_completed_feat",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "characters_item",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "guild",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "guild_id_mapping",
+          "hidden": false,
+          "count": "?"
+        },
+        {
+          "name": "guild_roster",
+          "hidden": false,
+          "count": "?"
+        }
+      ]
+    },
+    "mtgo:v1": {
+      "advertised": 4,
+      "collections": [
+        {
+          "count": "dynamic",
+          "hidden": false,
+          "name": "calendars"
+        },
+        {
+          "count": "dynamic",
+          "hidden": false,
+          "name": "calendars_event"
+        },
+        {
+          "count": "dynamic",
+          "hidden": false,
+          "name": "leaderboard"
+        },
+        {
+          "name": "tournament_calendar",
+          "hidden": false,
+          "count": "?"
+        }
+      ]
+    }
+  }
+}

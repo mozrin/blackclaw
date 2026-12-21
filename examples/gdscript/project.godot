@@ -1,0 +1,10 @@
+; Run the example with godot --headless --path examples/gdscript --script main.gd.
+config_version=5
+
+[application]
+
+config/name="Blackclaw Census GDScript Example"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

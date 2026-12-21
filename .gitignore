@@ -15,4 +15,6 @@
 **/target/
 **/vendor/
 /examples/rust/Cargo.lock
+/examples/gdscript/addons/
+**/.godot/
 /packages/php/composer.lock

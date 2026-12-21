@@ -349,7 +349,7 @@ open class ApiClient(val baseUrl: String, val client: Call.Factory = defaultClie
                 Serializer.gson.fromJson(bodyContent, (object: TypeToken<T>(){}).getType())
             }
             mediaType == OCTET_MEDIA_TYPE -> body.bytes() as? T
-            mediaType == TEXT_MEDIA_TYPE -> body.string() as? T
+            mediaType in listOf(TEXT_MEDIA_TYPE, XML_MEDIA_TYPE, "text/xml") -> body.string() as? T
             else ->  throw UnsupportedOperationException("responseBody currently only supports JSON body, text body and byte body.")
         }
     }

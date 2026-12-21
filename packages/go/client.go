@@ -50,6 +50,12 @@ type APIClient struct {
 	// API Services
 
 	CensusAPI *CensusAPIService
+
+	CensusAssetsAPI *CensusAssetsAPIService
+
+	CensusXMLAPI *CensusXMLAPIService
+
+	PublicCensusAPI *PublicCensusAPIService
 }
 
 type service struct {
@@ -69,6 +75,9 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.CensusAPI = (*CensusAPIService)(&c.common)
+	c.CensusAssetsAPI = (*CensusAssetsAPIService)(&c.common)
+	c.CensusXMLAPI = (*CensusXMLAPIService)(&c.common)
+	c.PublicCensusAPI = (*PublicCensusAPIService)(&c.common)
 
 	return c
 }

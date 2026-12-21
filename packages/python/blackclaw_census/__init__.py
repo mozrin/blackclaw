@@ -19,6 +19,9 @@ __version__ = "0.1.0"
 # Define package exports
 __all__ = [
     "CensusApi",
+    "CensusAssetsApi",
+    "CensusXMLApi",
+    "PublicCensusApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -35,6 +38,9 @@ __all__ = [
 
 # import apis into sdk package
 from blackclaw_census.api.census_api import CensusApi as CensusApi
+from blackclaw_census.api.census_assets_api import CensusAssetsApi as CensusAssetsApi
+from blackclaw_census.api.census_xml_api import CensusXMLApi as CensusXMLApi
+from blackclaw_census.api.public_census_api import PublicCensusApi as PublicCensusApi
 
 # import ApiClient
 from blackclaw_census.api_response import ApiResponse as ApiResponse

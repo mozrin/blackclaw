@@ -1,0 +1,74 @@
+{
+  "inventory": {
+    "datatype_list": [{"name": "future.collection", "indexes": [["id"]], "hidden": false}],
+    "returned": 1,
+    "upstream_extension": {"inventory_revision": 9007199254740999}
+  },
+  "ps2_inventory": {
+    "datatype_list": [
+      {"name": "character", "indexes": [["character_id"]]},
+      {"name": "faction", "indexes": [["faction_id"]]}
+    ],
+    "returned": 2
+  },
+  "stream_event": {
+    "service": "event",
+    "type": "serviceMessage",
+    "payload": {
+      "event_name": "PlayerLogin",
+      "character_id": 9007199254740997,
+      "world_id": "1",
+      "extra": {"status": null}
+    }
+  },
+  "collection": {
+    "future.collection_list": [
+      {
+        "id": 9007199254740993,
+        "optional": null,
+        "children": [{"id": 9007199254740997, "name": "Nested"}],
+        "joined": {"sources": ["one", "two"]}
+      }
+    ],
+    "returned": 1,
+    "limit": 1,
+    "custom_metadata": {"trace": "synthetic"}
+  },
+  "eq2_character": {
+    "character_list": [
+      {
+        "id": 9007199254740993,
+        "name": {"first": "Fixture"},
+        "type": {"level": 125},
+        "locationdata": {"world": "Example"},
+        "equipment": [{"id": 9007199254740997, "enchanted": null}]
+      }
+    ],
+    "returned": 1
+  },
+  "ps2_faction": {
+    "faction_list": [{"faction_id": "1", "name": {"en": "Vanu Sovereignty"}, "image_id": "5391"}],
+    "returned": 1
+  },
+  "dcuo_character": {
+    "character_list": [{"character_id": "9007199254740993", "name": "Fixture", "level": "30"}],
+    "returned": 1
+  },
+  "mtgo_tournament": {
+    "tournament_calendar_list": [{"tournamentid": "9007199254740993", "description": "Fixture tournament"}],
+    "returned": 1
+  },
+  "omitted_level": {
+    "character_list": [{"id": 9007199254740993, "name": {"first": "Projected"}}],
+    "returned": 1
+  },
+  "null_level": {
+    "character_list": [{"id": 9007199254740993, "type": {"level": null}}],
+    "returned": 1
+  },
+  "empty": {"character_list": [], "returned": 0},
+  "count": {"count": 1},
+  "unsupported_count": {"count": -1},
+  "census_error": {"error": "Service ID rejected", "errorCode": "fixture_error"},
+  "http_error": {"errorMessage": "Fixture upstream unavailable"}
+}

@@ -1,55 +1,44 @@
-use blackclaw_census::apis::{census_api, configuration::Configuration};
-use serde_json::Value;
-use std::{collections::HashMap, env, process::ExitCode, time::Duration};
+use blackclaw_census::{
+    apis::configuration::Configuration,
+    read::{events::{EventFilter, EventSubscription}, CensusClient, Eq2Client, PS2_PC},
+};
+use std::{env, error::Error};
 
 #[tokio::main(flavor = "current_thread")]
-async fn main() -> ExitCode {
-    let service_id = env::var("CENSUS_SERVICE_ID").unwrap_or_else(|_| "example".to_owned());
-    match tokio::time::timeout(Duration::from_secs(30), run(&service_id)).await {
-        Ok(Ok(())) => ExitCode::SUCCESS,
-        Ok(Err(message)) => {
-            eprintln!("{message}");
-            ExitCode::FAILURE
+async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
+    let service_id = env::var("CENSUS_SERVICE_ID").unwrap_or_else(|_| "example".into());
+    let mut configuration = Configuration::new();
+    if let Ok(base_url) = env::var("CENSUS_BASE_URL") {
+        configuration.base_path = base_url;
+    }
+    let census = CensusClient::new(&service_id, configuration.clone());
+    let namespace = PS2_PC;
+    let inventory = census.discover(namespace).await?;
+    let collection = inventory["datatype_list"].as_array()
+        .and_then(|entries| entries.iter().find_map(|entry| entry["name"].as_str().filter(|name| *name == "faction")))
+        .ok_or("Census did not advertise the faction collection")?;
+    let document = census.query(namespace, collection, &[("faction_id", "1"), ("c:limit", "1")]).await?;
+    println!("{}", document[&format!("{collection}_list")][0]["name"]["en"]);
+
+    let eq2 = Eq2Client::new(&service_id, configuration);
+    let id = env::var("CENSUS_CHARACTER_ID").unwrap_or_else(|_| "450971707027".into());
+    if let Some(character) = eq2.character(&id).await? {
+        println!("{} {} {:?} {}", character.id, character.name.as_deref().unwrap_or(""), character.level, character.raw["locationdata"]["world"]);
+    }
+    if let Ok(frame) = env::var("CENSUS_EVENT_FIXTURE") {
+        if let Some(tournament) = census.tournament("9007199254740993").await? {
+            println!("Tournament: {}", tournament.description.as_deref().unwrap_or(""));
         }
-        Err(_) => {
-            eprintln!("Census requests timed out.");
-            ExitCode::FAILURE
+        let subscription = EventSubscription::new(&service_id, &EventFilter {
+            characters: &["9007199254740997"],
+            event_names: Some(&["PlayerLogin"]),
+            ..Default::default()
+        })?;
+        if !subscription.message.contains("PlayerLogin") {
+            return Err("Census subscription did not include the requested event".into());
         }
+        let event = EventSubscription::decode(&frame)?;
+        println!("Event: {}", event["payload"]["character_id"]);
     }
-}
-
-async fn run(service_id: &str) -> Result<(), &'static str> {
-    let client = Configuration::new();
-    let namespace = "ps2:v2";
-    let collection = "faction";
-    let filters = HashMap::from([("faction_id".to_owned(), "1".to_owned())]);
-
-    let inventory = census_api::list_collections(&client, service_id, namespace)
-        .await
-        .map_err(|_| "Census collection lookup failed.")?;
-    if !inventory.datatype_list.unwrap_or_default().iter().any(|entry| entry.name == collection) {
-        return Err("The faction collection is unavailable.");
-    }
-
-    let records = census_api::get_records(
-        &client, service_id, namespace, collection, Some(filters.clone()),
-        Some(1), None, Some("faction_id,name"), None, None,
-    )
-    .await
-    .map_err(|_| "Census record lookup failed.")?;
-    let rows = records.get("faction_list").and_then(Value::as_array)
-        .ok_or("The Census response has no faction list.")?;
-    if rows.len() != 1 || rows[0]["faction_id"].as_str() != Some("1") {
-        return Err("Census did not return the requested faction.");
-    }
-
-    let count = census_api::count_records(&client, service_id, namespace, collection, Some(filters))
-        .await
-        .map_err(|_| "Census count request failed.")?;
-    if count.count != Some(1) {
-        return Err("Census did not return the expected count.");
-    }
-
-    println!("{}", serde_json::to_string_pretty(&rows[0]).map_err(|_| "Could not print the faction.")?);
     Ok(())
 }
