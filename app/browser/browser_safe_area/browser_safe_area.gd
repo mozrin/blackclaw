@@ -107,5 +107,12 @@ func _update_insets() -> void:
 	var sides := ["left", "top", "right", "bottom"]
 	for index: int in sides.size():
 		add_theme_constant_override("margin_" + sides[index], maxi(0, roundi(_insets[index])))
-	if editing and is_instance_valid(scroll):
-		scroll.ensure_control_visible.call_deferred(focused)
+	if editing:
+		_keep_field_visible(focused)
+
+
+func _keep_field_visible(field: Control) -> void:
+	# Wait for the safe-area margins to resize the scroll viewport.
+	await get_tree().process_frame
+	if is_instance_valid(field) and field.has_focus() and scroll.is_ancestor_of(field):
+		scroll.ensure_control_visible(field)
