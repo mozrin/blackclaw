@@ -63,19 +63,21 @@ func count(namespace_name: String, collection: String, filters: Array = []) -> D
 	var value: Variant = response.data.get("count")
 	if value is float and value == floor(value):
 		if value < 0:
-			return {"ok": false, "kind": "unsupported", "data": response.data}
-		return {"ok": true, "data": int(value)}
+			return _with_request({"ok": false, "kind": "unsupported", "data": response.data}, response)
+		return _with_request({"ok": true, "data": int(value)}, response)
 	if value is String and value.is_valid_int():
-		return {"ok": true, "data": value}
-	return {"ok": false, "kind": "invalid_document", "data": response.data}
+		if value.to_int() < 0:
+			return _with_request({"ok": false, "kind": "unsupported", "data": response.data}, response)
+		return _with_request({"ok": true, "data": value}, response)
+	return _with_request({"ok": false, "kind": "invalid_document", "data": response.data}, response)
 
 
-func character(namespace_name: String, identifier: String) -> Dictionary:
+func character(namespace_name: String, identifier: String, filters: Array = []) -> Dictionary:
 	var response: Dictionary
 	if namespace_name == EQ2:
-		response = await lookup(namespace_name, "character", identifier)
+		response = await lookup(namespace_name, "character", identifier, filters)
 	else:
-		response = await query(namespace_name, "character", [["character_id", identifier], ["c:limit", "1"]])
+		response = await query(namespace_name, "character", [["character_id", identifier], ["c:limit", "1"]] + filters)
 	var result := _first_record(response, "character_list")
 	if not result.ok or result.data == null:
 		return result
@@ -93,39 +95,47 @@ func character(namespace_name: String, identifier: String) -> Dictionary:
 		level = int(level)
 	elif level is String and level.is_valid_int():
 		level = int(level)
-	return {
+	return _with_request({
 		"ok": true,
 		"data": Character.new(_identifier(record.get(id_field), identifier), display_name, level, record),
-	}
+	}, response)
 
 
-func tournament(identifier: String) -> Dictionary:
-	var response: Dictionary = await query(MTGO, "tournament_calendar", [["tournamentid", identifier], ["c:limit", "1"]])
+func tournament(identifier: String, filters: Array = []) -> Dictionary:
+	var response: Dictionary = await query(MTGO, "tournament_calendar", [["tournamentid", identifier], ["c:limit", "1"]] + filters)
 	var result := _first_record(response, "tournament_calendar_list")
 	if not result.ok or result.data == null:
 		return result
 	var record: Dictionary = result.data
-	return {
+	return _with_request({
 		"ok": true,
 		"data": Tournament.new(_identifier(record.get("tournamentid"), identifier), record.get("description"), record),
-	}
+	}, response)
 
 
 func discover_xml(namespace_name: String) -> Dictionary:
-	return await _request(Routes.DISCOVER_COLLECTIONS_XML, [service_id, namespace_name], [])
+	return await _read_xml(Routes.DISCOVER_COLLECTIONS_XML, [service_id, namespace_name], [])
 
 
 func collection_xml(namespace_name: String, collection: String, filters: Array = [], count_records: bool = false) -> Dictionary:
 	var verb := "count" if count_records else "get"
-	return await _request(Routes.READ_COLLECTION_XML, [service_id, verb, namespace_name, collection], filters)
+	return await _read_xml(Routes.READ_COLLECTION_XML, [service_id, verb, namespace_name, collection], filters)
 
 
 func lookup_xml(namespace_name: String, collection: String, identifier: String, filters: Array = []) -> Dictionary:
-	return await _request(Routes.LOOKUP_RECORD_XML, [service_id, namespace_name, collection, identifier], filters)
+	return await _read_xml(Routes.LOOKUP_RECORD_XML, [service_id, namespace_name, collection, identifier], filters)
 
 
 func image(product: String, directory: String, filename: String) -> Dictionary:
 	return await _request(Routes.GET_IMAGE_FILE, [product, directory, filename], [])
+
+
+## Fetches a public image identified by a path from a Census record.
+func image_at(path: String) -> Dictionary:
+	var parts := path.strip_edges().split("/", false)
+	if not path.begins_with("/files/") or parts.size() != 5 or parts[2] != "images":
+		return {"ok": false, "kind": "request"}
+	return await image(parts[1], parts[3], parts[4])
 
 
 func _read(route: String, segments: Array[String], filters: Array = []) -> Dictionary:
@@ -136,8 +146,26 @@ func _read(route: String, segments: Array[String], filters: Array = []) -> Dicti
 	if document.ok:
 		for key: String in ["error", "errorCode", "errorMessage"]:
 			if document.data.get(key) != null:
-				return {"ok": false, "kind": "census", "data": document.data}
-	return document
+				return _with_request({"ok": false, "kind": "census", "data": document.data}, response)
+	return _with_request(document, response)
+
+
+func _read_xml(route: String, segments: Array[String], filters: Array) -> Dictionary:
+	var response := await _request(route, segments, filters)
+	if not response.ok:
+		return response
+	var parser := XMLParser.new()
+	if parser.open_buffer(response.body) == OK:
+		while parser.read() == OK:
+			if parser.get_node_type() != XMLParser.NODE_ELEMENT:
+				continue
+			if parser.get_node_name() in ["error", "errorCode", "errorMessage"]:
+				return _with_request({"ok": false, "kind": "census", "body": response.body}, response)
+			var returned := parser.get_named_attribute_value_safe("returned")
+			if returned.is_valid_int():
+				response["returned"] = returned.to_int()
+			return response
+	return _with_request({"ok": false, "kind": "invalid_document", "body": response.body}, response)
 
 
 func _request(route: String, segments: Array[String], filters: Array) -> Dictionary:
@@ -150,12 +178,19 @@ func _request(route: String, segments: Array[String], filters: Array) -> Diction
 		encoded_segments.append(segment.uri_encode())
 	var address := base_url + (route % encoded_segments)
 	var arguments := PackedStringArray()
-	for pair: Array in filters:
-		if pair.size() != 2 or not pair[0] is String or not pair[1] is String:
+	for pair: Variant in filters:
+		if not pair is Array or pair.size() != 2 or not pair[0] is String or not pair[1] is String:
 			return {"ok": false, "kind": "request", "message": "Use two strings per query parameter."}
 		arguments.append(pair[0].uri_encode() + "=" + pair[1].uri_encode())
+	var public_segments := encoded_segments.duplicate()
+	if route.begins_with("/s:"):
+		public_segments[0] = "[service-id]"
+	var public_address := base_url + (route % public_segments)
 	if not arguments.is_empty():
-		address += "?" + "&".join(arguments)
+		var query_string := "?" + "&".join(arguments)
+		address += query_string
+		public_address += query_string
+	var request_info := {"request_url": public_address}
 
 	var request := HTTPRequest.new()
 	request.timeout = 15.0
@@ -163,14 +198,21 @@ func _request(route: String, segments: Array[String], filters: Array) -> Diction
 	var started := request.request(address)
 	if started != OK:
 		request.queue_free()
-		return {"ok": false, "kind": "transport", "code": started}
+		return _with_request({"ok": false, "kind": "transport", "code": started}, request_info)
 	var completed: Array = await request.request_completed
 	request.queue_free()
 	if completed[0] != HTTPRequest.RESULT_SUCCESS:
-		return {"ok": false, "kind": "transport", "code": completed[0]}
+		return _with_request({"ok": false, "kind": "transport", "code": completed[0]}, request_info)
 	if completed[1] < 200 or completed[1] >= 300:
-		return {"ok": false, "kind": "http", "code": completed[1], "body": completed[3]}
-	return {"ok": true, "code": completed[1], "headers": completed[2], "body": completed[3]}
+		return _with_request({"ok": false, "kind": "http", "code": completed[1], "body": completed[3]}, request_info)
+	return _with_request({
+		"ok": true, "code": completed[1], "headers": completed[2], "body": completed[3],
+	}, request_info)
+
+
+static func _with_request(result: Dictionary, source: Dictionary) -> Dictionary:
+	result["request_url"] = source.get("request_url", "")
+	return result
 
 
 static func _first_record(response: Dictionary, key: String) -> Dictionary:
@@ -178,12 +220,12 @@ static func _first_record(response: Dictionary, key: String) -> Dictionary:
 		return response
 	var rows: Variant = response.data.get(key)
 	if not rows is Array:
-		return {"ok": false, "kind": "invalid_document", "data": response.data}
+		return _with_request({"ok": false, "kind": "invalid_document", "data": response.data}, response)
 	if rows.is_empty():
-		return {"ok": true, "data": null}
+		return _with_request({"ok": true, "data": null}, response)
 	if not rows[0] is Dictionary:
-		return {"ok": false, "kind": "invalid_document", "data": response.data}
-	return {"ok": true, "data": rows[0]}
+		return _with_request({"ok": false, "kind": "invalid_document", "data": response.data}, response)
+	return _with_request({"ok": true, "data": rows[0]}, response)
 
 
 static func _identifier(value: Variant, fallback: String) -> String:
