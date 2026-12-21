@@ -1,11 +1,10 @@
 #include "blackclaw/census.h"
 #include "census_routes.h"
+#include "census_internal.h"
 
 #include <curl/curl.h>
 #include <curl/mprintf.h>
-#include <errno.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -14,28 +13,10 @@ struct bc_client {
     char *base_url;
 };
 
-struct bc_character {
-    char *id;
-    const char *name;
-    bool has_level;
-    long long level;
-    json_t *raw;
-};
-
 typedef struct {
     unsigned char *data;
     size_t length;
 } buffer;
-
-static char *copy_string(const char *source)
-{
-    const size_t length = strlen(source) + 1;
-    char *copy = malloc(length);
-    if (copy) {
-        memcpy(copy, source, length);
-    }
-    return copy;
-}
 
 bc_status bc_initialize(void)
 {
@@ -56,8 +37,8 @@ bc_client *bc_client_create(const char *service_id, const char *base_url)
     if (!client) {
         return NULL;
     }
-    client->service_id = copy_string(service_id);
-    client->base_url = copy_string(base_url ? base_url : "https://census.daybreakgames.com");
+    client->service_id = bc_copy_string(service_id);
+    client->base_url = bc_copy_string(base_url ? base_url : "https://census.daybreakgames.com");
     if (!client->service_id || !client->base_url) {
         bc_client_free(client);
         return NULL;
@@ -287,121 +268,4 @@ bc_result bc_image(const bc_client *client, const char *product, const char *dir
 {
     const char *segments[] = {product, directory, filename};
     return request(client, BC_GET_IMAGE_FILE, segments, 3, NULL, 0, false);
-}
-
-static bool character_level(const json_t *level, long long *value)
-{
-    if (json_is_integer(level)) {
-        *value = json_integer_value(level);
-        return true;
-    }
-    const char *rank = json_string_value(level);
-    if (!rank || !*rank) {
-        return false;
-    }
-    char *end = NULL;
-    errno = 0;
-    *value = strtoll(rank, &end, 10);
-    return errno != ERANGE && end != rank && *end == '\0';
-}
-
-static bool namespace_is(const char *name, const char *product)
-{
-    const size_t length = strlen(product);
-    return strncmp(name, product, length) == 0 && (name[length] == ':' || name[length] == '\0');
-}
-
-bc_status bc_character_lookup(const bc_client *client, const char *namespace_name,
-    const char *id, bc_character **character)
-{
-    if (!character) {
-        return BC_INVALID_REQUEST;
-    }
-    *character = NULL;
-    if (!namespace_name || !id || !*id) {
-        return BC_INVALID_REQUEST;
-    }
-    const bool eq2 = !strcmp(namespace_name, "eq2");
-    const bc_query_parameter filters[] = {{"character_id", id}, {"c:limit", "1"}};
-    bc_result response = eq2 ? bc_lookup(client, namespace_name, "character", id, NULL, 0)
-        : bc_query(client, namespace_name, "character", filters, 2);
-    bc_status status = response.status;
-    if (status != BC_OK) {
-        bc_result_free(&response);
-        return status;
-    }
-
-    const json_t *rows = json_object_get(response.document, "character_list");
-    json_t *record = json_array_get(rows, 0);
-    if (!json_is_object(record)) {
-        status = json_is_array(rows) && !json_array_size(rows) ? BC_NOT_FOUND : BC_INVALID_DOCUMENT;
-        bc_result_free(&response);
-        return status;
-    }
-
-    bc_character *result = calloc(1, sizeof(*result));
-    if (!result) {
-        bc_result_free(&response);
-        return BC_OUT_OF_MEMORY;
-    }
-    const json_t *identifier = json_object_get(record, eq2 ? "id" : "character_id");
-    char id_storage[32];
-    const char *id_text = json_string_value(identifier);
-    if (json_is_integer(identifier)) {
-        snprintf(id_storage, sizeof(id_storage), "%" JSON_INTEGER_FORMAT, json_integer_value(identifier));
-        id_text = id_storage;
-    }
-    result->id = copy_string(id_text ? id_text : id);
-    if (!result->id) {
-        free(result);
-        bc_result_free(&response);
-        return BC_OUT_OF_MEMORY;
-    }
-    const json_t *name = json_object_get(record, "name");
-    result->name = json_string_value(json_is_object(name) ? json_object_get(name, "first") : name);
-    const json_t *level = json_object_get(record, "level");
-    if (eq2) {
-        level = json_object_get(json_object_get(record, "type"), "level");
-    } else if (namespace_is(namespace_name, "ps2") || namespace_is(namespace_name, "ps2ps4us")
-        || namespace_is(namespace_name, "ps2ps4eu")) {
-        level = json_object_get(json_object_get(record, "battle_rank"), "value");
-    }
-    result->has_level = character_level(level, &result->level);
-    result->raw = json_incref(record);
-    *character = result;
-    bc_result_free(&response);
-    return BC_OK;
-}
-
-void bc_character_free(bc_character *character)
-{
-    if (character) {
-        free(character->id);
-        json_decref(character->raw);
-        free(character);
-    }
-}
-
-const char *bc_character_id(const bc_character *character)
-{
-    return character->id;
-}
-
-const char *bc_character_name(const bc_character *character)
-{
-    return character->name;
-}
-
-bool bc_character_level(const bc_character *character, long long *level)
-{
-    if (!character->has_level || !level) {
-        return false;
-    }
-    *level = character->level;
-    return true;
-}
-
-const json_t *bc_character_raw(const bc_character *character)
-{
-    return character->raw;
 }

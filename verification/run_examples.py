@@ -1,13 +1,14 @@
 """Build SDKs and run their examples against the shared Census fixtures."""
 
 import argparse
+import json
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from fixture_server import CensusFixtureHandler
+from fixture_server import CensusFixtureHandler, FIXTURES
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,11 +62,15 @@ def run_example(language: str, image: str, script: str, endpoint: str) -> tuple[
         "docker", "run", "--rm", "--network", "host",
         "--env", f"CENSUS_BASE_URL={endpoint}",
         "--env", "CENSUS_CHARACTER_ID=9007199254740993",
+        "--env", f"CENSUS_EVENT_FIXTURE={json.dumps(FIXTURES['stream_event'])}",
         "--volume", f"{ROOT}:/work:ro",
         image, "sh", "-c", script,
     ]
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
-    expected = ("Vanu Sovereignty", "9007199254740993", "Fixture", "125", "Example")
+    expected = (
+        "Vanu Sovereignty", "9007199254740993", "Fixture", "125", "Example",
+        "Event: 9007199254740997", "Tournament: Fixture tournament",
+    )
     return language, result.returncode == 0 and all(value in result.stdout for value in expected), result.stdout
 
 

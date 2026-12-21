@@ -20,3 +20,4 @@ export 'package:blackclaw_census/src/model/record_count.dart';
 
 
 export 'src/read/census_client.dart';
+export 'src/read/event_subscription.dart';

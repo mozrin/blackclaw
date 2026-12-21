@@ -7,7 +7,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl>=7.85)
 pkg_check_modules(JANSSON REQUIRED IMPORTED_TARGET jansson>=2.12)
 
-add_library(blackclaw_census_c src/census.c)
+add_library(blackclaw_census_c src/census.c src/entities.c src/events.c)
 add_library(Blackclaw::C ALIAS blackclaw_census_c)
 set_target_properties(blackclaw_census_c PROPERTIES EXPORT_NAME C)
 target_compile_features(blackclaw_census_c PRIVATE c_std_11)

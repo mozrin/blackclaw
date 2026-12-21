@@ -3,6 +3,15 @@ import 'package:blackclaw_census/src/api/public_census_api.dart';
 
 typedef CensusDocument = Map<String, Object?>;
 
+abstract final class CensusNamespaces {
+  static const eq2 = '@CENSUS_NAMESPACE_EQ2@';
+  static const ps2Pc = '@CENSUS_NAMESPACE_PS2_PC@';
+  static const ps2PlayStationUs = '@CENSUS_NAMESPACE_PS2_PLAYSTATION_US@';
+  static const ps2PlayStationEu = '@CENSUS_NAMESPACE_PS2_PLAYSTATION_EU@';
+  static const dcuo = '@CENSUS_NAMESPACE_DCUO@';
+  static const mtgo = '@CENSUS_NAMESPACE_MTGO@';
+}
+
 class CensusError implements Exception {
   CensusError(this.document);
 
@@ -18,6 +27,14 @@ class CensusCharacter {
   final String id;
   final String? name;
   final int? level;
+  final CensusDocument raw;
+}
+
+class CensusTournament {
+  CensusTournament(this.id, this.description, this.raw);
+
+  final String id;
+  final String? description;
   final CensusDocument raw;
 }
 
@@ -73,7 +90,7 @@ class CensusClient {
   }
 
   Future<CensusCharacter?> character(String namespace, String id) async {
-    final eq2 = namespace == 'eq2';
+    final eq2 = namespace == CensusNamespaces.eq2;
     final reply = eq2
         ? await lookup(namespace, 'character', id)
         : await query(namespace, 'character', filters: {'character_id': id, 'c:limit': '1'});
@@ -97,10 +114,15 @@ class CensusClient {
     );
   }
 
-  Future<CensusDocument?> tournament(String id) async => _first(
-        await query('mtgo:v1', 'tournament_calendar', filters: {'tournamentid': id, 'c:limit': '1'}),
-        'tournament_calendar_list',
-      );
+  Future<CensusTournament?> tournament(String id) async {
+    final result = await query(CensusNamespaces.mtgo, 'tournament_calendar', filters: {'tournamentid': id, 'c:limit': '1'});
+    final raw = _first(result, 'tournament_calendar_list');
+    if (raw == null) {
+      return null;
+    }
+    final description = raw['description'];
+    return CensusTournament((raw['tournamentid'] ?? id).toString(), description is String ? description : null, raw);
+  }
 }
 
 class Eq2Client {
@@ -109,7 +131,7 @@ class Eq2Client {
 
   final CensusClient _census;
 
-  Future<CensusCharacter?> character(String id) => _census.character('eq2', id);
+  Future<CensusCharacter?> character(String id) => _census.character(CensusNamespaces.eq2, id);
 }
 
 CensusDocument _document(CensusDocument? value) {

@@ -30,7 +30,8 @@ def fix_public_wire(staging: Path) -> None:
     replace_generated_code(dart_api, "await _dio.request<Object>(", "await _dio.request<String>(", 4)
     dart_index = staging / "dart-dio/lib/blackclaw_census.dart"
     dart_index.write_text(
-        dart_index.read_text(encoding="utf-8") + "\nexport 'src/read/census_client.dart';\n",
+        dart_index.read_text(encoding="utf-8")
+        + "\nexport 'src/read/census_client.dart';\nexport 'src/read/event_subscription.dart';\n",
         encoding="utf-8",
     )
     replace_generated_code(
@@ -133,6 +134,7 @@ def fix_public_wire(staging: Path) -> None:
     build_gradle = staging / "kotlin/build.gradle"
     replace_generated_code(build_gradle, "apply plugin: 'kotlin'\n", "apply plugin: 'kotlin'\napply plugin: 'java-library'\n", 1)
     replace_generated_code(build_gradle, 'implementation "com.google.code.gson:gson:', 'api "com.google.code.gson:gson:', 1)
+    replace_generated_code(build_gradle, 'implementation "com.squareup.okhttp3:okhttp:', 'api "com.squareup.okhttp3:okhttp:', 1)
 
     swift_api = staging / "swift/Sources/BlackclawCensus/APIs/PublicCensusAPI.swift"
     replace_generated_code(

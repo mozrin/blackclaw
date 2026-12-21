@@ -20,7 +20,7 @@ OPERATIONS = {
 PARAMETER = re.compile(r"\{([^{}]+)\}")
 
 
-def generate_native(command: list[str], staging: Path, overlay_root: Path) -> dict[str, str]:
+def generate_native(command: list[str], staging: Path, overlay_root: Path) -> tuple[dict[str, str], dict]:
     """Generate route constants and restore the corresponding SDK source."""
     subprocess.run([
         *command, "generate", "-g", "openapi", "-i", "/workspace/census.yaml",
@@ -50,4 +50,26 @@ def generate_native(command: list[str], staging: Path, overlay_root: Path) -> di
     managed.append("}")
     (staging / "c/src/census_routes.h").write_text("\n".join(native) + "\n", encoding="utf-8")
     (staging / "csharp/CensusRoutes.cs").write_text("\n".join(managed) + "\n", encoding="utf-8")
-    return targets
+    stream = contract["x-blackclaw-event-stream"]
+    tokens = {
+        "@CENSUS_EVENT_ENDPOINT@": stream["endpoint"],
+        "@CENSUS_EVENT_SERVICE@": stream["subscription"]["service"],
+        "@CENSUS_EVENT_ACTION@": stream["subscription"]["action"],
+    }
+    tokens.update(
+        {f"@CENSUS_NAMESPACE_{key.upper()}@": value for key, value in contract["x-blackclaw-namespaces"].items()}
+    )
+    return targets, tokens
+
+
+def materialize_overlay(source: Path, destination: Path, tokens: dict[str, str]) -> None:
+    """Copy maintained SDK source and populate constants from the contract."""
+    for entry in source.rglob("*"):
+        if not entry.is_file():
+            continue
+        output = destination / entry.relative_to(source)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        text = entry.read_text(encoding="utf-8")
+        for token, replacement in tokens.items():
+            text = text.replace(token, replacement)
+        output.write_text(text, encoding="utf-8")

@@ -6,6 +6,15 @@ import io.github.mozrin.blackclaw.census.apis.PublicCensusApi
 
 typealias CensusQuery = Map<String, List<String>>
 
+object CensusNamespaces {
+    const val EQ2 = "@CENSUS_NAMESPACE_EQ2@"
+    const val PS2_PC = "@CENSUS_NAMESPACE_PS2_PC@"
+    const val PS2_PLAYSTATION_US = "@CENSUS_NAMESPACE_PS2_PLAYSTATION_US@"
+    const val PS2_PLAYSTATION_EU = "@CENSUS_NAMESPACE_PS2_PLAYSTATION_EU@"
+    const val DCUO = "@CENSUS_NAMESPACE_DCUO@"
+    const val MTGO = "@CENSUS_NAMESPACE_MTGO@"
+}
+
 class CensusError(document: JsonObject) : RuntimeException(
     document.get("errorMessage").text() ?: document.get("error").text() ?: "Census reported an error"
 ) {
@@ -19,6 +28,11 @@ class CensusCharacter(
     val level: Long?,
     raw: JsonObject,
 ) {
+    private val record = raw.deepCopy()
+    val raw: JsonObject get() = record.deepCopy()
+}
+
+class CensusTournament(val id: String, val description: String?, raw: JsonObject) {
     private val record = raw.deepCopy()
     val raw: JsonObject get() = record.deepCopy()
 }
@@ -40,7 +54,7 @@ class CensusClient(private val serviceId: String, private val api: PublicCensusA
     }
 
     fun character(namespace: String, id: String): CensusCharacter? {
-        val eq2 = namespace == "eq2"
+        val eq2 = namespace == CensusNamespaces.EQ2
         val response = if (eq2) {
             lookup(namespace, "character", id)
         } else {
@@ -57,16 +71,17 @@ class CensusClient(private val serviceId: String, private val api: PublicCensusA
         return CensusCharacter(raw.get(idKey).text() ?: id, name.text() ?: name.field("first").text(), level.text()?.toLongOrNull(), raw)
     }
 
-    fun tournament(id: String): JsonObject? = first(
-        query("mtgo:v1", "tournament_calendar", mapOf("tournamentid" to listOf(id), "c:limit" to listOf("1"))),
-        "tournament_calendar_list",
-    )
+    fun tournament(id: String): CensusTournament? {
+        val reply = query(CensusNamespaces.MTGO, "tournament_calendar", mapOf("tournamentid" to listOf(id), "c:limit" to listOf("1")))
+        val raw = first(reply, "tournament_calendar_list") ?: return null
+        return CensusTournament(raw.get("tournamentid").text() ?: id, raw.get("description").text(), raw)
+    }
 }
 
 class Eq2Client(serviceId: String, api: PublicCensusApi = PublicCensusApi()) {
     private val census = CensusClient(serviceId, api)
 
-    fun character(id: String): CensusCharacter? = census.character("eq2", id)
+    fun character(id: String): CensusCharacter? = census.character(CensusNamespaces.EQ2, id)
 }
 
 private fun JsonElement?.field(key: String): JsonElement? = (this as? JsonObject)?.get(key)

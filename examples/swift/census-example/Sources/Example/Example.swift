@@ -10,7 +10,7 @@ struct Example {
             basePath: env["CENSUS_BASE_URL"] ?? "https://census.daybreakgames.com"
         )
         let census = CensusClient(serviceID: serviceID, configuration: configuration)
-        let namespace = "ps2:v2"
+        let namespace = CensusNamespaces.ps2PC
         let inventory = try await census.discover(namespace)
         guard case .array(let entries) = inventory["datatype_list"],
               let collection = entries.compactMap({ entry -> String? in
@@ -33,6 +33,18 @@ struct Example {
         let character = try await eq2.character(env["CENSUS_CHARACTER_ID"] ?? "450971707027")
         if let character {
             print(character.id, character.name ?? "", character.level.map(String.init) ?? "", character.raw["locationdata"] ?? .null)
+        }
+        if let frame = env["CENSUS_EVENT_FIXTURE"] {
+            let tournament = try await census.tournament("9007199254740993")
+            print("Tournament: \(tournament?.description ?? "")")
+            let subscription = try EventSubscription(serviceID: serviceID,
+                characters: ["9007199254740997"], eventNames: ["PlayerLogin"])
+            guard subscription.message.contains("PlayerLogin"),
+                  case .dictionary(let payload) = try EventSubscription.decode(Data(frame.utf8))["payload"],
+                  case .int(let identifier) = payload["character_id"] else {
+                throw CensusReadError.invalidResponse("Invalid Census fixture event")
+            }
+            print("Event: \(identifier)")
         }
     }
 }

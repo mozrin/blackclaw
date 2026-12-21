@@ -11,7 +11,7 @@ int main()
     const auto* base = std::getenv("CENSUS_BASE_URL");
 
     blackclaw::census_client census(service, base);
-    const std::string ns = "ps2:v2";
+    const std::string ns = BC_NAMESPACE_PS2_PC;
     const auto inventory = census.discover(ns);
     const auto* entries = json_object_get(inventory.document(), "datatype_list");
     std::string collection;
@@ -45,4 +45,26 @@ int main()
     const auto* world = json_string_value(json_object_get(location, "world"));
     std::cout << character->id() << ' ' << character->name().value_or("") << ' '
               << character->level().value_or(0) << ' ' << (world ? world : "") << '\n';
+
+    if (const auto* frame = std::getenv("CENSUS_EVENT_FIXTURE")) {
+        const auto tournament = census.tournament("9007199254740993");
+        if (!tournament) {
+            return EXIT_FAILURE;
+        }
+        std::cout << "Tournament: " << tournament->description().value_or("") << '\n';
+        const char* characters[] = {"9007199254740997"};
+        const char* events[] = {"PlayerLogin"};
+        bc_event_filter filter{};
+        filter.characters = characters;
+        filter.character_count = 1;
+        filter.event_names = events;
+        filter.event_count = 1;
+        const blackclaw::event_subscription subscription(service, filter);
+        if (subscription.message().find("PlayerLogin") == std::string_view::npos) {
+            return EXIT_FAILURE;
+        }
+        const auto result = blackclaw::event_subscription::decode(frame);
+        auto* identifier = json_object_get(json_object_get(result.document(), "payload"), "character_id");
+        std::cout << "Event: " << json_integer_value(identifier) << '\n';
+    }
 }

@@ -28,6 +28,21 @@ synthetic and includes integers larger than JavaScript's safe integer limit.
 The [coverage inventory](COVERAGE.md) records representative live results and
 the limits of that verification.
 
+## PlanetSide 2 events
+
+The `x-blackclaw-event-stream` section of the contract records the WebSocket
+endpoint, environment names, and subscription fields. Use the event
+subscription helper to prepare a WebSocket URL and subscription message.
+Connect to that URL, send the message as a text frame once the connection is
+open, and decode subsequent frames with the SDK. The returned object includes
+status, subscription acknowledgments, or the original event payload.
+
+TypeScript, Kotlin, Swift, and .NET also provide helpers that open a
+WebSocket and send the subscription. In the other SDKs, use the application's
+WebSocket transport with the supplied URL, message, and decoder. The native
+C and C++ subscription APIs document ownership of these values.
+Historical PlanetSide events remain accessible through the collection API.
+
 ## Add a language
 
 1. Start with the existing collection operations in `census.yaml`. Reuse the

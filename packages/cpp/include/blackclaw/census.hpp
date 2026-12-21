@@ -81,6 +81,26 @@ private:
     std::unique_ptr<bc_character, decltype(&bc_character_free)> value_;
 };
 
+class census_tournament {
+public:
+    explicit census_tournament(bc_tournament* value) : value_(value, bc_tournament_free) {}
+
+    std::string_view id() const { return bc_tournament_id(value_.get()); }
+
+    std::optional<std::string_view> description() const {
+        const char* description = bc_tournament_description(value_.get());
+        if (description) {
+            return description;
+        }
+        return std::nullopt;
+    }
+
+    const json_t* raw() const { return bc_tournament_raw(value_.get()); }
+
+private:
+    std::unique_ptr<bc_tournament, decltype(&bc_tournament_free)> value_;
+};
+
 class census_client {
 public:
     using query_parameters = std::vector<std::pair<std::string, std::string>>;
@@ -148,6 +168,18 @@ public:
         return census_character(value);
     }
 
+    std::optional<census_tournament> tournament(const std::string& id) const {
+        bc_tournament* value = nullptr;
+        const auto status = bc_tournament_lookup(client_.get(), id.c_str(), &value);
+        if (status == BC_NOT_FOUND) {
+            return std::nullopt;
+        }
+        if (status != BC_OK) {
+            throw census_error(status);
+        }
+        return census_tournament(value);
+    }
+
 private:
     struct runtime {
         runtime() {
@@ -185,11 +217,36 @@ public:
         : census_(service_id, base_url) {}
 
     std::optional<census_character> character(const std::string& id) const {
-        return census_.character("eq2", id);
+        return census_.character(BC_NAMESPACE_EQ2, id);
     }
 
 private:
     census_client census_;
+};
+
+class event_subscription {
+public:
+    event_subscription(const std::string& service_id, const bc_event_filter& filter) {
+        const auto status = bc_event_subscription_create(service_id.c_str(), &filter, &value_);
+        if (status != BC_OK) {
+            throw census_error(status);
+        }
+    }
+
+    ~event_subscription() { bc_event_subscription_free(&value_); }
+
+    event_subscription(const event_subscription&) = delete;
+    event_subscription& operator=(const event_subscription&) = delete;
+
+    std::string_view url() const { return value_.url; }
+    std::string_view message() const { return value_.message; }
+
+    static census_result decode(std::string_view frame) {
+        return census_result(bc_event_decode(frame.data(), frame.size()));
+    }
+
+private:
+    bc_event_subscription value_{};
 };
 
 } // namespace blackclaw

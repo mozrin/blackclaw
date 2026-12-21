@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from public_wire import fix_public_wire, fix_xml_wire, replace_generated_code
-from native_targets import generate_native
+from native_targets import generate_native, materialize_overlay
 
 IMAGE = "openapitools/openapi-generator-cli:v7.22.0"
 DART_IMAGE = "dart:3.14.4"
@@ -213,12 +213,12 @@ def main() -> None:
         )
         shutil.rmtree(staging / "dart-dio/.dart_tool")
 
-        native_targets = generate_native(command, staging, openapi / "sdk")
+        native_targets, contract_tokens = generate_native(command, staging, openapi / "sdk")
         for generator, title in {**GENERATORS, **native_targets}.items():
             sdk = staging / generator
             overlay = openapi / "sdk" / generator
             if overlay.is_dir():
-                shutil.copytree(overlay, sdk, dirs_exist_ok=True)
+                materialize_overlay(overlay, sdk, contract_tokens)
             readme = sdk / "README.md"
             if not readme.exists() or generator in GENERATORS:
                 readme.write_text(

@@ -6,7 +6,7 @@
 
 static int read_example(const bc_client *client, const char *id)
 {
-    const char *namespace_name = "ps2:v2";
+    const char *namespace_name = BC_NAMESPACE_PS2_PC;
     bc_result inventory = bc_discover(client, namespace_name);
     if (inventory.status != BC_OK) {
         bc_result_free(&inventory);
@@ -40,7 +40,7 @@ static int read_example(const bc_client *client, const char *id)
     bc_result_free(&reply);
 
     bc_character *character = NULL;
-    if (bc_character_lookup(client, "eq2", id, &character) != BC_OK) {
+    if (bc_character_lookup(client, BC_NAMESPACE_EQ2, id, &character) != BC_OK) {
         return EXIT_FAILURE;
     }
     const json_t *location = json_object_get(bc_character_raw(character), "locationdata");
@@ -54,6 +54,38 @@ static int read_example(const bc_client *client, const char *id)
     return EXIT_SUCCESS;
 }
 
+static int event_example(const bc_client *client, const char *service, const char *frame)
+{
+    bc_tournament *tournament;
+    if (bc_tournament_lookup(client, "9007199254740993", &tournament) != BC_OK) {
+        return EXIT_FAILURE;
+    }
+    const char *description = bc_tournament_description(tournament);
+    printf("Tournament: %s\n", description ? description : "");
+    bc_tournament_free(tournament);
+
+    const char *characters[] = {"9007199254740997"};
+    const char *events[] = {"PlayerLogin"};
+    const bc_event_filter filter = {
+        .characters = characters, .character_count = 1, .event_names = events, .event_count = 1
+    };
+    bc_event_subscription subscription;
+    if (bc_event_subscription_create(service, &filter, &subscription) != BC_OK) {
+        return EXIT_FAILURE;
+    }
+    const bool valid = strstr(subscription.message, "PlayerLogin") != NULL;
+    bc_event_subscription_free(&subscription);
+    bc_result result = bc_event_decode(frame, strlen(frame));
+    const json_t *id = json_object_get(json_object_get(result.document, "payload"), "character_id");
+    if (valid && result.status == BC_OK && json_is_integer(id)) {
+        printf("Event: %" JSON_INTEGER_FORMAT "\n", json_integer_value(id));
+        bc_result_free(&result);
+        return EXIT_SUCCESS;
+    }
+    bc_result_free(&result);
+    return EXIT_FAILURE;
+}
+
 int main(void)
 {
     if (bc_initialize() != BC_OK) {
@@ -61,8 +93,13 @@ int main(void)
     }
     const char *service = getenv("CENSUS_SERVICE_ID");
     const char *id = getenv("CENSUS_CHARACTER_ID");
-    bc_client *client = bc_client_create(service ? service : "example", getenv("CENSUS_BASE_URL"));
-    const int status = client ? read_example(client, id ? id : "450971707027") : EXIT_FAILURE;
+    service = service ? service : "example";
+    bc_client *client = bc_client_create(service, getenv("CENSUS_BASE_URL"));
+    int status = client ? read_example(client, id ? id : "450971707027") : EXIT_FAILURE;
+    const char *frame = getenv("CENSUS_EVENT_FIXTURE");
+    if (frame && status == EXIT_SUCCESS) {
+        status = event_example(client, service, frame);
+    }
     bc_client_free(client);
     bc_cleanup();
     return status;

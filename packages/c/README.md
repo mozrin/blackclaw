@@ -17,6 +17,12 @@ document. Free it once with `bc_result_free`. A character returned by
 `bc_character_free`. The name, ID and raw record returned by its accessors
 are borrowed until the character is freed.
 
+Tournament results follow the same ownership model. Release a result from
+`bc_tournament_lookup` with `bc_tournament_free`. A WebSocket subscription's
+URL and subscribe frame are owned by `bc_event_subscription` and are freed
+together with `bc_event_subscription_free`. Event decoding returns the
+usual `bc_result`.
+
 Query arguments are ordered pairs, so callers can supply the same field
 twice for a range filter. JSON numbers within Jansson's signed integer range
 retain their exact digits. Numeric strings retain their original shape.

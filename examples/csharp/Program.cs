@@ -1,10 +1,11 @@
 using Blackclaw.Census;
+using System.Text;
 
 var serviceId = Environment.GetEnvironmentVariable("CENSUS_SERVICE_ID") ?? "example";
 var basePath = Environment.GetEnvironmentVariable("CENSUS_BASE_URL");
 var baseUrl = basePath is null ? null : new Uri(basePath);
 var census = new CensusClient(serviceId, baseUrl: baseUrl);
-const string ns = "ps2:v2";
+const string ns = CensusNamespaces.Ps2Pc;
 var inventory = await census.DiscoverAsync(ns);
 var collection = inventory.GetProperty("datatype_list").EnumerateArray()
     .Select(entry => entry.GetProperty("name").GetString())
@@ -19,4 +20,17 @@ if (character is not null)
     var world = character.Raw.TryGetProperty("locationdata", out var location) && location.TryGetProperty("world", out var value)
         ? value.GetString() : null;
     Console.WriteLine($"{character.Id} {character.Name} {character.Level} {world}");
+}
+
+if (Environment.GetEnvironmentVariable("CENSUS_EVENT_FIXTURE") is string frame)
+{
+    var tournament = await census.TournamentAsync("9007199254740993");
+    Console.WriteLine("Tournament: " + tournament?.Description);
+    var subscription = new EventSubscription(serviceId, characters: ["9007199254740997"], eventNames: ["PlayerLogin"]);
+    if (!subscription.Message.Contains("PlayerLogin"))
+    {
+        throw new InvalidOperationException("Census subscription did not include the requested event.");
+    }
+    var payload = EventSubscription.Decode(Encoding.UTF8.GetBytes(frame)).GetProperty("payload");
+    Console.WriteLine("Event: " + payload.GetProperty("character_id").GetRawText());
 }

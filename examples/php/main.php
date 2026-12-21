@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Blackclaw\Census\Configuration;
 use Blackclaw\Census\Read\CensusClient\CensusClient;
 use Blackclaw\Census\Read\Eq2Client\Eq2Client;
+use Blackclaw\Census\Read\EventSubscription\EventSubscription;
 
 require dirname(__DIR__, 2) . '/packages/php/vendor/autoload.php';
 
@@ -15,7 +16,7 @@ if ($baseUrl = getenv('CENSUS_BASE_URL')) {
 }
 
 $census = new CensusClient(serviceId: $serviceId, configuration: $config);
-$namespace = 'ps2:v2';
+$namespace = CensusClient::PS2_PC;
 $inventory = $census->discover($namespace);
 $collections = array_column(array_map(static fn($item) => $item->jsonSerialize(), $inventory->datatype_list), 'name');
 $index = array_search('faction', $collections, true);
@@ -30,4 +31,14 @@ $eq2 = new Eq2Client(serviceId: $serviceId, configuration: $config);
 $character = $eq2->character(getenv('CENSUS_CHARACTER_ID') ?: '450971707027');
 if ($character !== null) {
     echo $character->id, ' ', $character->name, ' ', $character->level, ' ', $character->raw->locationdata?->world, PHP_EOL;
+}
+
+if ($frame = getenv('CENSUS_EVENT_FIXTURE')) {
+    $tournament = $census->tournament('9007199254740993');
+    echo 'Tournament: ', $tournament?->description, PHP_EOL;
+    $subscription = new EventSubscription($serviceId, characters: ['9007199254740997'], eventNames: ['PlayerLogin']);
+    if (!str_contains($subscription->message, 'PlayerLogin')) {
+        throw new UnexpectedValueException('Census subscription did not include the requested event.');
+    }
+    echo 'Event: ', EventSubscription::decode($frame)->payload->character_id, PHP_EOL;
 }

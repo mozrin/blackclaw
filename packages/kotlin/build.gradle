@@ -56,7 +56,7 @@ test {
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
     api "com.google.code.gson:gson:2.13.2"
-    implementation "com.squareup.okhttp3:okhttp:5.1.0"
+    api "com.squareup.okhttp3:okhttp:5.1.0"
     testImplementation "io.kotlintest:kotlintest-runner-junit5:3.4.2"
 }
 

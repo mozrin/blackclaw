@@ -57,7 +57,7 @@ public sealed class CensusClient
 
     public async Task<Character?> CharacterAsync(string ns, string id, CancellationToken cancellationToken = default)
     {
-        var eq2 = ns == "eq2";
+        var eq2 = ns == CensusNamespaces.Eq2;
         var result = eq2
             ? await LookupAsync(ns, "character", id, cancellationToken: cancellationToken).ConfigureAwait(false)
             : await QueryAsync(ns, "character", [new("character_id", id), new("c:limit", "1")], cancellationToken).ConfigureAwait(false);
@@ -83,7 +83,7 @@ public sealed class CensusClient
 
     public async Task<Tournament?> TournamentAsync(string id, CancellationToken cancellationToken = default)
     {
-        var reply = await QueryAsync("mtgo:v1", "tournament_calendar",
+        var reply = await QueryAsync(CensusNamespaces.Mtgo, "tournament_calendar",
             [new("tournamentid", id), new("c:limit", "1")], cancellationToken).ConfigureAwait(false);
         var raw = First(reply, "tournament_calendar_list");
         return raw is JsonElement record
@@ -168,5 +168,5 @@ public sealed class Eq2Client(string serviceId, HttpClient? http = null, Uri? ba
     private readonly CensusClient census = new(serviceId, http, baseUrl);
 
     public Task<Character?> CharacterAsync(string id, CancellationToken cancellationToken = default) =>
-        census.CharacterAsync("eq2", id, cancellationToken);
+        census.CharacterAsync(CensusNamespaces.Eq2, id, cancellationToken);
 }

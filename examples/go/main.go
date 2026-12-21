@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/url"
 	"os"
+	"strings"
 	"time"
 
 	census "github.com/mozrin/blackclaw/packages/go"
@@ -28,7 +29,7 @@ func main() {
 	client := read.NewClient(serviceID, census.NewAPIClient(config))
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
-	const namespace = "ps2:v2"
+	const namespace = read.NamespacePS2PC
 	inventory, err := client.Discover(ctx, namespace)
 	if err != nil {
 		log.Fatal(err)
@@ -50,12 +51,31 @@ func main() {
 	rows := document[collection+"_list"].([]any)
 	fmt.Println(rows[0].(map[string]any)["name"].(map[string]any)["en"])
 
-	character, err := client.Character(ctx, "eq2", id)
+	character, err := client.Character(ctx, read.NamespaceEQ2, id)
 	if err != nil {
 		log.Fatal(err)
 	}
 	if character != nil && character.Name != nil && character.Level != nil {
 		location, _ := character.Raw["locationdata"].(map[string]any)
 		fmt.Println(character.ID, *character.Name, *character.Level, location["world"])
+	}
+	if frame := os.Getenv("CENSUS_EVENT_FIXTURE"); frame != "" {
+		tournament, err := client.Tournament(ctx, "9007199254740993")
+		if err != nil || tournament == nil || tournament.Description == nil {
+			log.Fatal("Census did not return the fixture tournament")
+		}
+		fmt.Println("Tournament:", *tournament.Description)
+		subscription, err := read.NewEventSubscription(serviceID, read.EventFilter{
+			Characters: []string{"9007199254740997"},
+			EventNames: []string{"PlayerLogin"},
+		})
+		if err != nil || !strings.Contains(string(subscription.Message), "PlayerLogin") {
+			log.Fatal("Census subscription did not include the requested event")
+		}
+		document, err := read.DecodeEvent([]byte(frame))
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("Event:", document["payload"].(map[string]any)["character_id"])
 	}
 }

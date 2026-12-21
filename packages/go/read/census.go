@@ -12,6 +12,15 @@ import (
 	census "github.com/mozrin/blackclaw/packages/go"
 )
 
+const (
+	NamespaceEQ2              = "eq2"
+	NamespacePS2PC            = "ps2:v2"
+	NamespacePS2PlayStationUS = "ps2ps4us:v2"
+	NamespacePS2PlayStationEU = "ps2ps4eu:v2"
+	NamespaceDCUO             = "dcuo:v1"
+	NamespaceMTGO             = "mtgo:v1"
+)
+
 // CensusError carries an upstream error reported with HTTP 200.
 type CensusError struct {
 	Document map[string]any
@@ -81,7 +90,7 @@ type Character struct {
 func (c *Client) Character(ctx context.Context, namespace string, id string) (*Character, error) {
 	var document map[string]any
 	var err error
-	if namespace == "eq2" {
+	if namespace == NamespaceEQ2 {
 		document, err = c.Lookup(ctx, namespace, "character", id, nil)
 	} else {
 		document, err = c.Query(ctx, namespace, "character", url.Values{"character_id": {id}, "c:limit": {"1"}})
@@ -119,13 +128,31 @@ func (c *Client) Character(ctx context.Context, namespace string, id string) (*C
 	return character, nil
 }
 
+// Tournament holds common calendar fields and the complete Magic Online record.
+type Tournament struct {
+	ID          string
+	Description *string
+	Raw         map[string]any
+}
+
 // Tournament reads a Magic Online calendar entry by identifier.
-func (c *Client) Tournament(ctx context.Context, id string) (map[string]any, error) {
-	document, err := c.Query(ctx, "mtgo:v1", "tournament_calendar", url.Values{"tournamentid": {id}, "c:limit": {"1"}})
+func (c *Client) Tournament(ctx context.Context, id string) (*Tournament, error) {
+	document, err := c.Query(ctx, NamespaceMTGO, "tournament_calendar", url.Values{"tournamentid": {id}, "c:limit": {"1"}})
 	if err != nil {
 		return nil, err
 	}
-	return firstRecord(document, "tournament_calendar_list")
+	record, err := firstRecord(document, "tournament_calendar_list")
+	if record == nil || err != nil {
+		return nil, err
+	}
+	tournament := &Tournament{ID: numberText(record["tournamentid"]), Raw: record}
+	if tournament.ID == "" {
+		tournament.ID = id
+	}
+	if value, ok := record["description"].(string); ok {
+		tournament.Description = &value
+	}
+	return tournament, nil
 }
 
 func check(document map[string]any, err error) (map[string]any, error) {

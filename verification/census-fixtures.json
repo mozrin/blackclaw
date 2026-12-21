@@ -11,6 +11,16 @@
     ],
     "returned": 2
   },
+  "stream_event": {
+    "service": "event",
+    "type": "serviceMessage",
+    "payload": {
+      "event_name": "PlayerLogin",
+      "character_id": 9007199254740997,
+      "world_id": "1",
+      "extra": {"status": null}
+    }
+  },
   "collection": {
     "future.collection_list": [
       {
@@ -41,7 +51,7 @@
     "returned": 1
   },
   "dcuo_character": {
-    "character_list": [{"character_id": "9007199254740993", "name": "Fixture", "level": 30}],
+    "character_list": [{"character_id": "9007199254740993", "name": "Fixture", "level": "30"}],
     "returned": 1
   },
   "mtgo_tournament": {

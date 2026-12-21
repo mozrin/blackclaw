@@ -27,6 +27,6 @@ final readonly class Eq2Client
 
     public function character(string $id): ?Character
     {
-        return $this->census->character('eq2', $id);
+        return $this->census->character(CensusClient::EQ2, $id);
     }
 }

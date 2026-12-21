@@ -9,8 +9,10 @@ use Blackclaw\Census\Configuration;
 use Blackclaw\Census\Read\CensusError\CensusError;
 use Blackclaw\Census\Read\Character\Character;
 use Blackclaw\Census\Read\JsonObject\JsonObject;
+use Blackclaw\Census\Read\Tournament\Tournament;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Query;
 use Psr\Http\Message\RequestInterface;
 use stdClass;
@@ -22,6 +24,13 @@ use UnexpectedValueException;
 
 final readonly class CensusClient
 {
+    public const EQ2 = 'eq2';
+    public const PS2_PC = 'ps2:v2';
+    public const PS2_PLAYSTATION_US = 'ps2ps4us:v2';
+    public const PS2_PLAYSTATION_EU = 'ps2ps4eu:v2';
+    public const DCUO = 'dcuo:v1';
+    public const MTGO = 'mtgo:v1';
+
     private PublicCensusApi $api;
     private ClientInterface $http;
 
@@ -79,7 +88,7 @@ final readonly class CensusClient
 
     public function character(string $namespace, string $id): ?Character
     {
-        $isEq2 = $namespace === 'eq2';
+        $isEq2 = $namespace === self::EQ2;
         $isPlanetSide = in_array(explode(':', $namespace, 2)[0], ['ps2', 'ps2ps4us', 'ps2ps4eu'], true);
         $reply = $isEq2
             ? $this->lookup($namespace, 'character', $id)
@@ -104,10 +113,18 @@ final readonly class CensusClient
         );
     }
 
-    public function tournament(string $id, string $namespace = 'mtgo:v1'): ?JsonObject
+    public function tournament(string $id, string $namespace = self::MTGO): ?Tournament
     {
         $reply = $this->query($namespace, 'tournament_calendar', ['tournamentid' => $id, 'c:limit' => '1']);
-        return $this->firstRecord($reply, 'tournament_calendar_list');
+        $record = $this->firstRecord($reply, 'tournament_calendar_list');
+        if ($record === null) {
+            return null;
+        }
+        return new Tournament(
+            id: (string) ($record->tournamentid ?? $id),
+            description: is_string($record->description) ? $record->description : null,
+            raw: $record,
+        );
     }
 
     private function firstRecord(JsonObject $reply, string $listName): ?JsonObject
@@ -131,6 +148,9 @@ final readonly class CensusClient
             $request = $request->withUri($request->getUri()->withQuery(Query::build($query)));
         }
         $response = $this->http->send($request);
+        if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
+            throw RequestException::create($request, $response);
+        }
         $value = json_decode((string) $response->getBody(), false, 512, JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
         if (!$value instanceof stdClass) {
             throw new UnexpectedValueException('Census returned a JSON value instead of an object.');

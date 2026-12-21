@@ -18,6 +18,16 @@ export interface CensusDocument {
 
 export type CensusQuery = Readonly<Record<string, string>> | URLSearchParams;
 
+/** Stable namespaces. Pass a runtime string to query any other namespace. */
+export const CensusNamespaces = Object.freeze({
+    eq2: "@CENSUS_NAMESPACE_EQ2@",
+    ps2Pc: "@CENSUS_NAMESPACE_PS2_PC@",
+    ps2PlayStationUs: "@CENSUS_NAMESPACE_PS2_PLAYSTATION_US@",
+    ps2PlayStationEu: "@CENSUS_NAMESPACE_PS2_PLAYSTATION_EU@",
+    dcuo: "@CENSUS_NAMESPACE_DCUO@",
+    mtgo: "@CENSUS_NAMESPACE_MTGO@",
+});
+
 export interface Character {
     readonly id: string;
     readonly name: string | null;
@@ -85,7 +95,7 @@ export class CensusClient {
     }
 
     async character(namespace: string, id: string): Promise<Character | null> {
-        const reply = namespace === "eq2"
+        const reply = namespace === CensusNamespaces.eq2
             ? await this.lookup(namespace, "character", id)
             : await this.query(namespace, "character", { character_id: id, "c:limit": "1" });
         const raw = first(reply, "character_list");
@@ -93,18 +103,18 @@ export class CensusClient {
             return null;
         }
         const isPlanetSide = ["ps2", "ps2ps4us", "ps2ps4eu"].indexOf(namespace.split(":")[0]) >= 0;
-        const level = namespace === "eq2" ? nested(raw.type, "level")
+        const level = namespace === CensusNamespaces.eq2 ? nested(raw.type, "level")
             : isPlanetSide ? nested(raw.battle_rank, "value") : raw.level;
         const levelText = text(level);
         return Object.freeze({
-            id: text(namespace === "eq2" ? raw.id : raw.character_id) ?? id,
+            id: text(namespace === CensusNamespaces.eq2 ? raw.id : raw.character_id) ?? id,
             name: typeof raw.name === "string" ? raw.name : text(nested(raw.name, "first")),
             level: levelText !== null && /^\d+$/.test(levelText) ? Number(levelText) : null,
             raw,
         });
     }
 
-    async tournament(id: string, namespace = "mtgo:v1"): Promise<Tournament | null> {
+    async tournament(id: string, namespace = CensusNamespaces.mtgo): Promise<Tournament | null> {
         const reply = await this.query(namespace, "tournament_calendar", { tournamentid: id, "c:limit": "1" });
         const raw = first(reply, "tournament_calendar_list");
         if (raw === null) {
@@ -122,7 +132,7 @@ export class Eq2Client {
     }
 
     character(id: string): Promise<Character | null> {
-        return this.census.character("eq2", id);
+        return this.census.character(CensusNamespaces.eq2, id);
     }
 }
 

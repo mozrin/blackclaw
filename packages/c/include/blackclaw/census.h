@@ -6,12 +6,20 @@
 
 #include <jansson.h>
 
+#define BC_NAMESPACE_EQ2 "eq2"
+#define BC_NAMESPACE_PS2_PC "ps2:v2"
+#define BC_NAMESPACE_PS2_PLAYSTATION_US "ps2ps4us:v2"
+#define BC_NAMESPACE_PS2_PLAYSTATION_EU "ps2ps4eu:v2"
+#define BC_NAMESPACE_DCUO "dcuo:v1"
+#define BC_NAMESPACE_MTGO "mtgo:v1"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct bc_client bc_client;
 typedef struct bc_character bc_character;
+typedef struct bc_tournament bc_tournament;
 
 typedef enum {
     BC_OK,
@@ -70,6 +78,35 @@ const char *bc_character_id(const bc_character *character);
 const char *bc_character_name(const bc_character *character);
 bool bc_character_level(const bc_character *character, long long *level);
 const json_t *bc_character_raw(const bc_character *character);
+
+/* On success the caller owns *tournament. Returned properties are borrowed. */
+bc_status bc_tournament_lookup(const bc_client *client, const char *id, bc_tournament **tournament);
+void bc_tournament_free(bc_tournament *tournament);
+const char *bc_tournament_id(const bc_tournament *tournament);
+const char *bc_tournament_description(const bc_tournament *tournament);
+const json_t *bc_tournament_raw(const bc_tournament *tournament);
+
+typedef struct {
+    const char *environment;
+    const char *const *characters;
+    size_t character_count;
+    const char *const *worlds;
+    size_t world_count;
+    const char *const *event_names;
+    size_t event_count;
+    bool match_both;
+} bc_event_filter;
+
+typedef struct {
+    const char *url;
+    const char *message;
+} bc_event_subscription;
+
+/* Open a WebSocket to url and send message. Free the owned strings together. */
+bc_status bc_event_subscription_create(const char *service_id, const bc_event_filter *filter,
+    bc_event_subscription *subscription);
+void bc_event_subscription_free(bc_event_subscription *subscription);
+bc_result bc_event_decode(const char *frame, size_t size);
 
 #ifdef __cplusplus
 }

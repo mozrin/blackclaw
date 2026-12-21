@@ -3,6 +3,15 @@ import Foundation
 public typealias CensusDocument = [String: JSONValue]
 public typealias CensusQuery = [(key: String, value: String)]
 
+public enum CensusNamespaces {
+    public static let eq2 = "@CENSUS_NAMESPACE_EQ2@"
+    public static let ps2PC = "@CENSUS_NAMESPACE_PS2_PC@"
+    public static let ps2PlayStationUS = "@CENSUS_NAMESPACE_PS2_PLAYSTATION_US@"
+    public static let ps2PlayStationEU = "@CENSUS_NAMESPACE_PS2_PLAYSTATION_EU@"
+    public static let dcuo = "@CENSUS_NAMESPACE_DCUO@"
+    public static let mtgo = "@CENSUS_NAMESPACE_MTGO@"
+}
+
 public enum CensusReadError: Error {
     case census(CensusDocument)
     case invalidResponse(String)
@@ -12,6 +21,12 @@ public struct CensusCharacter: Sendable {
     public let id: String
     public let name: String?
     public let level: Int?
+    public let raw: CensusDocument
+}
+
+public struct CensusTournament: Sendable {
+    public let id: String
+    public let description: String?
     public let raw: CensusDocument
 }
 
@@ -61,7 +76,7 @@ public struct CensusClient: Sendable {
     }
 
     public func character(_ id: String, namespace: String) async throws -> CensusCharacter? {
-        let eq2 = namespace == "eq2"
+        let eq2 = namespace == CensusNamespaces.eq2
         let response: CensusDocument
         if eq2 {
             response = try await lookup(namespace, "character", id: id)
@@ -85,9 +100,12 @@ public struct CensusClient: Sendable {
         )
     }
 
-    public func tournament(_ id: String) async throws -> CensusDocument? {
-        let result = try await query("mtgo:v1", "tournament_calendar", filters: [("tournamentid", id), ("c:limit", "1")])
-        return try first(result, "tournament_calendar_list")
+    public func tournament(_ id: String) async throws -> CensusTournament? {
+        let result = try await query(CensusNamespaces.mtgo, "tournament_calendar", filters: [("tournamentid", id), ("c:limit", "1")])
+        guard let raw = try first(result, "tournament_calendar_list") else {
+            return nil
+        }
+        return CensusTournament(id: text(raw["tournamentid"]) ?? id, description: text(raw["description"]), raw: raw)
     }
 }
 
@@ -99,7 +117,7 @@ public struct EQ2Client: Sendable {
     }
 
     public func character(_ id: String) async throws -> CensusCharacter? {
-        try await census.character(id, namespace: "eq2")
+        try await census.character(id, namespace: CensusNamespaces.eq2)
     }
 }
 

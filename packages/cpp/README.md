@@ -13,3 +13,5 @@ cmake --build build/cpp-example
 
 Use `blackclaw::census_client` for runtime namespaces and collections and
 `blackclaw::eq2_client` for EverQuest II character lookups.
+`blackclaw::event_subscription` supplies a URL and subscribe frame to a
+PlanetSide 2 WebSocket and owns both strings while it is in scope.

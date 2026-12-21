@@ -1143,3 +1143,31 @@ components:
         errorMessage:
           type: string
       type: object
+x-blackclaw-namespaces:
+  eq2: eq2
+  ps2_pc: ps2:v2
+  ps2_playstation_us: ps2ps4us:v2
+  ps2_playstation_eu: ps2ps4eu:v2
+  dcuo: dcuo:v1
+  mtgo: mtgo:v1
+x-blackclaw-event-stream:
+  endpoint: wss://push.planetside2.com/streaming
+  environments:
+  - ps2
+  - ps2ps4us
+  - ps2ps4eu
+  query:
+    environment: Select the PlanetSide platform.
+    service-id: "Send the registered Census service ID with its s: prefix."
+  subscription:
+    service: event
+    action: subscribe
+    fields:
+    - worlds
+    - characters
+    - eventNames
+    - logicalAndCharactersWithWorlds
+  messages:
+    status: Connection and service status arrive as complete JSON objects.
+    event: A serviceMessage carries the product event under payload.
+    additionalProperties: true

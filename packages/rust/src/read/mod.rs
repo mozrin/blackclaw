@@ -1,5 +1,6 @@
 //! Read-only Census lookups backed by the generated operations.
 
+pub mod events;
 use std::collections::HashMap;
 use std::error::Error;
 use std::fmt;
@@ -7,6 +8,13 @@ use std::fmt;
 use serde_json::Value;
 
 use crate::apis::{configuration::Configuration, public_census_api};
+
+pub const EQ2: &str = "eq2";
+pub const PS2_PC: &str = "ps2:v2";
+pub const PS2_PLAYSTATION_US: &str = "ps2ps4us:v2";
+pub const PS2_PLAYSTATION_EU: &str = "ps2ps4eu:v2";
+pub const DCUO: &str = "dcuo:v1";
+pub const MTGO: &str = "mtgo:v1";
 
 pub type Document = HashMap<String, Value>;
 pub type Query<'a> = &'a [(&'a str, &'a str)];
@@ -31,6 +39,13 @@ pub struct Character {
     pub id: String,
     pub name: Option<String>,
     pub level: Option<u64>,
+    pub raw: Value,
+}
+
+#[derive(Debug)]
+pub struct Tournament {
+    pub id: String,
+    pub description: Option<String>,
     pub raw: Value,
 }
 
@@ -75,7 +90,7 @@ impl CensusClient {
     }
 
     pub async fn character(&self, namespace: &str, id: &str) -> Result<Option<Character>, Failure> {
-        let reply = if namespace == "eq2" {
+        let reply = if namespace == EQ2 {
             self.lookup(namespace, "character", id, &[]).await?
         } else {
             self.query(namespace, "character", &[("character_id", id), ("c:limit", "1")]).await?
@@ -98,9 +113,13 @@ impl CensusClient {
         }))
     }
 
-    pub async fn tournament(&self, id: &str) -> Result<Option<Value>, Failure> {
-        let reply = self.query("mtgo:v1", "tournament_calendar", &[("tournamentid", id), ("c:limit", "1")]).await?;
-        first(reply, "tournament_calendar_list")
+    pub async fn tournament(&self, id: &str) -> Result<Option<Tournament>, Failure> {
+        let reply = self.query(MTGO, "tournament_calendar", &[("tournamentid", id), ("c:limit", "1")]).await?;
+        Ok(first(reply, "tournament_calendar_list")?.map(|raw| Tournament {
+            id: identifier(&raw["tournamentid"]).unwrap_or_else(|| id.to_owned()),
+            description: raw["description"].as_str().map(str::to_owned),
+            raw,
+        }))
     }
 }
 
@@ -112,7 +131,7 @@ impl Eq2Client {
     }
 
     pub async fn character(&self, id: &str) -> Result<Option<Character>, Failure> {
-        self.0.character("eq2", id).await
+        self.0.character(EQ2, id).await
     }
 }
 
