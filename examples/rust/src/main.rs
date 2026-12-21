@@ -1,55 +1,29 @@
-use blackclaw_census::apis::{census_api, configuration::Configuration};
-use serde_json::Value;
-use std::{collections::HashMap, env, process::ExitCode, time::Duration};
+use blackclaw_census::{
+    apis::configuration::Configuration,
+    read::{CensusClient, Eq2Client},
+};
+use std::{env, error::Error};
 
 #[tokio::main(flavor = "current_thread")]
-async fn main() -> ExitCode {
-    let service_id = env::var("CENSUS_SERVICE_ID").unwrap_or_else(|_| "example".to_owned());
-    match tokio::time::timeout(Duration::from_secs(30), run(&service_id)).await {
-        Ok(Ok(())) => ExitCode::SUCCESS,
-        Ok(Err(message)) => {
-            eprintln!("{message}");
-            ExitCode::FAILURE
-        }
-        Err(_) => {
-            eprintln!("Census requests timed out.");
-            ExitCode::FAILURE
-        }
+async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
+    let service_id = env::var("CENSUS_SERVICE_ID").unwrap_or_else(|_| "example".into());
+    let mut configuration = Configuration::new();
+    if let Ok(base_url) = env::var("CENSUS_BASE_URL") {
+        configuration.base_path = base_url;
     }
-}
-
-async fn run(service_id: &str) -> Result<(), &'static str> {
-    let client = Configuration::new();
+    let census = CensusClient::new(&service_id, configuration.clone());
     let namespace = "ps2:v2";
-    let collection = "faction";
-    let filters = HashMap::from([("faction_id".to_owned(), "1".to_owned())]);
+    let inventory = census.discover(namespace).await?;
+    let collection = inventory["datatype_list"].as_array()
+        .and_then(|entries| entries.iter().find_map(|entry| entry["name"].as_str().filter(|name| *name == "faction")))
+        .ok_or("Census did not advertise the faction collection")?;
+    let document = census.query(namespace, collection, &[("faction_id", "1"), ("c:limit", "1")]).await?;
+    println!("{}", document[&format!("{collection}_list")][0]["name"]["en"]);
 
-    let inventory = census_api::list_collections(&client, service_id, namespace)
-        .await
-        .map_err(|_| "Census collection lookup failed.")?;
-    if !inventory.datatype_list.unwrap_or_default().iter().any(|entry| entry.name == collection) {
-        return Err("The faction collection is unavailable.");
+    let eq2 = Eq2Client::new(&service_id, configuration);
+    let id = env::var("CENSUS_CHARACTER_ID").unwrap_or_else(|_| "450971707027".into());
+    if let Some(character) = eq2.character(&id).await? {
+        println!("{} {} {:?} {}", character.id, character.name.as_deref().unwrap_or(""), character.level, character.raw["locationdata"]["world"]);
     }
-
-    let records = census_api::get_records(
-        &client, service_id, namespace, collection, Some(filters.clone()),
-        Some(1), None, Some("faction_id,name"), None, None,
-    )
-    .await
-    .map_err(|_| "Census record lookup failed.")?;
-    let rows = records.get("faction_list").and_then(Value::as_array)
-        .ok_or("The Census response has no faction list.")?;
-    if rows.len() != 1 || rows[0]["faction_id"].as_str() != Some("1") {
-        return Err("Census did not return the requested faction.");
-    }
-
-    let count = census_api::count_records(&client, service_id, namespace, collection, Some(filters))
-        .await
-        .map_err(|_| "Census count request failed.")?;
-    if count.count != Some(1) {
-        return Err("Census did not return the expected count.");
-    }
-
-    println!("{}", serde_json::to_string_pretty(&rows[0]).map_err(|_| "Could not print the faction.")?);
     Ok(())
 }

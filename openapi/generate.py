@@ -214,6 +214,9 @@ def main() -> None:
 
         for generator, title in GENERATORS.items():
             sdk = staging / generator
+            overlay = openapi / "sdk" / generator
+            if overlay.is_dir():
+                shutil.copytree(overlay, sdk, dirs_exist_ok=True)
             (sdk / "README.md").write_text(
                 f"# Blackclaw for {title}\n\n"
                 "Generated client for the public Daybreak Census API.\n\n"

@@ -31,11 +31,18 @@ type ApiCountCollectionRequest struct {
 	namespace string
 	collection string
 	query *map[string]string
+	queryPairs url.Values
 }
 
 // Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
 func (r ApiCountCollectionRequest) Query(query map[string]string) ApiCountCollectionRequest {
 	r.query = &query
+	return r
+}
+
+// QueryPairs adds query parameters, including repeated field filters.
+func (r ApiCountCollectionRequest) QueryPairs(query url.Values) ApiCountCollectionRequest {
+	r.queryPairs = query
 	return r
 }
 
@@ -98,6 +105,11 @@ func (a *PublicCensusAPIService) CountCollectionExecute(r ApiCountCollectionRequ
 	if r.query != nil {
 		for name, value := range *r.query {
 			localVarQueryParams.Set(name, value)
+		}
+	}
+	for name, values := range r.queryPairs {
+		for _, value := range values {
+			localVarQueryParams.Add(name, value)
 		}
 	}
 	// to determine the Content-Type header
@@ -283,11 +295,18 @@ type ApiLookupRecordRequest struct {
 	collection string
 	identifier string
 	query *map[string]string
+	queryPairs url.Values
 }
 
 // Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
 func (r ApiLookupRecordRequest) Query(query map[string]string) ApiLookupRecordRequest {
 	r.query = &query
+	return r
+}
+
+// QueryPairs adds query parameters, including repeated field filters.
+func (r ApiLookupRecordRequest) QueryPairs(query url.Values) ApiLookupRecordRequest {
+	r.queryPairs = query
 	return r
 }
 
@@ -358,6 +377,11 @@ func (a *PublicCensusAPIService) LookupRecordExecute(r ApiLookupRecordRequest) (
 			localVarQueryParams.Set(name, value)
 		}
 	}
+	for name, values := range r.queryPairs {
+		for _, value := range values {
+			localVarQueryParams.Add(name, value)
+		}
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -424,11 +448,18 @@ type ApiQueryCollectionRequest struct {
 	namespace string
 	collection string
 	query *map[string]string
+	queryPairs url.Values
 }
 
 // Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.
 func (r ApiQueryCollectionRequest) Query(query map[string]string) ApiQueryCollectionRequest {
 	r.query = &query
+	return r
+}
+
+// QueryPairs adds query parameters, including repeated field filters.
+func (r ApiQueryCollectionRequest) QueryPairs(query url.Values) ApiQueryCollectionRequest {
+	r.queryPairs = query
 	return r
 }
 
@@ -491,6 +522,11 @@ func (a *PublicCensusAPIService) QueryCollectionExecute(r ApiQueryCollectionRequ
 	if r.query != nil {
 		for name, value := range *r.query {
 			localVarQueryParams.Set(name, value)
+		}
+	}
+	for name, values := range r.queryPairs {
+		for _, value := range values {
+			localVarQueryParams.Add(name, value)
 		}
 	}
 	// to determine the Content-Type header

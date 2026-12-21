@@ -4,6 +4,13 @@
     "returned": 1,
     "upstream_extension": {"inventory_revision": 9007199254740999}
   },
+  "ps2_inventory": {
+    "datatype_list": [
+      {"name": "character", "indexes": [["character_id"]]},
+      {"name": "faction", "indexes": [["faction_id"]]}
+    ],
+    "returned": 2
+  },
   "collection": {
     "future.collection_list": [
       {

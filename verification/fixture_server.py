@@ -49,7 +49,10 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
             self.send_fixture("census_error")
             return
         if not record_path:
-            self.send_fixture("inventory")
+            if namespace in ("ps2:v2", "ps2ps4us:v2", "ps2ps4eu:v2"):
+                self.send_fixture("ps2_inventory")
+            else:
+                self.send_fixture("inventory")
             return
 
         collection, *identifiers = record_path
@@ -57,6 +60,10 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
             self.send_fixture("unsupported_count" if collection == "map" else "count")
             return
         if (namespace, collection) == ("future:v3", "future.collection"):
+            repeated = {"level": ["]10", "[50"]}
+            if parameters == repeated:
+                self.send_fixture("collection")
+                return
             if not identifiers and parameters != {
                 "name": ["A+B & C"],
                 "c:start": ["1"],

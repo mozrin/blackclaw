@@ -316,7 +316,7 @@ class CensusXMLApi:
         namespace: Annotated[str, Field(min_length=1, strict=True, description="Product and optional platform or version accepted by Daybreak Census.")],
         collection: Annotated[str, Field(min_length=1, strict=True, description="A collection name returned by listCollections for this namespace.")],
         identifier: Annotated[str, Field(min_length=1, strict=True, description="Opaque Census identifier. Some collections require an indexed filter instead.")],
-        query: Annotated[Optional[Dict[str, StrictStr]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
+        query: Annotated[Optional[Union[Dict[str, StrictStr], List[Tuple[StrictStr, StrictStr]]]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -398,7 +398,7 @@ class CensusXMLApi:
         namespace: Annotated[str, Field(min_length=1, strict=True, description="Product and optional platform or version accepted by Daybreak Census.")],
         collection: Annotated[str, Field(min_length=1, strict=True, description="A collection name returned by listCollections for this namespace.")],
         identifier: Annotated[str, Field(min_length=1, strict=True, description="Opaque Census identifier. Some collections require an indexed filter instead.")],
-        query: Annotated[Optional[Dict[str, StrictStr]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
+        query: Annotated[Optional[Union[Dict[str, StrictStr], List[Tuple[StrictStr, StrictStr]]]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -480,7 +480,7 @@ class CensusXMLApi:
         namespace: Annotated[str, Field(min_length=1, strict=True, description="Product and optional platform or version accepted by Daybreak Census.")],
         collection: Annotated[str, Field(min_length=1, strict=True, description="A collection name returned by listCollections for this namespace.")],
         identifier: Annotated[str, Field(min_length=1, strict=True, description="Opaque Census identifier. Some collections require an indexed filter instead.")],
-        query: Annotated[Optional[Dict[str, StrictStr]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
+        query: Annotated[Optional[Union[Dict[str, StrictStr], List[Tuple[StrictStr, StrictStr]]]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -590,7 +590,7 @@ class CensusXMLApi:
         # process the query parameters
         if query is not None:
 
-            _query_params.extend(query.items())
+            _query_params.extend(query.items() if isinstance(query, dict) else query)
 
         # process the header parameters
         # process the form parameters
@@ -635,7 +635,7 @@ class CensusXMLApi:
         namespace: Annotated[str, Field(min_length=1, strict=True, description="Product and optional platform or version accepted by Daybreak Census.")],
         collection: Annotated[str, Field(min_length=1, strict=True, description="A collection name returned by listCollections for this namespace.")],
         verb: StrictStr,
-        query: Annotated[Optional[Dict[str, StrictStr]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
+        query: Annotated[Optional[Union[Dict[str, StrictStr], List[Tuple[StrictStr, StrictStr]]]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -717,7 +717,7 @@ class CensusXMLApi:
         namespace: Annotated[str, Field(min_length=1, strict=True, description="Product and optional platform or version accepted by Daybreak Census.")],
         collection: Annotated[str, Field(min_length=1, strict=True, description="A collection name returned by listCollections for this namespace.")],
         verb: StrictStr,
-        query: Annotated[Optional[Dict[str, StrictStr]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
+        query: Annotated[Optional[Union[Dict[str, StrictStr], List[Tuple[StrictStr, StrictStr]]]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -799,7 +799,7 @@ class CensusXMLApi:
         namespace: Annotated[str, Field(min_length=1, strict=True, description="Product and optional platform or version accepted by Daybreak Census.")],
         collection: Annotated[str, Field(min_length=1, strict=True, description="A collection name returned by listCollections for this namespace.")],
         verb: StrictStr,
-        query: Annotated[Optional[Dict[str, StrictStr]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
+        query: Annotated[Optional[Union[Dict[str, StrictStr], List[Tuple[StrictStr, StrictStr]]]], Field(description="Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level=]10&level=[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation. ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -909,7 +909,7 @@ class CensusXMLApi:
         # process the query parameters
         if query is not None:
 
-            _query_params.extend(query.items())
+            _query_params.extend(query.items() if isinstance(query, dict) else query)
 
         # process the header parameters
         # process the form parameters

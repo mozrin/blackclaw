@@ -6,6 +6,7 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:json_bigint/json_bigint.dart';
 import 'package:dio/dio.dart';
 
 
@@ -36,7 +37,7 @@ class PublicCensusApi {
     required String serviceId,
     required String namespace,
     required String collection,
-    Map<String, String>? query,
+    Map<String, Object?>? query,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -47,6 +48,7 @@ class PublicCensusApi {
     final _path = r'/s:{serviceId}/json/count/{namespace}/{collection}/'.replaceAll('{' r'serviceId' '}', Uri.encodeComponent(serviceId)).replaceAll('{' r'namespace' '}', Uri.encodeComponent(namespace)).replaceAll('{' r'collection' '}', Uri.encodeComponent(collection));
     final _options = Options(
       method: r'GET',
+      responseType: ResponseType.plain,
       headers: <String, dynamic>{
         ...?headers,
       },
@@ -74,7 +76,7 @@ class PublicCensusApi {
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -126,6 +128,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
     final _path = r'/s:{serviceId}/json/get/{namespace}/'.replaceAll('{' r'serviceId' '}', Uri.encodeComponent(serviceId)).replaceAll('{' r'namespace' '}', Uri.encodeComponent(namespace));
     final _options = Options(
       method: r'GET',
+      responseType: ResponseType.plain,
       headers: <String, dynamic>{
         ...?headers,
       },
@@ -148,7 +151,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -195,7 +198,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
     required String namespace,
     required String collection,
     required String identifier,
-    Map<String, String>? query,
+    Map<String, Object?>? query,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -206,6 +209,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
     final _path = r'/s:{serviceId}/json/get/{namespace}/{collection}/{identifier}'.replaceAll('{' r'serviceId' '}', Uri.encodeComponent(serviceId)).replaceAll('{' r'namespace' '}', Uri.encodeComponent(namespace)).replaceAll('{' r'collection' '}', Uri.encodeComponent(collection)).replaceAll('{' r'identifier' '}', Uri.encodeComponent(identifier));
     final _options = Options(
       method: r'GET',
+      responseType: ResponseType.plain,
       headers: <String, dynamic>{
         ...?headers,
       },
@@ -233,7 +237,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -278,7 +282,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
     required String serviceId,
     required String namespace,
     required String collection,
-    Map<String, String>? query,
+    Map<String, Object?>? query,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -289,6 +293,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
     final _path = r'/s:{serviceId}/json/get/{namespace}/{collection}/'.replaceAll('{' r'serviceId' '}', Uri.encodeComponent(serviceId)).replaceAll('{' r'namespace' '}', Uri.encodeComponent(namespace)).replaceAll('{' r'collection' '}', Uri.encodeComponent(collection));
     final _options = Options(
       method: r'GET',
+      responseType: ResponseType.plain,
       headers: <String, dynamic>{
         ...?headers,
       },
@@ -316,7 +321,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Ma
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(rawData as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(

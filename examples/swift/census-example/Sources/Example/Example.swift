@@ -1,45 +1,38 @@
 import BlackclawCensus
 import Foundation
 
-enum ExampleError: Error {
-    case missingCollection, unexpectedFaction, unexpectedCount
-}
-
 @main
 struct Example {
-    static func main() async {
-        let serviceID = ProcessInfo.processInfo.environment["CENSUS_SERVICE_ID"] ?? "example"
-        let collection = "faction"
-        let filters = ["faction_id": "1"]
+    static func main() async throws {
+        let env = ProcessInfo.processInfo.environment
+        let serviceID = env["CENSUS_SERVICE_ID"] ?? "example"
+        let configuration = BlackclawCensusAPIConfiguration(
+            basePath: env["CENSUS_BASE_URL"] ?? "https://census.daybreakgames.com"
+        )
+        let census = CensusClient(serviceID: serviceID, configuration: configuration)
+        let namespace = "ps2:v2"
+        let inventory = try await census.discover(namespace)
+        guard case .array(let entries) = inventory["datatype_list"],
+              let collection = entries.compactMap({ entry -> String? in
+                  guard case .dictionary(let fields) = entry, case .string(let name) = fields["name"] else {
+                      return nil
+                  }
+                  return name
+              }).first(where: { $0 == "faction" }) else {
+            throw CensusReadError.invalidResponse("Faction collection unavailable")
+        }
+        let reply = try await census.query(namespace, collection, filters: [("faction_id", "1"), ("c:limit", "1")])
+        if case .array(let rows) = reply[collection + "_list"],
+           case .dictionary(let record) = rows.first,
+           case .dictionary(let names) = record["name"],
+           case .string(let name) = names["en"] {
+            print(name)
+        }
 
-        do {
-            let inventory = try await CensusAPI.listCollections(serviceId: serviceID, namespace: .ps2V2)
-            guard inventory.datatypeList?.contains(where: { $0.name == collection }) == true else {
-                throw ExampleError.missingCollection
-            }
-
-            let records = try await CensusAPI.getRecords(
-                serviceId: serviceID, namespace: .ps2V2, collection: collection,
-                filters: filters, cLimit: 1, cShow: "faction_id,name"
-            )
-            guard case let .array(rows)? = records["faction_list"],
-                  rows.count == 1,
-                  case let .dictionary(faction) = rows[0],
-                  faction["faction_id"] == .string("1") else {
-                throw ExampleError.unexpectedFaction
-            }
-
-            let count = try await CensusAPI.countRecords(
-                serviceId: serviceID, namespace: .ps2V2, collection: collection, filters: filters
-            )
-            guard count.count == 1 else { throw ExampleError.unexpectedCount }
-
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            print(String(decoding: try encoder.encode(faction), as: UTF8.self))
-        } catch {
-            FileHandle.standardError.write(Data("Census example failed (\(type(of: error))).\n".utf8))
-            exit(1)
+        let eq2 = EQ2Client(serviceID: serviceID, configuration: configuration)
+        let character = try await eq2.character(env["CENSUS_CHARACTER_ID"] ?? "450971707027")
+        if let character {
+            print(character.id, character.name ?? "", character.level.map(String.init) ?? "", character.raw["locationdata"] ?? .null)
         }
     }
 }

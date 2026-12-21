@@ -19,7 +19,7 @@ open class PublicCensusAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: [String: JSONValue]
      */
-    open class func countCollection(serviceId: String, namespace: String, collection: String, query: [String: String]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
+    open class func countCollection(serviceId: String, namespace: String, collection: String, query: [(key: String, value: String)]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
         return try await countCollectionWithRequestBuilder(serviceId: serviceId, namespace: namespace, collection: collection, query: query, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -33,7 +33,7 @@ open class PublicCensusAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<[String: JSONValue]>
      */
-    open class func countCollectionWithRequestBuilder(serviceId: String, namespace: String, collection: String, query: [String: String]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
+    open class func countCollectionWithRequestBuilder(serviceId: String, namespace: String, collection: String, query: [(key: String, value: String)]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
         var localVariablePath = "/s:{serviceId}/json/count/{namespace}/{collection}/"
         let serviceIdPreEscape = "\(APIHelper.mapValueToPathItem(serviceId))"
         let serviceIdPostEscape = serviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -49,7 +49,7 @@ open class PublicCensusAPI {
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         if let query {
-            localVariableUrlComponents?.queryItems = query.sorted { $0.key < $1.key }
+            localVariableUrlComponents?.queryItems = query
                 .map { URLQueryItem(name: $0.key, value: $0.value) }
         }
         if let encodedQuery = localVariableUrlComponents?.percentEncodedQuery {
@@ -122,7 +122,7 @@ open class PublicCensusAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: [String: JSONValue]
      */
-    open class func lookupRecord(serviceId: String, namespace: String, collection: String, identifier: String, query: [String: String]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
+    open class func lookupRecord(serviceId: String, namespace: String, collection: String, identifier: String, query: [(key: String, value: String)]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
         return try await lookupRecordWithRequestBuilder(serviceId: serviceId, namespace: namespace, collection: collection, identifier: identifier, query: query, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -137,7 +137,7 @@ open class PublicCensusAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<[String: JSONValue]>
      */
-    open class func lookupRecordWithRequestBuilder(serviceId: String, namespace: String, collection: String, identifier: String, query: [String: String]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
+    open class func lookupRecordWithRequestBuilder(serviceId: String, namespace: String, collection: String, identifier: String, query: [(key: String, value: String)]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
         var localVariablePath = "/s:{serviceId}/json/get/{namespace}/{collection}/{identifier}"
         let serviceIdPreEscape = "\(APIHelper.mapValueToPathItem(serviceId))"
         let serviceIdPostEscape = serviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -156,7 +156,7 @@ open class PublicCensusAPI {
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         if let query {
-            localVariableUrlComponents?.queryItems = query.sorted { $0.key < $1.key }
+            localVariableUrlComponents?.queryItems = query
                 .map { URLQueryItem(name: $0.key, value: $0.value) }
         }
         if let encodedQuery = localVariableUrlComponents?.percentEncodedQuery {
@@ -184,7 +184,7 @@ open class PublicCensusAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: [String: JSONValue]
      */
-    open class func queryCollection(serviceId: String, namespace: String, collection: String, query: [String: String]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
+    open class func queryCollection(serviceId: String, namespace: String, collection: String, query: [(key: String, value: String)]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
         return try await queryCollectionWithRequestBuilder(serviceId: serviceId, namespace: namespace, collection: collection, query: query, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -198,7 +198,7 @@ open class PublicCensusAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<[String: JSONValue]>
      */
-    open class func queryCollectionWithRequestBuilder(serviceId: String, namespace: String, collection: String, query: [String: String]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
+    open class func queryCollectionWithRequestBuilder(serviceId: String, namespace: String, collection: String, query: [(key: String, value: String)]? = nil, apiConfiguration: BlackclawCensusAPIConfiguration = BlackclawCensusAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
         var localVariablePath = "/s:{serviceId}/json/get/{namespace}/{collection}/"
         let serviceIdPreEscape = "\(APIHelper.mapValueToPathItem(serviceId))"
         let serviceIdPostEscape = serviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -214,7 +214,7 @@ open class PublicCensusAPI {
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         if let query {
-            localVariableUrlComponents?.queryItems = query.sorted { $0.key < $1.key }
+            localVariableUrlComponents?.queryItems = query
                 .map { URLQueryItem(name: $0.key, value: $0.value) }
         }
         if let encodedQuery = localVariableUrlComponents?.percentEncodedQuery {

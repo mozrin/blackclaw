@@ -69,7 +69,7 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun countCollection(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>? = null) : com.google.gson.JsonObject {
+    fun countCollection(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>? = null) : com.google.gson.JsonObject {
         val localVarResponse = countCollectionWithHttpInfo(serviceId = serviceId, namespace = namespace, collection = collection, query = query)
 
         return when (localVarResponse.responseType) {
@@ -101,7 +101,7 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun countCollectionWithHttpInfo(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>?) : ApiResponse<com.google.gson.JsonObject?> {
+    fun countCollectionWithHttpInfo(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>?) : ApiResponse<com.google.gson.JsonObject?> {
         val localVariableConfig = countCollectionRequestConfig(serviceId = serviceId, namespace = namespace, collection = collection, query = query)
 
         return request<Unit, com.google.gson.JsonObject>(
@@ -118,12 +118,12 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * @param query Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.  (optional)
      * @return RequestConfig
      */
-    fun countCollectionRequestConfig(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>?) : RequestConfig<Unit> {
+    fun countCollectionRequestConfig(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (query != null) {
-                    query.forEach { (name, value) -> put(name, listOf(value)) }
+                    putAll(query)
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -233,7 +233,7 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun lookupRecord(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, identifier: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>? = null) : com.google.gson.JsonObject {
+    fun lookupRecord(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, identifier: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>? = null) : com.google.gson.JsonObject {
         val localVarResponse = lookupRecordWithHttpInfo(serviceId = serviceId, namespace = namespace, collection = collection, identifier = identifier, query = query)
 
         return when (localVarResponse.responseType) {
@@ -266,7 +266,7 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun lookupRecordWithHttpInfo(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, identifier: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>?) : ApiResponse<com.google.gson.JsonObject?> {
+    fun lookupRecordWithHttpInfo(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, identifier: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>?) : ApiResponse<com.google.gson.JsonObject?> {
         val localVariableConfig = lookupRecordRequestConfig(serviceId = serviceId, namespace = namespace, collection = collection, identifier = identifier, query = query)
 
         return request<Unit, com.google.gson.JsonObject>(
@@ -284,12 +284,12 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * @param query Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.  (optional)
      * @return RequestConfig
      */
-    fun lookupRecordRequestConfig(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, identifier: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>?) : RequestConfig<Unit> {
+    fun lookupRecordRequestConfig(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, identifier: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (query != null) {
-                    query.forEach { (name, value) -> put(name, listOf(value)) }
+                    putAll(query)
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -322,7 +322,7 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun queryCollection(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>? = null) : com.google.gson.JsonObject {
+    fun queryCollection(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>? = null) : com.google.gson.JsonObject {
         val localVarResponse = queryCollectionWithHttpInfo(serviceId = serviceId, namespace = namespace, collection = collection, query = query)
 
         return when (localVarResponse.responseType) {
@@ -354,7 +354,7 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun queryCollectionWithHttpInfo(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>?) : ApiResponse<com.google.gson.JsonObject?> {
+    fun queryCollectionWithHttpInfo(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>?) : ApiResponse<com.google.gson.JsonObject?> {
         val localVariableConfig = queryCollectionRequestConfig(serviceId = serviceId, namespace = namespace, collection = collection, query = query)
 
         return request<Unit, com.google.gson.JsonObject>(
@@ -371,12 +371,12 @@ open class PublicCensusApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * @param query Send each entry as a separate query parameter. Use collection field names for filters and Census command names such as c:start, c:limit, c:show, c:hide, c:sort, c:lang, c:join, c:resolve or c:tree for commands. Support varies by collection. Leave projections out to receive the record Census normally returns. Some filters use repeated keys, such as level&#x3D;]10&amp;level&#x3D;[50. This exploded map describes the single value form. Clients that accept ordered pairs can send repeated keys verbatim on the same operation.  (optional)
      * @return RequestConfig
      */
-    fun queryCollectionRequestConfig(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.String>?) : RequestConfig<Unit> {
+    fun queryCollectionRequestConfig(serviceId: kotlin.String, namespace: kotlin.String, collection: kotlin.String, query: kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>>?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (query != null) {
-                    query.forEach { (name, value) -> put(name, listOf(value)) }
+                    putAll(query)
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()

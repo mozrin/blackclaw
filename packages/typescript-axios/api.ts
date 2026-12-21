@@ -1015,7 +1015,7 @@ export const PublicCensusApiAxiosParamCreator = function (configuration?: Config
                 method: 'GET',
                 responseType: 'text' as const,
                 transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
-                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    ? parse(data, undefined, value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value))
                     : data],
                 ...baseOptions,
                 ...options,
@@ -1067,7 +1067,7 @@ export const PublicCensusApiAxiosParamCreator = function (configuration?: Config
                 method: 'GET',
                 responseType: 'text' as const,
                 transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
-                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    ? parse(data, undefined, value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value))
                     : data],
                 ...baseOptions,
                 ...options,
@@ -1122,7 +1122,7 @@ export const PublicCensusApiAxiosParamCreator = function (configuration?: Config
                 method: 'GET',
                 responseType: 'text' as const,
                 transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
-                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    ? parse(data, undefined, value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value))
                     : data],
                 ...baseOptions,
                 ...options,
@@ -1179,7 +1179,7 @@ export const PublicCensusApiAxiosParamCreator = function (configuration?: Config
                 method: 'GET',
                 responseType: 'text' as const,
                 transformResponse: [(data: unknown) => typeof data === 'string' && data.length > 0
-                    ? parse(data, undefined, { numberParser: value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value) })
+                    ? parse(data, undefined, value => isSafeNumber(value) ? Number(value) : new LosslessNumber(value))
                     : data],
                 ...baseOptions,
                 ...options,

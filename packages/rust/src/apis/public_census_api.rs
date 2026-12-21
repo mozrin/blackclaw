@@ -48,7 +48,7 @@ pub enum QueryCollectionError {
 }
 
 
-pub async fn count_collection(configuration: &configuration::Configuration, service_id: &str, namespace: &str, collection: &str, query: Option<std::collections::HashMap<String, String>>) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<CountCollectionError>> {
+pub async fn count_collection(configuration: &configuration::Configuration, service_id: &str, namespace: &str, collection: &str, query: Option<&[(&str, &str)]>) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<CountCollectionError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_service_id = service_id;
     let p_path_namespace = namespace;
@@ -127,7 +127,7 @@ pub async fn discover_collections(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn lookup_record(configuration: &configuration::Configuration, service_id: &str, namespace: &str, collection: &str, identifier: &str, query: Option<std::collections::HashMap<String, String>>) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<LookupRecordError>> {
+pub async fn lookup_record(configuration: &configuration::Configuration, service_id: &str, namespace: &str, collection: &str, identifier: &str, query: Option<&[(&str, &str)]>) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<LookupRecordError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_service_id = service_id;
     let p_path_namespace = namespace;
@@ -170,7 +170,7 @@ pub async fn lookup_record(configuration: &configuration::Configuration, service
     }
 }
 
-pub async fn query_collection(configuration: &configuration::Configuration, service_id: &str, namespace: &str, collection: &str, query: Option<std::collections::HashMap<String, String>>) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<QueryCollectionError>> {
+pub async fn query_collection(configuration: &configuration::Configuration, service_id: &str, namespace: &str, collection: &str, query: Option<&[(&str, &str)]>) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<QueryCollectionError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_service_id = service_id;
     let p_path_namespace = namespace;
