@@ -269,6 +269,15 @@ static func _exercise(browser: Control) -> String:
 		browser.get_node("%Back").pressed.emit()
 		if not bar.visible or credits.visible:
 			return "credits Back returns to game " + expected
+		await tree.process_frame
+		if not copyright.has_focus():
+			return "credits Back restores footer focus " + expected
+		var footer_font := copyright.get_theme_font("font") as FontVariation
+		var footer_focus := copyright.get_theme_stylebox("focus") as StyleBoxFlat
+		if copyright.underline != LinkButton.UNDERLINE_MODE_NEVER or footer_font == null or footer_focus == null:
+			return "copyright has a separate focus outline without an underline"
+		if footer_font.spacing_top != 0 or footer_font.spacing_bottom != 0 or footer_focus.expand_margin_bottom <= 0:
+			return "copyright focus outline has clearance from the text"
 		if browser.is_layout_rtl() != (expected == "ar"):
 			return "locale direction " + expected
 	languages.pressed.emit()
