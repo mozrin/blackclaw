@@ -7,7 +7,10 @@ reference app for the public [GDScript SDK](../packages/gdscript/).
 
 [Phone layout](screenshots/phone.jpeg) · [Tablet layout](screenshots/tablet.jpeg) ·
 [Desktop layout](screenshots/desktop.jpeg) · [Phone results](screenshots/phone-record.jpeg) ·
-[Collection help](screenshots/phone-collection.jpeg) · [Arabic layout](screenshots/phone-arabic.jpeg)
+[Collection help](screenshots/phone-collection.jpeg) ·
+[EverQuest II game bar](screenshots/phone-game.jpeg) ·
+[Arabic game bar](screenshots/phone-game-arabic.jpeg) ·
+[Credits](screenshots/phone-credits.jpeg)
 
 ## Run from source
 
@@ -26,7 +29,8 @@ in the ignored `app/addons/` directory. Run it again after any SDK changes.
 Each time you launch without a saved ID, enter your own ID or confirm
 **OK, continue without an ID**. Daybreak may throttle or block requests
 without an ID. **Get a service ID in a new tab** opens Daybreak's registration form. Then
-return to Blackclaw and enter the ID with or without the `s:` prefix.
+return to Blackclaw and enter the ID with or without the `s:` prefix. The field
+shows the ID and converts it to lowercase as you type or paste.
 [Daybreak's service ID registration](https://census.daybreakgames.com/#devSignup)
 
 Choose **Remember on this device** to save it in a first-party cookie on
@@ -37,9 +41,11 @@ PlanetSide live events require a personal service ID.
 
 ## Find and inspect data
 
-1. Select a game. Enter a record ID or choose **Try an example record**.
-   Pick a game or platform from **Game data source**. Choose **Other** to enter
-   a Census namespace. The **Collection** picker loads the available names
+1. Select a game from Home. The game artwork folds into a slim, sticky bar under
+   the Blackclaw title. PlanetSide 2 shows separate PC, US PlayStation and EU
+   PlayStation choices. Choose **Other Census data source** to enter an exact
+   public namespace. Enter a record ID or use **Try an example record**. The
+   **Collection** picker loads the available names
    from Census. Related collections sit under expandable families. Choose
    **Other** there to enter an exact collection name.
 2. Use **What to retrieve** for collection queries, ID lookups, counts,
@@ -56,8 +62,10 @@ PlanetSide live events require a personal service ID.
    `/files/ps2/images/static/5391.png`. For PlanetSide events, enter a
    character or world ID and event names. **Stop stream** closes the subscription.
 
-The globe menu offers all 20 core interface languages. English is the fallback
-and Arabic uses right-to-left layout. The collection picker translates common
+The globe menu offers all 20 core interface languages plus experimental
+Klingon, Golic Vulcan, Quenya, and Sindarin. Longer technical copy in the
+experimental languages may fall back to English. Arabic uses right-to-left
+layout. The collection picker translates common
 labels, and its info buttons explain them and show the exact Census name.
 A translated label still searches the same collection. Census sometimes
 supplies translations of record values. The documented `c:lang` option can
@@ -70,7 +78,13 @@ results during resizing and rotation.
 
 Drag from a field or button to scroll with a finger or mouse. Only a quick
 tap or click activates a control on release. Holding or dragging leaves the
-control inactive. The title bar and version footer stay visible.
+control inactive. The title bar, selected game bar, and version footer stay
+visible as you scroll.
+
+Tap **© 2026 Mozrin** in the footer to open the credits page. It lists sources
+for the Census, game artwork, constructed languages, Godot, and the bundled
+fonts. It follows the selected UI language. The Back arrow restores the
+previous screen.
 
 Blackclaw is an independent community app. See the
 [artwork credits](browser/game_gallery/README.md) and

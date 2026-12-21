@@ -582,3 +582,66 @@ msgstr "OK, magpatuloy nang walang ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Ang mga live na kaganapan sa PlanetSide ay nangangailangan ng isang personal na ID ng serbisyo. Idagdag ang sa iyo sa Advanced na mga opsyon."
+
+msgid "CREDITS_TITLE"
+msgstr "Mga kredito"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin at Blackclaw na mga kontribyutor. Isang independiyenteng browser ng komunidad para sa Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Data ng laro at mga screenshot"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Nagbibigay ang Daybreak Game Company ng data ng Census at ang opisyal na EverQuest II at PlanetSide 2 na mga screenshot. Pinagkakatiwalaan ng DC Universe Online ang DC Comics at Warner Bros. Games. Pagmamay-ari ng Wizards of the Coast ang mga trademark ng Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Mga Ilustrasyon"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Gumagamit ang mga tile ng DC Universe Online at Magic Online ng orihinal, mga guhit na binuo ng AI para sa Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Mga mapagkukunan at termino ng likhang sining"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Mga binuong wika"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon ni Marc Okrand, na may mga sanggunian mula sa Klingon Language Institute. Modernong Golic Vulcan ni Mark R. Gardner at ng Vulcan Language Institute. Quenya at Sindarin ni J. R. R. Tolkien, na may mga Neo-Elvish na sanggunian mula kay Paul Strack at Eldamo. Ang mga bersyon ng Blackclaw ay eksperimental, na may magagamit na Ingles para sa teknikal na kopya."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Engine at mga font"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Binuo gamit ang Godot Engine at mga font mula sa Noto Project Authors. Ang mga font ng Noto ay ipinamamahagi sa ilalim ng Lisensya ng SIL Open Font."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Mga abiso ng third-party na Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Mga lisensya ng font ng Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Piliin ang iyong platform"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Ilagay ang eksaktong namespace ng Census para sa data na gusto mong i-browse."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Buksan ang data source"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Iba pang mapagkukunan ng data ng Census"

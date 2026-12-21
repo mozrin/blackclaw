@@ -582,3 +582,66 @@ msgstr "Được rồi, tiếp tục mà không cần ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Các sự kiện trực tiếp của PlanetSide yêu cầu ID dịch vụ cá nhân. Thêm của bạn trong Tùy chọn nâng cao."
+
+msgid "CREDITS_TITLE"
+msgstr "Tín dụng"
+
+msgid "CREDITS_PROJECT"
+msgstr "Vuốt đen"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 cộng tác viên Mozrin và Blackclaw. Một trình duyệt cộng đồng độc lập cho Điều tra dân số lúc bình minh."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Dữ liệu trò chơi và ảnh chụp màn hình"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Công ty trò chơi Daybreak cung cấp dữ liệu Điều tra dân số và ảnh chụp màn hình chính thức của EverQuest II và PlanetSide 2. DC Universe Online ghi nhận DC Comics và Warner Bros. Games. Wizards of the Coast sở hữu nhãn hiệu Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Minh họa"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Các ô DC Universe Online và Magic Online sử dụng các hình minh họa gốc do AI tạo ra cho Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Nguồn và điều khoản tác phẩm nghệ thuật"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Ngôn ngữ được xây dựng"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Tiếng Klingon của Marc Okrand, với tài liệu tham khảo từ Viện Ngôn ngữ Klingon. Vulcan Golic hiện đại của Mark R. Gardner và Viện Ngôn ngữ Vulcan. Quenya và Sindarin của J. R. R. Tolkien, với sự tham khảo của Neo-Elvish từ Paul Strack và Eldamo. Các phiên bản của Blackclaw là phiên bản thử nghiệm, có sẵn tiếng Anh cho bản sao kỹ thuật."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Công cụ và phông chữ"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Được xây dựng bằng Godot Engine và phông chữ từ Tác giả dự án Noto. Phông chữ Noto được phân phối theo Giấy phép Phông chữ Mở SIL."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Thông báo của bên thứ ba Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Giấy phép phông chữ Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Chọn nền tảng của bạn"
+
+msgid "PLATFORM_PC"
+msgstr "máy tính"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation Hoa Kỳ"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Nhập không gian tên Điều tra dân số chính xác cho dữ liệu bạn muốn duyệt."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Nguồn dữ liệu mở"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Nguồn dữ liệu điều tra dân số khác"

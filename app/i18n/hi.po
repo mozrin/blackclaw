@@ -582,3 +582,66 @@ msgstr "ठीक है, बिना आईडी के जारी रख�
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "प्लैनेटसाइड लाइव इवेंट के लिए एक व्यक्तिगत सेवा आईडी की आवश्यकता होती है। उन्नत विकल्पों में अपना जोड़ें."
+
+msgid "CREDITS_TITLE"
+msgstr "श्रेय"
+
+msgid "CREDITS_PROJECT"
+msgstr "काला पंजा"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 मोज़्रिन और ब्लैकक्ला योगदानकर्ता। डेब्रेक सेंसस के लिए एक स्वतंत्र समुदाय ब्राउज़र।"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "गेम डेटा और स्क्रीनशॉट"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "डेब्रेक गेम कंपनी जनगणना डेटा और आधिकारिक एवरक्वेस्ट II और प्लैनेटसाइड 2 स्क्रीनशॉट प्रदान करती है। डीसी यूनिवर्स ऑनलाइन इसका श्रेय डीसी कॉमिक्स और वार्नर ब्रदर्स गेम्स को देता है। विजार्ड्स ऑफ द कोस्ट के पास मैजिक ऑनलाइन ट्रेडमार्क है।"
+
+msgid "CREDITS_ART"
+msgstr "दृष्टांत"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "डीसी यूनिवर्स ऑनलाइन और मैजिक ऑनलाइन टाइल्स ब्लैकक्लॉ के लिए मूल, एआई-जनरेटेड चित्रों का उपयोग करते हैं।"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "कलाकृति के स्रोत और शर्तें"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "निर्मित भाषाएँ"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "मार्क ओक्रांड द्वारा क्लिंगन, क्लिंगन भाषा संस्थान के संदर्भों के साथ। मार्क आर गार्डनर और वल्कन भाषा संस्थान द्वारा आधुनिक गोलिक वल्कन। जे.आर.आर. टॉल्किन द्वारा क्वेन्या और सिंधारिन, पॉल स्ट्रैक और एल्डामो के नियो-एलविश संदर्भों के साथ। ब्लैकक्लॉ के संस्करण प्रायोगिक हैं, तकनीकी प्रतिलिपि के लिए अंग्रेजी उपलब्ध है।"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "इंजन और फ़ॉन्ट"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "नोटो प्रोजेक्ट लेखकों के गोडोट इंजन और फोंट के साथ निर्मित। नोटो फ़ॉन्ट एसआईएल ओपन फ़ॉन्ट लाइसेंस के तहत वितरित किए जाते हैं।"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "गोडोट तृतीय-पक्ष नोटिस"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "नोटो फ़ॉन्ट लाइसेंस"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "अपना मंच चुनें"
+
+msgid "PLATFORM_PC"
+msgstr "पीसी"
+
+msgid "PLATFORM_US"
+msgstr "प्लेस्टेशन यू.एस"
+
+msgid "PLATFORM_EU"
+msgstr "प्लेस्टेशन ईयू"
+
+msgid "NAMESPACE_INTRO"
+msgstr "जिस डेटा को आप ब्राउज़ करना चाहते हैं उसके लिए सटीक जनगणना नामस्थान दर्ज करें।"
+
+msgid "OPEN_NAMESPACE"
+msgstr "डेटा स्रोत खोलें"
+
+msgid "OTHER_NAMESPACE"
+msgstr "अन्य जनगणना डेटा स्रोत"

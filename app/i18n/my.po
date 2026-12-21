@@ -582,3 +582,66 @@ msgstr "အိုကေ၊ ID မပါဘဲ ဆက်လုပ်ပါ။"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "PlanetSide တိုက်ရိုက်ထုတ်လွှင့်မှုဖြစ်ရပ်များသည် ကိုယ်ရေးကိုယ်တာဝန်ဆောင်မှု ID လိုအပ်ပါသည်။ အဆင့်မြင့်ရွေးချယ်မှုများတွင် သင့်အားထည့်ပါ။"
+
+msgid "CREDITS_TITLE"
+msgstr "ခရက်ဒစ်"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin နှင့် Blackclaw ပံ့ပိုးကူညီသူများ။ Daybreak သန်းခေါင်စာရင်းအတွက် သီးခြားကွန်မြူနတီဘရောက်ဆာ။"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "ဂိမ်းဒေတာနှင့် ဖန်သားပြင်ဓာတ်ပုံများ"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game ကုမ္ပဏီသည် သန်းခေါင်စာရင်းဒေတာနှင့် တရားဝင် EverQuest II နှင့် PlanetSide 2 ဖန်သားပြင်ဓာတ်ပုံများကို ပံ့ပိုးပေးပါသည်။ DC Universe Online သည် DC Comics နှင့် Warner Bros. Games ကို credit ပေးပါသည်။ Wizards of the Coast သည် Magic Online အမှတ်တံဆိပ်များကို ပိုင်ဆိုင်သည်။"
+
+msgid "CREDITS_ART"
+msgstr "သရုပ်ဖော်ပုံများ"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "DC Universe Online နှင့် Magic Online tiles များသည် Blackclaw အတွက် မူရင်း AI ဖြင့် ဖန်တီးထားသော ပုံများကို အသုံးပြုထားသည်။"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "အနုပညာလက်ရာအရင်းအမြစ်များနှင့် အသုံးအနှုန်းများ"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "တည်ဆောက်ထားသော ဘာသာစကားများ"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon ဘာသာစကားအင်စတီကျုမှ အကိုးအကားများဖြင့် Marc Okrand မှ Klingon Mark R. Gardner နှင့် Vulcan Language Institute မှ ခေတ်မီ Golic Vulcan Paul Strack နှင့် Eldamo တို့မှ Neo-Elvish ရည်ညွှန်းချက်များဖြင့် J.R.R. Tolkien မှ Quenya နှင့် Sindarin Blackclaw ၏ ဗားရှင်းများသည် စမ်းသပ်ဆဲဖြစ်ပြီး အင်္ဂလိပ်နည်းပညာ ကော်ပီအတွက် ရရှိနိုင်ပါသည်။"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "အင်ဂျင်နှင့်ဖောင့်များ"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Godot Engine နှင့် Noto Project Authors တို့မှ ဖောင့်များဖြင့် တည်ဆောက်ထားသည်။ Noto ဖောင့်များကို SIL Open Font License အောက်တွင် ဖြန့်ဝေထားသည်။"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot ပြင်ပအဖွဲ့အစည်းသတိပေးချက်များ"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Noto ဖောင့်လိုင်စင်များ"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "သင်၏ပလက်ဖောင်းကိုရွေးချယ်ပါ။"
+
+msgid "PLATFORM_PC"
+msgstr "ပီစီ"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation အီးယူ"
+
+msgid "NAMESPACE_INTRO"
+msgstr "သင်ရှာဖွေလိုသောဒေတာအတွက် အတိအကျ သန်းခေါင်စာရင်းအမည်နေရာကို ထည့်သွင်းပါ။"
+
+msgid "OPEN_NAMESPACE"
+msgstr "ဒေတာအရင်းအမြစ်ကိုဖွင့်ပါ။"
+
+msgid "OTHER_NAMESPACE"
+msgstr "အခြားသန်းခေါင်စာရင်းအချက်အလက်အရင်းအမြစ်"

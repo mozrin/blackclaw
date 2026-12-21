@@ -582,3 +582,66 @@ msgstr "حسنًا، تابع بدون معرف"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "تتطلب أحداث PlanetSide المباشرة معرف خدمة شخصي. أضف لك في الخيارات المتقدمة."
+
+msgid "CREDITS_TITLE"
+msgstr "الاعتمادات"
+
+msgid "CREDITS_PROJECT"
+msgstr "المخلب الأسود"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 مساهمون موزرين وبلاكلو. متصفح مجتمعي مستقل لـ Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "بيانات اللعبة ولقطات الشاشة"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "توفر شركة Daybreak Game بيانات التعداد ولقطات الشاشة الرسمية للعبتي EverQuest II وPlanetSide 2. دي سي يونيفرس اون لاين تنسب الفضل إلى دي سي كوميكس وألعاب وارنر براذرز. تمتلك Wizards of the Coast العلامات التجارية Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "الرسوم التوضيحية"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "تستخدم بلاطات DC Universe Online وMagic Online الرسوم التوضيحية الأصلية التي تم إنشاؤها بواسطة الذكاء الاصطناعي لـ Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "مصادر العمل الفني والمصطلحات"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "اللغات المبنية"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "كلينجون بقلم مارك أوكراند، مع مراجع من معهد لغة كلينجون. فولكان جوليك الحديث بقلم مارك ر. جاردنر ومعهد فولكان للغات. Quenya وSindarin بقلم جي آر آر تولكين، مع مراجع من لغة إلفيش الجديدة من بول ستراك وإلدامو. تعد إصدارات Blackclaw تجريبية، وتتوفر النسخة الفنية باللغة الإنجليزية."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "المحرك والخطوط"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "تم تصميمه باستخدام محرك Godot والخطوط من مؤلفي مشروع Noto. يتم توزيع خطوط Noto بموجب ترخيص SIL Open Font."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "إشعارات Godot الخاصة بالطرف الثالث"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "تراخيص الخط Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "اختر النظام الأساسي الخاص بك"
+
+msgid "PLATFORM_PC"
+msgstr "جهاز كمبيوتر"
+
+msgid "PLATFORM_US"
+msgstr "بلاي ستيشن الولايات المتحدة"
+
+msgid "PLATFORM_EU"
+msgstr "بلاي ستيشن الاتحاد الأوروبي"
+
+msgid "NAMESPACE_INTRO"
+msgstr "أدخل مساحة اسم التعداد السكاني الدقيقة للبيانات التي تريد تصفحها."
+
+msgid "OPEN_NAMESPACE"
+msgstr "فتح مصدر البيانات"
+
+msgid "OTHER_NAMESPACE"
+msgstr "مصدر بيانات التعداد الأخرى"

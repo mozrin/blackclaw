@@ -1,0 +1,437 @@
+# Blackclaw UI. Experimental constructed-language catalog.
+msgid ""
+msgstr ""
+"Language: sjn\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Cetho Census"
+
+msgid "QUERY_HEADING"
+msgstr "Cetho"
+
+msgid "SERVICE_ID"
+msgstr "Eneth Census"
+
+msgid "NAMESPACE"
+msgstr "Eithel delias"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Cilo eithel"
+
+msgid "DISCOVER"
+msgstr "Hiro nerth"
+
+msgid "COLLECTION"
+msgstr "Narth"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Nerth"
+
+msgid "RUN_QUERY"
+msgstr "Cetho"
+
+msgid "RESULTS"
+msgstr "Istad"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Nôl"
+
+msgid "NEXT"
+msgstr "Ab"
+
+msgid "COPY_JSON"
+msgstr "Colo JSON"
+
+msgid "FIELD"
+msgstr "Peth"
+
+msgid "VALUE"
+msgstr "Meiras"
+
+msgid "ARRAY"
+msgstr "Narth"
+
+msgid "OBJECT"
+msgstr "Gwaedh"
+
+msgid "LANGUAGE"
+msgstr "Lam"
+
+msgid "STATUS_IDLE"
+msgstr "Cetho a tiro."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Cethad nerth…"
+
+msgid "STATUS_QUERYING"
+msgstr "Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Nerth · %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Dýgar · %d · %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Cilo eithel."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Cilo eithel a narth."
+
+msgid "STATUS_HTTP"
+msgstr "Census · HTTP %d"
+
+msgid "STATUS_CENSUS"
+msgstr "Tiro i eneth a cetho."
+
+msgid "STATUS_NETWORK"
+msgstr "Census lost. Cetho ad."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Colo."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Hiro dýgar a nerth."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Hiro dîr"
+
+msgid "GUIDE_ITEM"
+msgstr "Hiro dýgar"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Hiro dagor"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Eithel egel"
+
+msgid "OPERATION"
+msgstr "Man anírach?"
+
+msgid "OP_QUERY"
+msgstr "Tiro i dýgar"
+
+msgid "OP_LOOKUP"
+msgstr "Cetho eneth"
+
+msgid "OP_COUNT"
+msgstr "Nedio i dýgar"
+
+msgid "OP_XML_QUERY"
+msgstr "Cetho · XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Hiro dýgar · XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Nedio · XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Hiro nerth · XML"
+
+msgid "OP_IMAGE"
+msgstr "Tiro em Census"
+
+msgid "OP_EVENTS"
+msgstr "Tiro PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Eneth"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Maetho i eneth"
+
+msgid "ASSET_PATH"
+msgstr "Eithel em"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Enith"
+
+msgid "EVENT_WORLDS"
+msgstr "Enith emar"
+
+msgid "EVENT_NAMES"
+msgstr "Enith"
+
+msgid "ADVANCED"
+msgstr "Am"
+
+msgid "PROJECTION"
+msgstr "Pith"
+
+msgid "PAGE_SIZE"
+msgstr "Noth dýgar"
+
+msgid "DISCOVER_SHORT"
+msgstr "Nerth"
+
+msgid "COPY_RESULT"
+msgstr "Colo"
+
+msgid "LOAD_IMAGE"
+msgstr "Tano em"
+
+msgid "LOOKUP_RECORD"
+msgstr "Hiro dýgar"
+
+msgid "START_EVENTS"
+msgstr "Tolo"
+
+msgid "STOP_EVENTS"
+msgstr "Daro"
+
+msgid "STATUS_NEED_ID"
+msgstr "Maetho eneth."
+
+msgid "STATUS_EMPTY"
+msgstr "Narth lost. Cetho ad."
+
+msgid "STATUS_RECORD"
+msgstr "Dýgar hirnen."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Tiro i bith."
+
+msgid "STATUS_COUNT"
+msgstr "Dýgar · %s"
+
+msgid "STATUS_XML"
+msgstr "XML"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Cilo amar PlanetSide 2."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "PlanetSide…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Daro…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Dern."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "%d mint"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Tano em"
+
+msgid "HOME"
+msgstr "Bâr"
+
+msgid "SEARCH_TITLE"
+msgstr "Cetho dýgar delias"
+
+msgid "BACK"
+msgstr "Dadweno"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Dadweno an cethad"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Dadweno an istad"
+
+msgid "DONE"
+msgstr "Fair"
+
+msgid "SEARCH_DETAILS"
+msgstr "Istad e-gethad"
+
+msgid "CHARACTER_LEVEL"
+msgstr "%s"
+
+msgid "LIST_ENTRY"
+msgstr "Dýgar %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Dýgar"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Istad"
+
+msgid "MORE_FIELDS"
+msgstr "Tano am"
+
+msgid "NOTHING_LISTED"
+msgstr "Narth lost"
+
+msgid "VIEW_DETAILS"
+msgstr "Tiro"
+
+msgid "NO_VALUE"
+msgstr "Pen meiras"
+
+msgid "EMPTY_TEXT"
+msgstr "Lost"
+
+msgid "YES"
+msgstr "Mae"
+
+msgid "NO"
+msgstr "Law"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "Eneth e-ndîr"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Taim"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Lû delias"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Eneth uin nos"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Eneth"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Eneth"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Eneth e-ndîr"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Eneth e-ndýgar"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Eneth"
+
+msgid "FIELD_LEVEL"
+msgstr "Pâd"
+
+msgid "FIELD_NAME"
+msgstr "Eneth"
+
+msgid "FIELD_SKILLS"
+msgstr "Curu"
+
+msgid "FIELD_SPELLS"
+msgstr "Lûth"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Nerth"
+
+msgid "FIELD_HOUSES"
+msgstr "Bair"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Laim"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Noth dýgar"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Egel…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Egel…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Cilo narth"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Cilo %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Dír"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Dýgar"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Degyr"
+
+msgid "COLLECTION_INFO"
+msgstr "Istad e-narth"
+
+msgid "SERVICE_SIGNUP"
+msgstr "Hiro eneth Census"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Natho i eneth"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Maetho i eneth nín"
+
+msgid "SERVICE_INVALID"
+msgstr "Teitho i eneth."
+
+msgid "SERVICE_INTRO"
+msgstr "Maetho i eneth lín Daybreak Census."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak Census: edos eneth, dar."
+
+msgid "SERVICE_CONTINUE"
+msgstr "Mae, minno edos eneth"
+
+msgid "CREDITS_TITLE"
+msgstr "Hannad"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin a cherdir Blackclaw. Tana Blackclaw istad Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Istad delias a im"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company anna i istad Census a im EverQuest II a PlanetSide 2. DC Universe Online · DC Comics a Warner Bros. Games. Enith Magic Online · Wizards of the Coast."
+
+msgid "CREDITS_ART"
+msgstr "Im"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Im sain DC Universe Online a Magic Online, echant AI an Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Eithil im"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Laim"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Marc Okrand echant tlhIngan Hol. Eithel · Klingon Language Institute. Mark R. Gardner a Vulcan Language Institute echant Golic Vulcan. J. R. R. Tolkien echant Quenya a Sindarin. Eithel · Paul Strack a Eldamo. Laim sain Blackclaw. English an istad."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Taim a theith"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Blackclaw maetha Godot Engine a theith echant Noto Project Authors. Noto · SIL Open Font License."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Istad Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Istad Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Cilo i dân"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Teitho i eneth eithel Census."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Ledio i eithel"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Eithel egel Census"

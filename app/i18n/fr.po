@@ -582,3 +582,66 @@ msgstr "OK, continue without an ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Les événements en direct PlanetSide nécessitent un identifiant de service personnel. Add yours in Advanced options."
+
+msgid "CREDITS_TITLE"
+msgstr "Crédits"
+
+msgid "CREDITS_PROJECT"
+msgstr "Griffe Noire"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Contributeurs de Mozrin et Blackclaw. Un navigateur communautaire indépendant pour Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Données de jeu et captures d'écran"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company fournit des données de recensement et les captures d'écran officielles d'EverQuest II et PlanetSide 2. DC Universe Online crédite DC Comics et Warner Bros. Games. Wizards of the Coast est propriétaire des marques Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Illustrations"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Les tuiles DC Universe Online et Magic Online utilisent des illustrations originales générées par l'IA pour Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Sources et termes des œuvres d’art"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Langues construites"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon par Marc Okrand, avec des références du Klingon Language Institute. Modern Golic Vulcan par Mark R. Gardner et le Vulcan Language Institute. Quenya et Sindarin de J. R. R. Tolkien, avec des références néo-elfiques de Paul Strack et Eldamo. Les versions de Blackclaw sont expérimentales, l'anglais étant disponible pour la copie technique."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Moteur et polices"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Construit avec le moteur Godot et les polices des auteurs du projet Noto. Les polices Noto sont distribuées sous la licence SIL Open Font."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Avis de tiers Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Licences de polices Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Choisissez votre plateforme"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation États-Unis"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation UE"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Entrez l'espace de noms de recensement exact pour les données que vous souhaitez parcourir."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Source de données ouverte"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Autre source de données du recensement"

@@ -1,0 +1,443 @@
+# Blackclaw UI. Experimental constructed-language catalog.
+msgid ""
+msgstr ""
+"Language: qya\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Á cesë i Census"
+
+msgid "QUERY_HEADING"
+msgstr "Á cilë"
+
+msgid "SERVICE_ID"
+msgstr "Essë Census"
+
+msgid "NAMESPACE"
+msgstr "Celu tyalmiéva"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Á cilë celu"
+
+msgid "DISCOVER"
+msgstr "Á hirë nyardar"
+
+msgid "COLLECTION"
+msgstr "Nyarda"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Nyardar"
+
+msgid "RUN_QUERY"
+msgstr "Á cesë"
+
+msgid "RESULTS"
+msgstr "Istalë"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Nollo"
+
+msgid "NEXT"
+msgstr "Epello"
+
+msgid "COPY_JSON"
+msgstr "Á colë JSON"
+
+msgid "FIELD"
+msgstr "Quetta"
+
+msgid "VALUE"
+msgstr "Mirma"
+
+msgid "ARRAY"
+msgstr "Nyarda"
+
+msgid "OBJECT"
+msgstr "Ocombë"
+
+msgid "LANGUAGE"
+msgstr "Lambë"
+
+msgid "STATUS_IDLE"
+msgstr "Á cesë istalë."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Nyardar cesiessë…"
+
+msgid "STATUS_QUERYING"
+msgstr "Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Nyardar · %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Nati · %d · %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Á cilë celu."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Á cilë celu ar nyarda."
+
+msgid "STATUS_HTTP"
+msgstr "Census · HTTP %d"
+
+msgid "STATUS_CENSUS"
+msgstr "Á cenë i essë ar cesië."
+
+msgid "STATUS_NETWORK"
+msgstr "Census vanwa. Á cesë ata."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Istalë."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Á hirë nati ar istalë tyalmiéva."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Á hirë námo"
+
+msgid "GUIDE_ITEM"
+msgstr "Á hirë nat"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Á hirë mahtéma"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Enta celu"
+
+msgid "OPERATION"
+msgstr "Mana cestalyë?"
+
+msgid "OP_QUERY"
+msgstr "Á cenë i nati"
+
+msgid "OP_LOOKUP"
+msgstr "Á cesë essenen"
+
+msgid "OP_COUNT"
+msgstr "Á notë i nati"
+
+msgid "OP_XML_QUERY"
+msgstr "Á cesë · XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Á hirë nat · XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Á notë · XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Á hirë nyardar · XML"
+
+msgid "OP_IMAGE"
+msgstr "Á cenë emma Census"
+
+msgid "OP_EVENTS"
+msgstr "Á cenë assiri PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Essë natwa"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Á yuhta epemma"
+
+msgid "ASSET_PATH"
+msgstr "Celu emmávo"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Essi námoiva"
+
+msgid "EVENT_WORLDS"
+msgstr "Essi mardoiva"
+
+msgid "EVENT_NAMES"
+msgstr "Essi assiriva"
+
+msgid "ADVANCED"
+msgstr "Entë"
+
+msgid "PROJECTION"
+msgstr "Quettar"
+
+msgid "PAGE_SIZE"
+msgstr "Nati"
+
+msgid "DISCOVER_SHORT"
+msgstr "Nyardar"
+
+msgid "COPY_RESULT"
+msgstr "Á colë"
+
+msgid "LOAD_IMAGE"
+msgstr "Á tana emma"
+
+msgid "LOOKUP_RECORD"
+msgstr "Á hirë nat"
+
+msgid "START_EVENTS"
+msgstr "Yesta"
+
+msgid "STOP_EVENTS"
+msgstr "Telya"
+
+msgid "STATUS_NEED_ID"
+msgstr "Á yuhta essë hya epemma."
+
+msgid "STATUS_EMPTY"
+msgstr "Umin hirë nat. Á cesë ata."
+
+msgid "STATUS_RECORD"
+msgstr "Nat hírina."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Istalë. Á cenë i quettar."
+
+msgid "STATUS_COUNT"
+msgstr "Nati · %s"
+
+msgid "STATUS_XML"
+msgstr "XML · Istalë"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Á cilë mar PlanetSide 2."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Assiri…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Telya…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Telda."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "%d assiri"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Á tana emma"
+
+msgid "HOME"
+msgstr "Már"
+
+msgid "SEARCH_TITLE"
+msgstr "Á cesë istalë tyalmiéva"
+
+msgid "BACK"
+msgstr "Á nanwenë"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Á nanwenë i cesienna"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Á nanwenë i istalenna"
+
+msgid "DONE"
+msgstr "Telda"
+
+msgid "SEARCH_DETAILS"
+msgstr "Istalë cesiéva"
+
+msgid "CHARACTER_LEVEL"
+msgstr "%s"
+
+msgid "LIST_ENTRY"
+msgstr "Nat %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Nati"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Istalë"
+
+msgid "MORE_FIELDS"
+msgstr "Á tana amba"
+
+msgid "NOTHING_LISTED"
+msgstr "Lá nat"
+
+msgid "VIEW_DETAILS"
+msgstr "Á cenë istalë"
+
+msgid "NO_VALUE"
+msgstr "Lá mirma"
+
+msgid "EMPTY_TEXT"
+msgstr "Cumya"
+
+msgid "YES"
+msgstr "Ná"
+
+msgid "NO"
+msgstr "Lá"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "Essë námo"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Harmi"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Yatta tyalmiéva"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Enta essë"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Minya essë"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Essë"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Essë námo"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Essë natwa"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Essë"
+
+msgid "FIELD_LEVEL"
+msgstr "Tié"
+
+msgid "FIELD_NAME"
+msgstr "Essë"
+
+msgid "FIELD_SKILLS"
+msgstr "Curur"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Nyárë"
+
+msgid "FIELD_SPELLS"
+msgstr "Lúci"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Nyardar"
+
+msgid "FIELD_HOUSES"
+msgstr "Mardi"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Lambi"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Notië"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Enta…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Enta…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Á cilë nyarda"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Á cilë %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Námor"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Nati"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Mahtémar"
+
+msgid "COLLECTION_INFO"
+msgstr "Istalë nyardava"
+
+msgid "SERVICE_SIGNUP"
+msgstr "Á hirë essë Census"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Á rehta i essë"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Á yuhta essenya"
+
+msgid "SERVICE_INVALID"
+msgstr "Á tecë i essë."
+
+msgid "SERVICE_INTRO"
+msgstr "Á yuhta esselya Daybreak Census."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak Census: úmirya pen essë."
+
+msgid "SERVICE_CONTINUE"
+msgstr "Ná, yesta pen essë"
+
+msgid "CREDITS_TITLE"
+msgstr "Hantalë"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin ar i carir Blackclaw. Tana Blackclaw istalë Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Istalë tyalmiéva ar emmar"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Anta Daybreak Game Company i istalë Census ar i emmar EverQuest II ar PlanetSide 2. DC Universe Online · DC Comics ar Warner Bros. Games. I essi Magic Online ná Wizards of the Coast."
+
+msgid "CREDITS_ART"
+msgstr "Emmar"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Emmar vinye DC Universe Online ar Magic Online, carine AI Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Celu ar nortalávë emmava"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Lambi"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Marc Okrand carnë tlhIngan Hol. Celu · Klingon Language Institute. Mark R. Gardner ar Vulcan Language Institute carner Golic Vulcan. J. R. R. Tolkien carnë Quenya ar Sindarin. Celu · Paul Strack ar Eldamo. Lambi Blackclaw naityain. English istalen."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Tanwi ar tengwar"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Yuhta Blackclaw Godot Engine ar tengwar carine Noto Project Authors. Nortalávë Noto · SIL Open Font License."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Istalë Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Nortalávë Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Á cilë i tanwë"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Á tecë i essë celu Census."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Á panta i celu"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Enta celu Census"

@@ -18,7 +18,6 @@ func _ready() -> void:
 	for index: int in GAMES.size():
 		var card := Button.new()
 		card.name = "Game%d" % index
-		card.toggle_mode = true
 		card.custom_minimum_size.y = 86
 		card.size_flags_horizontal = SIZE_EXPAND_FILL
 		card.theme_type_variation = "GameCard"
@@ -32,8 +31,11 @@ func _ready() -> void:
 
 func select(index: int) -> void:
 	for number: int in _buttons.size():
-		_buttons[number].set_pressed_no_signal(number == index)
-		_buttons[number].self_modulate = Color.WHITE if number == index else Color("#b2bad1")
+		_buttons[number].self_modulate = Color.WHITE if index < 0 or number == index else Color("#b2bad1")
+
+
+func card_rect(index: int) -> Rect2:
+	return _buttons[index].get_global_rect()
 
 
 static func artwork(index: int) -> Texture2D:

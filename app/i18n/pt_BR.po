@@ -582,3 +582,66 @@ msgstr "OK, continue sem um ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Os eventos ao vivo do PlanetSide exigem um ID de serviço pessoal. Adicione o seu em Opções avançadas."
+
+msgid "CREDITS_TITLE"
+msgstr "Créditos"
+
+msgid "CREDITS_PROJECT"
+msgstr "Garra Negra"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Colaboradores Mozrin e Blackclaw. Um navegador de comunidade independente para o Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Dados do jogo e capturas de tela"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "A Daybreak Game Company fornece dados do Censo e as capturas de tela oficiais do EverQuest II e PlanetSide 2. DC Universe Online credita DC Comics e Warner Bros. Wizards of the Coast possui as marcas registradas Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Ilustrações"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Os blocos DC Universe Online e Magic Online usam ilustrações originais geradas por IA para Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Fontes e termos de obras de arte"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Linguagens construídas"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon por Marc Okrand, com referências do Klingon Language Institute. Modern Golic Vulcan por Mark R. Gardner e Vulcan Language Institute. Quenya e Sindarin por J. R. R. Tolkien, com referências neo-élficas de Paul Strack e Eldamo. As versões do Blackclaw são experimentais, com inglês disponível para cópia técnica."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Motor e fontes"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Construído com Godot Engine e fontes dos autores do projeto Noto. As fontes Noto são distribuídas sob a licença SIL Open Font."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Avisos de terceiros da Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Licenças de fontes Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Escolha sua plataforma"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation EUA"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation UE"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Insira o namespace exato do Censo para os dados que você deseja navegar."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Fonte de dados aberta"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Outra fonte de dados do Censo"

@@ -17,3 +17,14 @@ Bengali, Arabic, Spanish, Brazilian Portuguese, French, German and Russian.
 English is the fallback. Arabic requires right-to-left layout. Check all
 enabled catalogs before export and localize new controls, accessibility labels,
 help and status messages when introducing them.
+
+The globe menu also offers Klingon, Golic Vulcan, Quenya and Sindarin as
+experimental localizations, with English as the fallback for gaps. Keep their
+primary navigation and the in-app credits available in each language.
+
+## App preview
+
+When the owner is testing through the temporary Cloudflare preview, keep the
+same tunnel and publish each ready app build to its existing origin. Verify
+the requested behavior through that exact public URL before reporting it ready
+or complete.

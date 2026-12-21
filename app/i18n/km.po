@@ -582,3 +582,66 @@ msgstr "យល់ព្រម បន្តដោយគ្មានអត្ត�
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "ព្រឹត្តិការណ៍ផ្សាយផ្ទាល់របស់ PlanetSide ទាមទារលេខសម្គាល់សេវាកម្មផ្ទាល់ខ្លួន។ បន្ថែមរបស់អ្នកនៅក្នុងជម្រើសកម្រិតខ្ពស់។"
+
+msgid "CREDITS_TITLE"
+msgstr "ឥណទាន"
+
+msgid "CREDITS_PROJECT"
+msgstr "ខ្មៅដៃ"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 អ្នករួមចំណែក Mozrin និង Blackclaw ។ កម្មវិធីរុករកសហគមន៍ឯករាជ្យសម្រាប់ជំរឿន Daybreak ។"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "ទិន្នន័យហ្គេម និងរូបថតអេក្រង់"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "ក្រុមហ៊ុនហ្គេម Daybreak ផ្តល់ទិន្នន័យជំរឿន និងរូបថតអេក្រង់ផ្លូវការរបស់ EverQuest II និង PlanetSide 2 ។ DC Universe Online ផ្តល់កិត្តិយសដល់ DC Comics និង Warner Bros. Games ។ Wizards of the Coast ជាម្ចាស់យីហោ Magic Online ។"
+
+msgid "CREDITS_ART"
+msgstr "រូបភាព"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "ក្បឿង DC Universe Online និង Magic Online ប្រើប្រាស់រូបភាពដើម ដែលបង្កើតដោយ AI សម្រាប់ Blackclaw ។"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "ប្រភព និងលក្ខខណ្ឌនៃស្នាដៃសិល្បៈ"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "ភាសាដែលបានសាងសង់"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon ដោយ Marc Okrand ដោយមានឯកសារយោងពីវិទ្យាស្ថានភាសា Klingon ។ Modern Golic Vulcan ដោយ Mark R. Gardner និងវិទ្យាស្ថានភាសា Vulcan ។ Quenya និង Sindarin ដោយ J. R. R. Tolkien ជាមួយនឹងការយោង Neo-Elvish ពី Paul Strack និង Eldamo ។ កំណែរបស់ Blackclaw គឺជាការពិសោធន៍ ដោយមានភាសាអង់គ្លេសសម្រាប់ចម្លងតាមបច្ចេកទេស។"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "ម៉ាស៊ីន និងពុម្ពអក្សរ"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "បង្កើតឡើងដោយម៉ាស៊ីន Godot និងពុម្ពអក្សរពី Noto Project Authors ។ ពុម្ពអក្សរ Noto ត្រូវបានចែកចាយក្រោមអាជ្ញាប័ណ្ណពុម្ពអក្សរបើកចំហ SIL ។"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "ការជូនដំណឹងរបស់ភាគីទីបី Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "អាជ្ញាប័ណ្ណពុម្ពអក្សរ Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "ជ្រើសរើសវេទិការបស់អ្នក។"
+
+msgid "PLATFORM_PC"
+msgstr "កុំព្យូទ័រ"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation អាមេរិក"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "បញ្ចូលឈ្មោះជំរឿនពិតប្រាកដសម្រាប់ទិន្នន័យដែលអ្នកចង់រុករក។"
+
+msgid "OPEN_NAMESPACE"
+msgstr "បើកប្រភពទិន្នន័យ"
+
+msgid "OTHER_NAMESPACE"
+msgstr "ប្រភពទិន្នន័យជំរឿនផ្សេងទៀត។"

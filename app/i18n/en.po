@@ -581,3 +581,66 @@ msgstr "OK, continue without an ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "PlanetSide live events require a personal service ID. Add yours in Advanced options."
+
+msgid "CREDITS_TITLE"
+msgstr "Credits"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin and Blackclaw contributors. An independent community browser for Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Game data and screenshots"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company provides Census data and the official EverQuest II and PlanetSide 2 screenshots. DC Universe Online credits DC Comics and Warner Bros. Games. Wizards of the Coast owns the Magic Online trademarks."
+
+msgid "CREDITS_ART"
+msgstr "Illustrations"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "The DC Universe Online and Magic Online tiles use original, AI-generated illustrations for Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Artwork sources and terms"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Constructed languages"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon by Marc Okrand, with references from the Klingon Language Institute. Modern Golic Vulcan by Mark R. Gardner and the Vulcan Language Institute. Quenya and Sindarin by J. R. R. Tolkien, with Neo-Elvish references from Paul Strack and Eldamo. Blackclaw's versions are experimental, with English available for technical copy."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Engine and fonts"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Built with Godot Engine and fonts from the Noto Project Authors. Noto fonts are distributed under the SIL Open Font License."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot third-party notices"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Noto font licenses"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Choose your platform"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Enter the exact Census namespace for the data you want to browse."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Open data source"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Other Census data source"

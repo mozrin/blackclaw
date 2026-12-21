@@ -582,3 +582,66 @@ msgstr "OK、ID なしで続行します"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "PlanetSide ライブ イベントには個人のサービス ID が必要です。詳細オプションに追加してください。"
+
+msgid "CREDITS_TITLE"
+msgstr "クレジット"
+
+msgid "CREDITS_PROJECT"
+msgstr "ブラッククロー"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin および Blackclaw の寄稿者。 Daybreak Census 用の独立したコミュニティ ブラウザ。"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "ゲームデータとスクリーンショット"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company は、国勢調査データと公式 EverQuest II および PlanetSide 2 のスクリーンショットを提供しています。 DC ユニバース オンラインのクレジットは DC コミックスとワーナー ブラザーズ ゲームです。 Wizards of the Coast は Magic Online の商標を所有しています。"
+
+msgid "CREDITS_ART"
+msgstr "イラスト"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "DC ユニバース オンラインとマジック オンラインのタイルでは、AI が生成したオリジナルのブラッククローのイラストが使用されています。"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "アートワークの出典と用語"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "人工言語"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "クリンゴン語: Marc Okrand 著、クリンゴン言語研究所からの参考文献。マーク・R・ガードナーとヴァルカン言語研究所による『現代ゴリック・バルカン』。 J. R. R. トールキンによるクエンヤとシンダール語、ポール ストラックとエルダモによるネオエルフ語の参照。 Blackclaw のバージョンは実験的なもので、テクニカル コピーとして英語が利用可能です。"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "エンジンとフォント"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Godot エンジンと Noto プロジェクト作成者のフォントを使用して構築されています。 Noto フォントは、SIL オープン フォント ライセンスに基づいて配布されています。"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot サードパーティの通知"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Noto フォントのライセンス"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "プラットフォームを選択してください"
+
+msgid "PLATFORM_PC"
+msgstr "パソコン"
+
+msgid "PLATFORM_US"
+msgstr "プレイステーションUS"
+
+msgid "PLATFORM_EU"
+msgstr "プレイステーション EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "参照するデータの正確な国勢調査名前空間を入力します。"
+
+msgid "OPEN_NAMESPACE"
+msgstr "オープンデータソース"
+
+msgid "OTHER_NAMESPACE"
+msgstr "その他の国勢調査データソース"

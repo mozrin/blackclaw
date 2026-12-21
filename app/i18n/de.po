@@ -582,3 +582,66 @@ msgstr "OK, ohne Ausweis weitermachen"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Für PlanetSide-Live-Events ist eine persönliche Service-ID erforderlich. Fügen Sie Ihre in den erweiterten Optionen hinzu."
+
+msgid "CREDITS_TITLE"
+msgstr "Credits"
+
+msgid "CREDITS_PROJECT"
+msgstr "Schwarzklaue"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin und Blackclaw-Mitwirkende. Ein unabhängiger Community-Browser für Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Spieldaten und Screenshots"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company stellt Volkszählungsdaten und die offiziellen Screenshots von EverQuest II und PlanetSide 2 zur Verfügung. DC Universe Online nennt DC Comics und Warner Bros. Games. Wizards of the Coast besitzt die Marken von Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Illustrationen"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Die DC Universe Online- und Magic Online-Kacheln verwenden originale, KI-generierte Illustrationen für Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Quellen und Begriffe für Kunstwerke"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Konstruierte Sprachen"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingonisch von Marc Okrand, mit Referenzen vom Klingon Language Institute. Modern Golic Vulcan von Mark R. Gardner und dem Vulcan Language Institute. Quenya und Sindarin von J. R. R. Tolkien, mit neo-elbischen Referenzen von Paul Strack und Eldamo. Die Versionen von Blackclaw sind experimentell, für technische Kopien steht Englisch zur Verfügung."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Engine und Schriftarten"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Erstellt mit der Godot Engine und Schriftarten der Noto-Projektautoren. Noto-Schriftarten werden unter der SIL Open Font License vertrieben."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot-Hinweise Dritter"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Noto-Schriftartenlizenzen"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Wählen Sie Ihre Plattform"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Geben Sie den genauen Census-Namespace für die Daten ein, die Sie durchsuchen möchten."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Offene Datenquelle"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Andere Datenquelle der Volkszählung"
