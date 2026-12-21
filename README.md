@@ -20,6 +20,10 @@ See the [user wiki](https://github.com/mozrin/blackclaw/wiki) for setup, support
 games, query examples, and troubleshooting. The [OpenAPI contract](openapi/census.yaml)
 covers JSON collection discovery, record queries, and counts where available.
 
+Use [Discussions](https://github.com/mozrin/blackclaw/discussions) for support and
+ideas. Code contributions are by invitation. See [contribution
+guidance](CONTRIBUTING.md) and the [security policy](SECURITY.md).
+
 To regenerate the packages, run `python3 openapi/generate.py` from the repository
 root with Docker available. The script validates the contract and builds the
 Dart serializers. Make API changes in `openapi/` and regenerate the SDKs together.
