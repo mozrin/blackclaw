@@ -1,17 +1,32 @@
 # Startup artwork
 
-The Web shell starts the slideshow before the engine downloads. Native builds
-start it before loading the Census browser scene. The artwork advances after
-three seconds of full visibility, with two scenes shown on a fast launch.
-Slower starts continue through all four.
+Blackclaw displays one image at a time, with its credit below it. Phones use
+individually framed 9:19.5 crops. Wide windows use 19.5:9 crops. Both fit the
+available space without trimming the crop. Several sources supply two
+different views, such as the spires and waterfalls of the same floating islands
+or the basin and citadel in the same DC Universe Online scene.
 
-The images are optimized versions of the approved
-[game gallery artwork](../browser/game_gallery/README.md) and Blackclaw's
-[logo](../../assets/logo.png). Native builds use the logo while the first
-artwork loads. EverQuest II and PlanetSide 2 use Daybreak’s
-official screenshots. The DC Universe Online and Magic Online scenes use the
-same original genre illustrations as the chooser. The Blackclaw logo has its
-own strip below the artwork so it stays clear of the illustration.
+Each launch shuffles the slideshow. A long load plays through the shuffled
+artwork before reshuffling, with no immediate repeat. A fast load shows two
+scenes for three seconds each before handing off to the Census browser.
 
-`app/tools/prepare.py` embeds these resources and the localized startup labels
-into the Web export template. The native scene reads the same artwork locally.
+[The asset manifest](landscapes.json) records the credit and exact publisher
+image URL for each slide. The source galleries are maintained by Daybreak for
+[EverQuest II](https://www.daybreakgames.com/press/eq2/screenshots),
+[PlanetSide 2](https://www.daybreakgames.com/press/ps2/screenshots),
+[DC Universe Online](https://www.daybreakgames.com/press/dcuo/screenshots), and
+[Magic Online](https://www.daybreakgames.com/press/mtgo/artwork).
+
+Blackclaw’s six original illustrations were made with OpenAI’s built-in image
+generator. The prompts requested wide, digitally painted establishing shots
+with distant subjects and no characters, logos, or lettering. The scenes were
+an alpine citadel and river, floating basalt islands and waterfalls, moorland
+ruins, a desert waystation, an ice frontier, and a moonlit fjord.
+
+Native builds read the manifest and artwork from the exported project. The web
+export writes the crops to `startup-art/` next to `index.html`. The shell loads
+individual images while the engine downloads.
+
+After importing the project, run
+`godot --headless --path app --script res://tests/startup_artwork.gd` to check
+both crops, attribution and two full shuffle cycles.

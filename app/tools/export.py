@@ -1,10 +1,11 @@
 """Stage the SDK and export a Blackclaw app preset with Godot 4.7.2."""
 
 import argparse
+import shutil
 import subprocess
 from pathlib import Path
 
-from prepare import APP, prepare
+from prepare import APP, LANDSCAPE_PATH, WEB_LANDSCAPE_DIRECTORY, prepare
 
 
 TARGETS = {
@@ -50,6 +51,13 @@ def main() -> None:
         run_godot(*godot, mode, preset, str(artifact))
         if not artifact.is_file() or not artifact.stat().st_size:
             raise SystemExit(f"Godot did not produce {artifact}")
+        if target == "web":
+            shutil.copytree(
+                project / LANDSCAPE_PATH,
+                artifact.parent / WEB_LANDSCAPE_DIRECTORY,
+                dirs_exist_ok=True,
+                ignore=shutil.ignore_patterns("*.import"),
+            )
         print(artifact, flush=True)
 
 

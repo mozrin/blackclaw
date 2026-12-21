@@ -38,7 +38,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       opacity: 0;
       z-index: 0;
     }
@@ -46,14 +46,6 @@
     .artwork img.incoming {
       z-index: 1;
       transition: opacity var(--transition) ease-in-out;
-    }
-    .artwork::after {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      background: linear-gradient(180deg, transparent 72%, #090e1b66);
     }
     .rail {
       display: grid;
@@ -65,6 +57,7 @@
     }
     .brand { display: flex; gap: 12px; align-items: center; font-size: 20px; font-weight: 600; }
     .brand img { width: 40px; height: 40px; border-radius: 5px; }
+    #artwork-credit { margin: 0; color: #c2c9d6; font-size: 12px; }
     progress {
       display: block;
       width: 100%;
@@ -96,11 +89,12 @@
   <canvas id="canvas" aria-label="Blackclaw Census" inert></canvas>
   <main id="status" aria-busy="true">
     <div class="artwork" aria-hidden="true">
-      <img class="active" src="@EVERQUEST@" alt="">
-      <img alt="">
+      <picture><source media="(orientation: portrait)"><img class="active" alt=""></picture>
+      <picture><source media="(orientation: portrait)"><img alt=""></picture>
     </div>
     <div class="rail">
       <div class="brand"><img src="@LOGO@" alt="">Blackclaw</div>
+      <p id="artwork-credit" dir="auto" hidden></p>
       <progress id="status-progress" max="1" value="0"></progress>
       <p id="status-error" role="alert" hidden></p>
       <button id="retry" type="button" hidden></button>
@@ -117,21 +111,21 @@
       const error = document.querySelector("#status-error");
       const retry = document.querySelector("#retry");
       const canvas = document.querySelector("#canvas");
+      const credit = document.querySelector("#artwork-credit");
       const messages = @STARTUP_MESSAGES@;
       const language = navigator.languages.map(tag => tag.toLowerCase().split("-")[0])
         .map(tag => tag === "tl" ? "fil" : tag).find(tag => Object.hasOwn(messages, tag)) || "en";
       const words = messages[language];
       const frames = [...document.querySelectorAll(".artwork img")];
-      const artwork = [
-        [frames[0].src, "50%"], ["@PLANETSIDE@", "50%"],
-        ["@DC_UNIVERSE@", "88%"], ["@MAGIC_ONLINE@", "83%"],
-      ];
+      const artwork = @STARTUP_ARTWORK@;
       const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
       const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       let lastBytes = 0;
       let lastProgressAt = performance.now();
       let browserReady = false;
       let failed = false;
+      let remaining = [];
+      let lastArtwork;
 
       document.documentElement.lang = language;
       status.dir = language === "ar" ? "rtl" : "ltr";
@@ -161,16 +155,48 @@
         if (details) console.error(details);
       };
 
+      function nextArtwork() {
+        if (!remaining.length) {
+          remaining = [...artwork];
+          for (let i = remaining.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+          }
+          if (remaining.length > 1 && remaining.at(-1) === lastArtwork) {
+            remaining.unshift(remaining.pop());
+          }
+        }
+        lastArtwork = remaining.pop();
+        return lastArtwork;
+      }
+
+      async function loadArtwork(frame) {
+        const source = nextArtwork();
+        if (!source) return false;
+        frame.previousElementSibling.srcset = source.portrait;
+        frame.src = source.wide;
+        const caption = await Promise.race([
+          frame.decode().then(() => source.credit, () => false),
+          wait(SCENE_HOLD_MS).then(() => false),
+        ]);
+        if (!caption) {
+          frame.previousElementSibling.removeAttribute("srcset");
+          frame.removeAttribute("src");
+        }
+        return caption;
+      }
+
       async function showArtwork() {
         let current = frames[0];
         let next = frames[1];
-        await current.decode();
+        const firstCredit = await loadArtwork(current);
+        if (firstCredit) {
+          credit.textContent = firstCredit;
+          credit.hidden = false;
+        }
         await paint();
         for (let shown = 1; !failed; shown += 1) {
-          const [source, horizontal] = artwork[shown % artwork.length];
-          next.src = source;
-          next.style.objectPosition = horizontal + " center";
-          await Promise.all([wait(SCENE_HOLD_MS), next.decode()]);
+          const [nextCredit] = await Promise.all([loadArtwork(next), wait(SCENE_HOLD_MS)]);
           if (failed) return;
           if (browserReady && shown >= MINIMUM_SCENES) {
             status.classList.add("leaving");
@@ -180,10 +206,13 @@
             canvas.focus();
             return;
           }
+          if (!nextCredit) continue;
           next.classList.add("incoming", "active");
           await wait(TRANSITION_MS);
           current.classList.remove("active");
           next.classList.remove("incoming");
+          credit.textContent = nextCredit;
+          credit.hidden = false;
           [current, next] = [next, current];
           await paint();
         }
