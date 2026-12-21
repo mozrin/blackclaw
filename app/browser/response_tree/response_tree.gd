@@ -34,6 +34,7 @@ const FIELD_LABELS := {
 	"type": "FIELD_PROFILE", "resists": "FIELD_RESISTANCES", "last": "FIELD_LAST_NAME",
 	"first": "FIELD_FIRST_NAME", "first_lower": "FIELD_SEARCH_NAME", "displayname": "FIELD_DISPLAY_NAME",
 	"character_id": "FIELD_CHARACTER_ID", "item_id": "FIELD_ITEM_ID", "id": "FIELD_PUBLIC_ID",
+	"leveltouse": "FIELD_LEVEL",
 	"guildid": "FIELD_GUILD_ID", "level": "FIELD_LEVEL", "name": "FIELD_NAME",
 	"experience": "FIELD_EXPERIENCE", "skills": "FIELD_SKILLS", "guild": "FIELD_GUILD",
 	"achievements": "FIELD_ACHIEVEMENTS", "quests": "FIELD_QUESTS", "description": "FIELD_DESCRIPTION",
@@ -49,6 +50,7 @@ const FIELD_HELP := {
 	"last_update": "FIELD_TIMESTAMP_HELP", "playedtime": "FIELD_PLAY_TIME_HELP",
 	"crc": "FIELD_CHECKSUM_HELP", "visible": "FIELD_VISIBILITY_HELP",
 }
+const ITEM_FIELDS := ["leveltouse", "itemlevel", "tier", "description", "modifiers", "flags", "setbonus_list"]
 const EQ2_ONLY := ["dbid", "ts", "last_update", "playedtime", "crc", "visible", "type", "id"]
 
 @export var scroll: ScrollContainer
@@ -157,7 +159,13 @@ func _render(position := 0, focus_index := -1) -> void:
 	if value is Dictionary:
 		if not page_key.is_empty():
 			_rows.append({"label": "CENSUS_FIELD_KEY", "value": page_key, "help": ""})
-		for key: String in value:
+		var keys: Array = value.keys()
+		if page.has("equipment_slot"):
+			keys = ITEM_FIELDS.filter(func(key: String) -> bool: return value.has(key))
+			for key: String in value:
+				if key != "displayname" and key not in ITEM_FIELDS:
+					keys.append(key)
+		for key: String in keys:
 			_rows.append(_describe(key, value[key], page.get("list_key", "") == key, _pages.size() == 1))
 	elif value is Array:
 		if not page_key.is_empty():
@@ -240,7 +248,7 @@ func _render_equipment(page: Dictionary) -> void:
 	var previews: Dictionary = page.get("previews", {})
 	for index: int in slots.size():
 		var slot := slots[index]
-		var preview: Dictionary = previews.get(str(Equipment.item(slot).get("id", "")), {})
+		var preview: Dictionary = previews.get(_value_text(Equipment.item(slot).get("id")), {})
 		var button := Equipment.tile(slot, preview, _open_equipment_item.bind(slot, index))
 		grid.add_child(button)
 		_buttons[index] = button
@@ -262,13 +270,13 @@ func _load_equipment_previews(page: Dictionary) -> void:
 	var slots := Equipment.slots(page.equipment_owner, page.equipment_key)
 	for index: int in slots.size():
 		var slot := slots[index]
-		var preview: Dictionary = page.previews.get(str(Equipment.item(slot).get("id", "")), {})
+		var preview: Dictionary = page.previews.get(_value_text(Equipment.item(slot).get("id")), {})
 		Equipment.describe_tile(_buttons[index], slot, preview)
 
 
 func _open_equipment_item(slot: Dictionary, index: int) -> void:
 	var item := Equipment.item(slot)
-	var identifier := str(item.get("id", ""))
+	var identifier := _value_text(item.get("id"))
 	var parent: Dictionary = _pages.back()
 	var preview: Dictionary = parent.get("previews", {}).get(identifier, {})
 	var title: String = preview.get("displayname", item.get("displayname", Equipment.slot_name(slot)))

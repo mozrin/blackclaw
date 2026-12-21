@@ -73,7 +73,7 @@ static func describe_tile(button: Button, slot: Dictionary, preview: Dictionary)
 	if record.is_empty():
 		description = button.tr("NOTHING_LISTED")
 	elif description.is_empty():
-		description = "%s · %s" % [button.tr("FIELD_ITEM_ID"), record.get("id", "")]
+		description = button.tr("VIEW_DETAILS")
 	button.accessibility_name = name
 	button.accessibility_description = description
 	button.tooltip_text = "%s\n%s" % [name, description]

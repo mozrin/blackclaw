@@ -53,12 +53,12 @@
         },
         "stats": {"health": {"max": 16729732890}, "power": {"max": 666075499}},
         "equipmentslot_list": [
-          {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 9007199254740997}},
+          {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 3109490644}},
           {"id": 2, "name": "head", "displayname": "Head"},
           {"id": 12, "name": "ears2", "displayname": "Ear", "item": {"id": 9007199254740998}}
         ],
         "appearanceslot_list": [
-          {"id": 2, "name": "head", "displayname": "Head", "item": {"id": 9007199254740997}}
+          {"id": 2, "name": "head", "displayname": "Head", "item": {"id": 3109490644}}
         ],
         "equipment": [{"id": 9007199254740997, "enchanted": null}]
       }
@@ -67,7 +67,7 @@
   },
   "eq2_item": {
     "item_list": [{
-      "id": 9007199254740997,
+      "id": 3109490644,
       "displayname": "Fixture Staff of Balance",
       "leveltouse": 130,
       "modifiers": {"agility": {"displayname": "Agility", "value": 7534}}

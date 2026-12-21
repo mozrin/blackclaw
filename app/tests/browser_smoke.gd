@@ -365,6 +365,11 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	var restored := browser.get_viewport().gui_get_focus_owner()
 	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary":
 		return "item Back restores the equipment slot and focus"
+	var unidentified: Button = results.get_child(1).get_child(2)
+	unidentified.pressed.emit()
+	if not _has_label(results, "9007199254740998"):
+		return "unavailable item details retain the exact ID from the character"
+	back.pressed.emit()
 	var appearance: Button = results.get_child(0).get_child(1)
 	appearance.pressed.emit()
 	if results.get_child(1).get_child_count() != 1:
