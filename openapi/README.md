@@ -17,8 +17,10 @@ Generation validates the OpenAPI document with the pinned OpenAPI Generator
 image, produces the client packages, applies format and serialization
 corrections in `public_wire.py`, and installs the handwritten SDK layers from
 `sdk/`. The C and .NET route constants come from OpenAPI Generator's normalized
-JSON output. The C++ interfaces use the generated C routes through the native
-client. VB.NET references the same compiled assembly and NuGet package as C#.
+JSON output. The GDScript addon also derives its routes from the normalized
+contract and uses Godot's HTTP transport. The C++ interfaces use the generated
+C routes through the native client. VB.NET references the same compiled
+assembly and NuGet package as C#.
 
 The fixture runner uses an HTTP server bound to loopback and disposable Linux
 containers with host networking so the examples can reach it. It runs every

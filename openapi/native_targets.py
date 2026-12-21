@@ -36,7 +36,7 @@ def generate_native(command: list[str], staging: Path, overlay_root: Path) -> tu
         if tuple(PARAMETER.findall(routes[operation])) != parameters:
             raise ValueError(f"Unexpected {operation} path parameters in the Census contract")
 
-    targets = {"c": "C", "cpp": "C++", "csharp": ".NET for C# and VB.NET"}
+    targets = {"c": "C", "cpp": "C++", "csharp": ".NET for C# and VB.NET", "gdscript": "GDScript"}
     for target in targets:
         shutil.copytree(overlay_root / target, staging / target, dirs_exist_ok=True)
 
@@ -50,6 +50,12 @@ def generate_native(command: list[str], staging: Path, overlay_root: Path) -> tu
     managed.append("}")
     (staging / "c/src/census_routes.h").write_text("\n".join(native) + "\n", encoding="utf-8")
     (staging / "csharp/CensusRoutes.cs").write_text("\n".join(managed) + "\n", encoding="utf-8")
+    godot = ["extends RefCounted", "## Generated from openapi/census.yaml.", ""]
+    for operation in OPERATIONS:
+        name = re.sub(r"(?<!^)(?=[A-Z])", "_", operation).upper()
+        godot.append(f"const {name} := {json.dumps(PARAMETER.sub('%s', routes[operation]))}")
+    addon = staging / "gdscript/addons/blackclaw_census"
+    (addon / "census_routes.gd").write_text("\n".join(godot) + "\n", encoding="utf-8")
     stream = contract["x-blackclaw-event-stream"]
     tokens = {
         "@CENSUS_EVENT_ENDPOINT@": stream["endpoint"],

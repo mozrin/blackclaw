@@ -1,0 +1,28 @@
+# Blackclaw for GDScript
+
+This Godot 4 addon provides read-only Census collection discovery, queries,
+counts, XML and image retrieval, and typed character and tournament lookups.
+The client uses Godot's asynchronous `HTTPRequest` node. Copy
+`addons/blackclaw_census/` into your Godot project's `addons/` folder, create
+a client node with a service ID, and add it to your scene tree before making
+requests.
+
+```gdscript
+const CensusClient := preload("res://addons/blackclaw_census/census_client.gd")
+
+func _ready() -> void:
+	var census := CensusClient.new("example")
+	add_child(census)
+	var result: Dictionary = await census.character(CensusClient.EQ2, "450971707027")
+	if result.ok and result.data != null:
+		print(result.data.name, " ", result.data.level)
+```
+
+Requests return a dictionary with an `ok` flag and either `data` or failure
+details. An empty typed lookup returns `null` data. Ordered query pairs allow
+repeated Census filters. The `raw` dictionary retains the complete JSON
+record, with large JSON integer tokens decoded as strings to preserve exact
+identifiers. Use `event_subscription.gd` with a Godot `WebSocketPeer` to prepare
+a subscription and decode incoming frames.
+
+[Runnable Godot example](../../examples/gdscript/) · [OpenAPI contract](../../openapi/census.yaml)

@@ -61,6 +61,17 @@ cd examples/go
 go run .
 ```
 
+## GDScript
+
+Use Godot 4.7.2. Copy the local addon into the example project and run it
+headlessly. The project uses a scene-tree node for asynchronous HTTP requests.
+
+```sh
+mkdir -p examples/gdscript/addons
+cp -R packages/gdscript/addons/blackclaw_census examples/gdscript/addons/
+godot --headless --path examples/gdscript --script main.gd
+```
+
 ## Kotlin
 
 Use JDK 21 and Gradle 8.14. The example loads the SDK as an included Gradle

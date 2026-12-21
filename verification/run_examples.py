@@ -20,6 +20,13 @@ DOTNET_IMAGE = "mcr.microsoft.com/dotnet/sdk:10.0-noble"
 EXAMPLES = {
     "dart": ("dart:3.14.4", f"{COPY_WORKSPACE} && cd /tmp/fixture/examples/dart-dio && dart pub get && dart run main.dart"),
     "go": ("golang:1.27.3", "cd /work/verification/go && go test ./... && cd /work/examples/go && go run ."),
+    "gdscript": (
+        "python:3.13-slim",
+        "export GODOT_SILENCE_ROOT_WARNING=1 && python /work/verification/install_godot.py /tmp/godot && "
+        "cp -R /work/examples/gdscript /tmp/fixture && mkdir -p /tmp/fixture/addons && "
+        "cp -R /work/packages/gdscript/addons/blackclaw_census /tmp/fixture/addons/ && "
+        "/tmp/godot --headless --path /tmp/fixture --import && /tmp/godot --headless --path /tmp/fixture --script main.gd",
+    ),
     "kotlin": ("gradle:8.14-jdk21", f"{COPY_WORKSPACE} && cd /tmp/fixture/examples/kotlin && gradle --no-daemon run"),
     "php": ("composer:2.11.3", f"{COPY_WORKSPACE} && cd /tmp/fixture/packages/php && composer install --no-interaction && php /tmp/fixture/examples/php/main.php"),
     "python": (

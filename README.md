@@ -19,6 +19,7 @@ or Darkpaw Games.
 | C++ | [C++](packages/cpp/) | [Example](examples/cpp/) | [C++ interface](packages/cpp/include/blackclaw/census.hpp) |
 | C# | [.NET](packages/csharp/) | [Example](examples/csharp/) | [.NET interface](packages/csharp/CensusClient.cs) |
 | VB.NET | [.NET](packages/csharp/) | [Example](examples/vbnet/) | [.NET interface](packages/csharp/CensusClient.cs) |
+| GDScript | [Godot addon](packages/gdscript/) | [Example](examples/gdscript/) | [GDScript client](packages/gdscript/addons/blackclaw_census/census_client.gd) |
 
 ## Read a character in PHP
 
