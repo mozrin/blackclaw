@@ -1,8 +1,9 @@
 # Startup artwork
 
-Blackclaw displays one image at a time, with its credit below it. Phones use
-individually framed 9:19.5 crops. Wide windows use 19.5:9 crops. Both fit the
-available space without trimming the crop. Several sources supply two
+Blackclaw displays one image at a time, with its credit overlaid at the bottom.
+Phones start with individually framed 9:19.5 crops. Wide windows use 19.5:9
+crops. Each image fills the viewport and trims to the screen's actual
+proportions. Several sources supply two
 different views, such as the spires and waterfalls of the same floating islands
 or the basin and citadel in the same DC Universe Online scene.
 

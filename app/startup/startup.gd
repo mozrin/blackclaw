@@ -108,13 +108,13 @@ func _play_slideshow() -> void:
 				return
 		_incoming_landscape = _next_landscape()
 		_incoming.texture = _load_artwork(_incoming_landscape)
+		_credit.text = _landscapes[_incoming_landscape].credit
 		var transition := create_tween()
 		transition.tween_property(_incoming, "modulate:a", 1.0, TRANSITION_SECONDS)
 		await transition.finished
 		_current_landscape = _incoming_landscape
 		_incoming_landscape = ""
 		_current.texture = _incoming.texture
-		_credit.text = _landscapes[_current_landscape].credit
 		_incoming.modulate.a = 0.0
 		scenes_shown += 1
 

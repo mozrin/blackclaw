@@ -2,15 +2,34 @@ extends SceneTree
 ## Checks the startup deck, credits, and both crops for each slide.
 
 const Startup := preload("res://startup/startup.gd")
+const StartupScene := preload("res://startup/startup.tscn")
 
 
 func _initialize() -> void:
-	var result := _verify_artwork()
+	var result := _verify_fullscreen_scene()
+	if result.is_empty():
+		result = _verify_artwork()
 	if result.is_empty():
 		print("BLACKCLAW_STARTUP_ARTWORK_PASS")
 	else:
 		push_error(result)
 	quit(0 if result.is_empty() else 1)
+
+
+func _verify_fullscreen_scene() -> String:
+	var scene := StartupScene.instantiate()
+	var frame := scene.get_node("Frame") as Control
+	var current := frame.get_node("Artwork") as TextureRect
+	var incoming := frame.get_node("Incoming") as TextureRect
+	var covers_viewport := (
+		frame.anchor_right == 1.0 and frame.anchor_bottom == 1.0
+		and current.anchor_right == 1.0 and current.anchor_bottom == 1.0
+		and incoming.anchor_right == 1.0 and incoming.anchor_bottom == 1.0
+		and current.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		and incoming.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	)
+	scene.free()
+	return "" if covers_viewport else "Both startup images must cover the viewport."
 
 
 func _verify_artwork() -> String:
