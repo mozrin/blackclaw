@@ -107,6 +107,8 @@ static func _exercise(browser: Control) -> String:
 		if not bar.global_position.is_equal_approx(saved_position):
 			return "game bar stays fixed while scrolling"
 		browser.get_node("%ExampleID").pressed.emit()
+		if index == 0 and browser.get_node("%Identifier").text != "502511604703":
+			return "EverQuest II sample uses Mozrin on Maj’Dul"
 		if not await _idle(tree, query) or not results.visible:
 			return "guided lookup %d" % index
 		if index == 0 and browser._response.get("id") != "9007199254740993":
