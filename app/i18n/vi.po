@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Ngôn ngữ được xây dựng"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Tiếng Klingon của Marc Okrand, với tài liệu tham khảo từ Viện Ngôn ngữ Klingon. Vulcan Golic hiện đại của Mark R. Gardner và Viện Ngôn ngữ Vulcan. Quenya và Sindarin của J. R. R. Tolkien, với sự tham khảo của Neo-Elvish từ Paul Strack và Eldamo. Các phiên bản của Blackclaw là phiên bản thử nghiệm, có sẵn tiếng Anh cho bản sao kỹ thuật."
+msgstr "Tiếng Klingon của Marc Okrand, với tài liệu tham khảo từ Viện Ngôn ngữ Klingon. Vulcan Golic hiện đại của Mark R. Gardner và Viện Ngôn ngữ Vulcan. Quenya của J. R. R. Tolkien, với sự tham khảo của Neo-Elvish từ Paul Strack và Eldamo. Các phiên bản của Blackclaw là phiên bản thử nghiệm, có sẵn tiếng Anh cho bản sao kỹ thuật."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Công cụ và phông chữ"
@@ -654,3 +654,75 @@ msgstr "Blackclaw không thể bắt đầu. Hãy thử lại."
 
 msgid "STARTUP_RETRY"
 msgstr "Thử lại"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Người hạ gục gần nhất"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Chưa ghi nhận người hạ gục."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Không có dữ liệu về nhân vật được liên kết."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Không thể tải nhân vật được liên kết từ Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Khóa Census"
+
+msgid "FIELD_TIER"
+msgstr "Bậc"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "ID cây phát triển"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "ID mục phát triển"
+
+msgid "FIELD_ORDER"
+msgstr "Thứ tự"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Tên hồ sơ"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Điểm khả dụng"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Điểm đã dùng"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Điểm thú hộ vệ"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Điểm chế tạo khả dụng"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Điểm chế tạo đã dùng"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Điểm tập trung khả dụng"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Điểm tập trung đã dùng"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Điểm uy tín khả dụng"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Điểm uy tín đã dùng"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Điểm uy tín chế tạo khả dụng"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Điểm uy tín chế tạo đã dùng"
+
+msgid "FIELD_WARDROBE"
+msgstr "Tủ đồ"
+
+msgid "FIELD_WARDERS"
+msgstr "Thú hộ vệ"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Mục phát triển %s"

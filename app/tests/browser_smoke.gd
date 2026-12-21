@@ -107,10 +107,19 @@ static func _exercise(browser: Control) -> String:
 		if not bar.global_position.is_equal_approx(saved_position):
 			return "game bar stays fixed while scrolling"
 		browser.get_node("%ExampleID").pressed.emit()
+		if index == 0 and browser.get_node("%Identifier").text != "502511604703":
+			return "EverQuest II sample uses Mozrin on Maj’Dul"
 		if not await _idle(tree, query) or not results.visible:
 			return "guided lookup %d" % index
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
+		if index == 0:
+			var language_error := await _exercise_localized_advancements(browser, results)
+			if not language_error.is_empty():
+				return language_error
+			var relationship_error := await _exercise_last_killer(browser, results, query)
+			if not relationship_error.is_empty():
+				return relationship_error
 		browser.get_node("%Home").pressed.emit()
 		if bar.visible or not browser.get_node("%HomePage").visible or not browser.get_node("%Home").is_visible_in_tree():
 			return "sticky Home navigation"
@@ -165,7 +174,10 @@ static func _exercise(browser: Control) -> String:
 		return "full-page record drilldown"
 	if not _has_label(results, "9007199254740993"):
 		return "exact ID on record details page"
-	if not _open_field(results, "Children") or not _open_field(results, "Entry 1"):
+	var drilldown_error := _exercise_collection_drilldown(browser, results)
+	if not drilldown_error.is_empty():
+		return drilldown_error
+	if not _open_field(results, "Children") or not _open_field(results, "Nested"):
 		return "nested record drilldown"
 	if not _has_label(results, "9007199254740997"):
 		return "exact ID on nested details page"
@@ -243,8 +255,12 @@ static func _exercise(browser: Control) -> String:
 
 	var languages := browser.get_node("%Languages") as Button
 	var choices := browser.get_node("%LanguageList") as VBoxContainer
-	if choices.get_child_count() != 24 or not languages.text.is_empty() or languages.icon == null:
-		return "24-language globe picker"
+	if choices.get_child_count() != 23 or not languages.text.is_empty() or languages.icon == null:
+		return "23-language globe picker"
+	for option: Array in [["pt_BR", "Portuguese"], ["tlh", "Klingon"], ["qgv", "Vulcan"], ["qya", "Elvish"]]:
+		var index: int = browser.LANGUAGES.keys().find(option[0])
+		if index < 0 or choices.get_child(index).text != option[1]:
+			return "simplified language name " + option[1]
 	browser.get_node("%Home").pressed.emit()
 	_choose_game(browser, 0)
 	for index: int in choices.get_child_count():
@@ -259,6 +275,8 @@ static func _exercise(browser: Control) -> String:
 			return "language selection returns to the game and marks its choice"
 		if TranslationServer.get_locale() != expected or browser.tr("FIELD_DATABASE_ID_HELP") == "FIELD_DATABASE_ID_HELP":
 			return "locale activation and catalog " + expected
+		if expected != "en" and browser.tr("CENSUS_FIELD_KEY") == "Census key":
+			return "Census key caption uses the selected catalog " + expected
 		copyright.pressed.emit()
 		await tree.process_frame
 		var credits := browser.get_node("%CreditsPage") as VBoxContainer
@@ -269,10 +287,119 @@ static func _exercise(browser: Control) -> String:
 		browser.get_node("%Back").pressed.emit()
 		if not bar.visible or credits.visible:
 			return "credits Back returns to game " + expected
+		await tree.process_frame
+		if not copyright.has_focus():
+			return "credits Back restores footer focus " + expected
+		var footer_font := copyright.get_theme_font("font") as FontVariation
+		var footer_focus := copyright.get_theme_stylebox("focus") as StyleBoxFlat
+		if copyright.underline != LinkButton.UNDERLINE_MODE_NEVER or footer_font == null or footer_focus == null:
+			return "copyright has a separate focus outline without an underline"
+		if footer_font.spacing_top != 0 or footer_font.spacing_bottom != 0 or footer_focus.expand_margin_bottom <= 0:
+			return "copyright focus outline has clearance from the text"
 		if browser.is_layout_rtl() != (expected == "ar"):
 			return "locale direction " + expected
 	languages.pressed.emit()
 	choices.get_child(0).pressed.emit()
+	return ""
+
+
+static func _exercise_collection_drilldown(browser: Control, results: VBoxContainer) -> String:
+	var origin: String = results.current_title()
+	if not _open_field(results, "Empty Branch") or results.current_title() != origin:
+		return "empty descendants cannot open a detail page"
+	var focus := browser.get_viewport().gui_get_focus_owner()
+	if focus == null or focus.accessibility_name != "Empty Branch":
+		return "empty object highlights without offering details"
+	if not _open_field(results, "Mixed Branch") or results.current_title() != "Mixed Branch":
+		return "a collection containing data opens"
+	if not _open_field(results, "Entry 1") or results.current_title() != "Mixed Branch":
+		return "empty collection member stays on the collection page"
+	if not _open_field(results, "Entry 2") or not _open_field(results, "Values"):
+		return "nested data-bearing object and collection both open"
+	if not _has_label(results, "0") or not _has_label(results, browser.tr("NO")):
+		return "zero and false are preserved as data"
+	for level in 3:
+		browser.get_node("%Back").pressed.emit()
+	if results.current_title() != origin:
+		return "Back restores the originating record"
+	return ""
+
+
+static func _exercise_localized_advancements(browser: Control, results: VBoxContainer) -> String:
+	var title := browser.tr("FIELD_ALTERNATE_ADVANCEMENTS")
+	if not _open_field(results, title) or not _has_label(results, "alternateadvancements"):
+		return "object displays its exact key as data"
+	if not _open_field(results, title) or not _has_label(results, "Census key · alternateadvancement_list"):
+		return "advancement collection displays its exact key under the translated heading"
+	var end := Time.get_ticks_msec() + 6000
+	var advancement := "Magician's Aptitude"
+	while not _has_label(results, advancement) and Time.get_ticks_msec() < end:
+		await browser.get_tree().process_frame
+	if not _open_field(results, advancement) or not _has_label(results, "Advancement tree ID"):
+		return "advancement entries use the names from Census and readable field labels"
+	browser._apply_locale(1)
+	browser._update_language_text()
+	if not _has_label(results, "รหัสผังความก้าวหน้า") or not _has_label(results, "คีย์ Census · treeID"):
+		return "Thai translates the field label and preserves the Census key"
+	if results.current_title() != advancement:
+		return "changing language preserves the English game data"
+	browser._apply_locale(0)
+	browser._update_language_text()
+	for level in 3:
+		browser.get_node("%Back").pressed.emit()
+	return ""
+
+
+static func _exercise_last_killer(browser: Control, results: VBoxContainer, query: Button) -> String:
+	var tree := browser.get_tree()
+	var back: Button = browser.get_node("%Back")
+	var pvp_title := browser.tr("FIELD_PVP")
+	var killer_title := browser.tr("FIELD_LAST_KILLER")
+	if not _open_field(results, pvp_title) or not _open_field(results, killer_title):
+		return "unrecorded Last killer remains selectable"
+	if (
+		browser.get_node("%ResultTitle").text != pvp_title
+		or not _has_label(results, browser.tr("STATUS_NO_LAST_KILLER"))
+	):
+		return "unrecorded Last killer stays on the original page"
+	var focus := browser.get_viewport().gui_get_focus_owner()
+	if focus == null or focus.accessibility_name != killer_title:
+		return "unrecorded Last killer highlights without offering details"
+
+	for source in ["last-killer-source", "last-killer-unavailable"]:
+		browser.get_node("%Home").pressed.emit()
+		_choose_game(browser, 0)
+		browser.get_node("%Identifier").text = source
+		query.pressed.emit()
+		if not await _idle(tree, query):
+			return "Last killer source query"
+		if not _open_field(results, pvp_title) or not _open_field(results, killer_title):
+			return "recorded Last killer is selectable"
+		if browser.get_node("%ResultTitle").text != pvp_title:
+			return "Last killer waits for a record before navigating"
+		var origin: Dictionary = results._pages.back()
+		var end := Time.get_ticks_msec() + 6000
+		while origin.reference_messages.values().has("STATUS_QUERYING") and Time.get_ticks_msec() < end:
+			await tree.process_frame
+		if source == "last-killer-source":
+			if not _open_field(results, browser.tr("FIELD_NAME")) or not _has_label(results, "Killer Fixture"):
+				return "Last killer opens the related character from the SDK"
+			back.pressed.emit()
+			back.pressed.emit()
+			await tree.process_frame
+			focus = browser.get_viewport().gui_get_focus_owner()
+			if focus == null or not focus.accessibility_name.begins_with(killer_title + "."):
+				return "Last killer Back restores focus"
+		else:
+			if not _has_label(results, browser.tr("STATUS_LINKED_CHARACTER_UNAVAILABLE")):
+				return "Last killer explains an unavailable record inline"
+			if not _open_field(results, killer_title):
+				return "unavailable Last killer remains selectable"
+			focus = browser.get_viewport().gui_get_focus_owner()
+			if focus == null or focus.accessibility_name != killer_title:
+				return "unavailable Last killer highlights without offering details"
+		if browser.get_node("%ResultTitle").text != pvp_title or not browser._response.has("pvp"):
+			return "Last killer preserves the source PvP data"
 	return ""
 
 
@@ -341,7 +468,9 @@ static func _find_choice(parent: Node, title: String) -> Button:
 static func _open_field(results: VBoxContainer, title: String) -> bool:
 	for row: Node in results.get_children():
 		for child: Node in row.get_children():
-			if child is Button and child.accessibility_name.begins_with(title + "."):
+			if child is Button and (
+				child.accessibility_name == title or child.accessibility_name.begins_with(title + ".")
+			):
 				child.pressed.emit()
 				return true
 	return false

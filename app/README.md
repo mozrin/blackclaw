@@ -72,16 +72,22 @@ screens show the four cards in one row.
    plain-language labels for known fields and identify unfamiliar fields by
    their Census names. **Copy** copies the complete JSON or XML response.
    **Search details** shows the effective request with its service ID redacted.
+   Nested objects and collections open as long as they contain data. Empty
+   boxes can be selected and stay on the current page. Collection headings
+   show their exact Census key in a caption. Open an object to see its key
+   among the data fields. Game names and copied Census data retain their
+   source values.
+   In an EverQuest II character’s **Player-versus-player combat** section,
+   **Last killer** opens the linked character when Census returns a record.
+   An empty or unavailable reference stays on the PvP page with its status.
 4. **Show record image** loads an advertised public image. For a stand-alone
    image, choose **View a public Census image** and enter a path such as
    `/files/ps2/images/static/5391.png`. For PlanetSide events, enter a
    character or world ID and event names. **Stop stream** closes the subscription.
 
-Tap the globe to open the full-page language picker. It offers the 20 core
-interface languages plus experimental Klingon, Golic Vulcan, Quenya, and
-Sindarin. Choosing a language returns you to the screen you were on. Longer technical copy in the
-experimental languages may fall back to English. Arabic uses right-to-left
-layout. The collection picker translates common
+Tap the globe to open the language picker. It offers 23 interface languages,
+including Klingon, Vulcan, and Elvish (Quenya). Choosing a language returns
+you to the screen you were on. Arabic uses right-to-left layout. The collection picker translates common
 labels, and its info buttons explain them and show the exact Census name.
 A translated label still searches the same collection. Census sometimes
 supplies translations of record values. The documented `c:lang` option can

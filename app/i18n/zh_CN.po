@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "人工语言"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "克林贡语，作者：Marc Okrand，参考资料来自克林贡语言学院。现代 Golic Vulcan，马克·R·加德纳 (Mark R. Gardner) 和瓦肯语言学院 (Vulcan Language Institute)。 J. R. R. 托尔金 (J. R. R. Tolkien) 的昆雅语和辛达林语，以及 Paul Strack 和 Eldamo 的新精灵语参考资料。 Blackclaw 的版本是实验性的，技术版本有英文版本。"
+msgstr "克林贡语，作者：Marc Okrand，参考资料来自克林贡语言学院。现代 Golic Vulcan，马克·R·加德纳 (Mark R. Gardner) 和瓦肯语言学院 (Vulcan Language Institute)。 J. R. R. 托尔金 (J. R. R. Tolkien) 的昆雅语，以及 Paul Strack 和 Eldamo 的新精灵语参考资料。 Blackclaw 的版本是实验性的，技术版本有英文版本。"
 
 msgid "CREDITS_SOFTWARE"
 msgstr "引擎和字体"
@@ -654,3 +654,75 @@ msgstr "黑爪无法启动。再试一次。"
 
 msgid "STARTUP_RETRY"
 msgstr "再试一次"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "上次击杀者"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "未记录击杀者。"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "关联角色不可用。"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "无法从 Census 加载关联角色。"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Census 键"
+
+msgid "FIELD_TIER"
+msgstr "等级"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "进阶树 ID"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "进阶项目 ID"
+
+msgid "FIELD_ORDER"
+msgstr "顺序"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "配置名称"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "可用点数"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "已用点数"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "守护兽点数"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "可用制作点数"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "已用制作点数"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "可用专注点数"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "已用专注点数"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "可用声望点数"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "已用声望点数"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "可用制作声望点数"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "已用制作声望点数"
+
+msgid "FIELD_WARDROBE"
+msgstr "衣柜"
+
+msgid "FIELD_WARDERS"
+msgstr "守护兽"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "进阶项目 %s"

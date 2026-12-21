@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Holmey chenmoHlu'bogh"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "tlhIngan Hol chenmoH Marc Okrand. De' nob Klingon Language Institute. Modern Golic Vulcan chenmoH Mark R. Gardner, Vulcan Language Institute je. Quenya, Sindarin je chenmoH J. R. R. Tolkien. Elvish De' nob Paul Strack, Eldamo je. Holmeyvam chov Blackclaw. De' 'opDaq DIvI' Hol lo'lu'."
+msgstr "tlhIngan Hol chenmoH Marc Okrand. De' nob Klingon Language Institute. Modern Golic Vulcan chenmoH Mark R. Gardner, Vulcan Language Institute je. Quenya chenmoH J. R. R. Tolkien. Elvish De' nob Paul Strack, Eldamo je. Holmeyvam chov Blackclaw. De' 'opDaq DIvI' Hol lo'lu'."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "pat ngutlh mIlloghmey je"
@@ -654,3 +654,75 @@ msgstr "taghbe' Blackclaw. yInIDqa'."
 
 msgid "STARTUP_RETRY"
 msgstr "yInIDqa'"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Census ngaSba' De' pong"
+
+msgid "FIELD_TIER"
+msgstr "patlh"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "DubmeH Sor pong"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "DubmeH Doch pong"
+
+msgid "FIELD_ORDER"
+msgstr "mIw"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "ghantoH pong"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "lo'laHbogh pe''e'"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "lo'pu'bogh pe''e'"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "QanwI' pe'"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "chenmoHmeH pe' lo'laHbogh"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "chenmoHmeH pe' lo'pu'bogh"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "buSmeH pe' lo'laHbogh"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "buSmeH pe' lo'pu'bogh"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "quv pe' lo'laHbogh"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "quv pe' lo'pu'bogh"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "chenmoHmeH quv pe' lo'laHbogh"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "chenmoHmeH quv pe' lo'pu'bogh"
+
+msgid "FIELD_WARDROBE"
+msgstr "Sut ngaSwI'"
+
+msgid "FIELD_WARDERS"
+msgstr "QanwI'pu'"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "DubmeH Doch %s"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "HoHwI' Qav"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "HoHwI' qawlu'be'."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "ghotvam De' tu'lu'be'."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Censusvo' ghotvam De' SuqlaHbe'."

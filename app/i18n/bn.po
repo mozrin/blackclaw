@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "নির্মিত ভাষা"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "মার্ক ওক্রান্ডের ক্লিংগন, ক্লিঙ্গন ল্যাঙ্গুয়েজ ইনস্টিটিউট থেকে রেফারেন্স সহ। মার্ক আর গার্ডনার এবং ভলকান ভাষা ইনস্টিটিউটের আধুনিক গোলিক ভলকান। পল স্ট্র্যাক এবং এলডামো থেকে নিও-এলভিশ রেফারেন্স সহ জে.আর.আর. টলকিয়েনের কুয়েনিয়া এবং সিন্ডারিন। ব্ল্যাকক্লের সংস্করণগুলি পরীক্ষামূলক, প্রযুক্তিগত অনুলিপির জন্য ইংরেজি উপলব্ধ।"
+msgstr "মার্ক ওক্রান্ডের ক্লিংগন, ক্লিঙ্গন ল্যাঙ্গুয়েজ ইনস্টিটিউট থেকে রেফারেন্স সহ। মার্ক আর গার্ডনার এবং ভলকান ভাষা ইনস্টিটিউটের আধুনিক গোলিক ভলকান। পল স্ট্র্যাক এবং এলডামো থেকে নিও-এলভিশ রেফারেন্স সহ জে.আর.আর. টলকিয়েনের কুয়েনিয়া। ব্ল্যাকক্লের সংস্করণগুলি পরীক্ষামূলক, প্রযুক্তিগত অনুলিপির জন্য ইংরেজি উপলব্ধ।"
 
 msgid "CREDITS_SOFTWARE"
 msgstr "ইঞ্জিন এবং ফন্ট"
@@ -654,3 +654,75 @@ msgstr "ব্ল্যাকক্লো শুরু করতে পারে
 
 msgid "STARTUP_RETRY"
 msgstr "আবার চেষ্টা করুন"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "শেষবার যিনি পরাজিত করেছেন"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "পরাজিতকারীর কোনো রেকর্ড নেই।"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "সংশ্লিষ্ট চরিত্রটি পাওয়া যাচ্ছে না।"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census থেকে সংশ্লিষ্ট চরিত্রটি লোড করা যায়নি।"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Census কী"
+
+msgid "FIELD_TIER"
+msgstr "স্তর"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "উন্নয়ন বৃক্ষের আইডি"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "উন্নয়নের আইডি"
+
+msgid "FIELD_ORDER"
+msgstr "ক্রম"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "প্রোফাইলের নাম"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "ব্যবহারযোগ্য পয়েন্ট"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "ব্যয় করা পয়েন্ট"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "রক্ষকের পয়েন্ট"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "ব্যবহারযোগ্য নির্মাণ পয়েন্ট"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "ব্যয় করা নির্মাণ পয়েন্ট"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "ব্যবহারযোগ্য মনোযোগ পয়েন্ট"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "ব্যয় করা মনোযোগ পয়েন্ট"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "ব্যবহারযোগ্য মর্যাদা পয়েন্ট"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "ব্যয় করা মর্যাদা পয়েন্ট"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "ব্যবহারযোগ্য নির্মাণ মর্যাদা পয়েন্ট"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "ব্যয় করা নির্মাণ মর্যাদা পয়েন্ট"
+
+msgid "FIELD_WARDROBE"
+msgstr "পোশাক সংগ্রহ"
+
+msgid "FIELD_WARDERS"
+msgstr "রক্ষক"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "উন্নয়ন %s"

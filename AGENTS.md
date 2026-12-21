@@ -18,9 +18,10 @@ English is the fallback. Arabic requires right-to-left layout. Check all
 enabled catalogs before export and localize new controls, accessibility labels,
 help and status messages when introducing them.
 
-The globe menu also offers Klingon, Golic Vulcan, Quenya and Sindarin as
-experimental localizations, with English as the fallback for gaps. Keep their
-primary navigation and the in-app credits available in each language.
+The globe menu also offers Klingon, Vulcan and Elvish (Quenya). Keep all
+app-owned interface strings and the in-app credits available in each of
+the 23 enabled catalogs. Game data and exact Census keys stay in the
+source data language.
 
 ## App preview
 

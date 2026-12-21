@@ -84,8 +84,19 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
                 return
             self.send_fixture("empty" if page == "2" else "collection")
             return
+        if (namespace, collection) == ("eq2", "alternateadvancement"):
+            self.send_fixture("eq2_advancement" if parameters.get("id") == ["11"] else "empty")
+            return
         if (namespace, collection) == ("eq2", "character"):
-            variants = {"missing": "empty", "omitted": "omitted_level", "null": "null_level"}
+            variants = {
+                "missing": "empty",
+                "omitted": "omitted_level",
+                "null": "null_level",
+                "last-killer-source": "eq2_killer_source",
+                "last-killer-unavailable": "eq2_unavailable_killer_source",
+                "2628522413616": "eq2_killer",
+                "2628522413617": "empty",
+            }
             identifier = identifiers[0] if identifiers else parameters.get("id", [""])[0]
             self.send_fixture(variants.get(identifier, "eq2_character"))
             return

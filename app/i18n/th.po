@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "ภาษาที่สร้างขึ้น"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "คลิงออนโดย Marc Okrand อ้างอิงจากสถาบันภาษาคลิงออน Modern Golic Vulcan โดย Mark R. Gardner และ Vulcan Language Institute Quenya และ Sindarin โดย J. R. R. Tolkien โดยมีการอ้างอิงจาก Neo-Elvish จาก Paul Strack และ Eldamo เวอร์ชันของ Blackclaw เป็นเวอร์ชันทดลอง โดยมีภาษาอังกฤษสำหรับสำเนาทางเทคนิค"
+msgstr "คลิงออนโดย Marc Okrand อ้างอิงจากสถาบันภาษาคลิงออน Modern Golic Vulcan โดย Mark R. Gardner และ Vulcan Language Institute Quenya โดย J. R. R. Tolkien โดยมีการอ้างอิงจาก Neo-Elvish จาก Paul Strack และ Eldamo เวอร์ชันของ Blackclaw เป็นเวอร์ชันทดลอง โดยมีภาษาอังกฤษสำหรับสำเนาทางเทคนิค"
 
 msgid "CREDITS_SOFTWARE"
 msgstr "เครื่องยนต์และแบบอักษร"
@@ -654,3 +654,75 @@ msgstr "แบล็คคลอว์ไม่สามารถเริ่ม
 
 msgid "STARTUP_RETRY"
 msgstr "ลองอีกครั้ง"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "ผู้สังหารล่าสุด"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "ไม่มีบันทึกผู้สังหาร"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "ไม่พบข้อมูลตัวละครที่เชื่อมโยง"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "ไม่สามารถโหลดข้อมูลตัวละครที่เชื่อมโยงจาก Census ได้"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "คีย์ Census"
+
+msgid "FIELD_TIER"
+msgstr "ระดับขั้น"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "รหัสผังความก้าวหน้า"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "รหัสความก้าวหน้า"
+
+msgid "FIELD_ORDER"
+msgstr "ลำดับ"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "ชื่อชุดการตั้งค่า"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "แต้มที่ใช้ได้"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "แต้มที่ใช้ไป"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "แต้มสัตว์คู่หู"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "แต้มงานคราฟต์ที่ใช้ได้"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "แต้มงานคราฟต์ที่ใช้ไป"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "แต้มโฟกัสที่ใช้ได้"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "แต้มโฟกัสที่ใช้ไป"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "แต้มเกียรติยศที่ใช้ได้"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "แต้มเกียรติยศที่ใช้ไป"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "แต้มเกียรติยศงานคราฟต์ที่ใช้ได้"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "แต้มเกียรติยศงานคราฟต์ที่ใช้ไป"
+
+msgid "FIELD_WARDROBE"
+msgstr "ตู้เสื้อผ้า"
+
+msgid "FIELD_WARDERS"
+msgstr "สัตว์คู่หู"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "ความก้าวหน้า %s"

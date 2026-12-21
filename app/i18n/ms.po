@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Bahasa yang dibina"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon oleh Marc Okrand, dengan rujukan dari Institut Bahasa Klingon. Vulcan Golic Moden oleh Mark R. Gardner dan Institut Bahasa Vulcan. Quenya dan Sindarin oleh J. R. R. Tolkien, dengan rujukan Neo-Elvish daripada Paul Strack dan Eldamo. Versi Blackclaw adalah percubaan, dengan bahasa Inggeris tersedia untuk salinan teknikal."
+msgstr "Klingon oleh Marc Okrand, dengan rujukan dari Institut Bahasa Klingon. Vulcan Golic Moden oleh Mark R. Gardner dan Institut Bahasa Vulcan. Quenya oleh J. R. R. Tolkien, dengan rujukan Neo-Elvish daripada Paul Strack dan Eldamo. Versi Blackclaw adalah percubaan, dengan bahasa Inggeris tersedia untuk salinan teknikal."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Enjin dan fon"
@@ -654,3 +654,75 @@ msgstr "Blackclaw tidak boleh bermula. Cuba lagi."
 
 msgid "STARTUP_RETRY"
 msgstr "Cuba lagi"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Pembunuh terakhir"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Tiada pembunuh direkodkan."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Data watak berkaitan tidak tersedia."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Watak berkaitan tidak dapat dimuatkan daripada Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Kunci Census"
+
+msgid "FIELD_TIER"
+msgstr "Peringkat"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "ID pohon kemajuan"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "ID kemajuan"
+
+msgid "FIELD_ORDER"
+msgstr "Turutan"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Nama profil"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Mata tersedia"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Mata digunakan"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Mata warder"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Mata kraftangan tersedia"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Mata kraftangan digunakan"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Mata fokus tersedia"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Mata fokus digunakan"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Mata prestij tersedia"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Mata prestij digunakan"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Mata prestij kraftangan tersedia"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Mata prestij kraftangan digunakan"
+
+msgid "FIELD_WARDROBE"
+msgstr "Almari pakaian"
+
+msgid "FIELD_WARDERS"
+msgstr "Warder"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Kemajuan %s"

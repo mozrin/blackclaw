@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Langues construites"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon par Marc Okrand, avec des références du Klingon Language Institute. Modern Golic Vulcan par Mark R. Gardner et le Vulcan Language Institute. Quenya et Sindarin de J. R. R. Tolkien, avec des références néo-elfiques de Paul Strack et Eldamo. Les versions de Blackclaw sont expérimentales, l'anglais étant disponible pour la copie technique."
+msgstr "Klingon par Marc Okrand, avec des références du Klingon Language Institute. Modern Golic Vulcan par Mark R. Gardner et le Vulcan Language Institute. Quenya de J. R. R. Tolkien, avec des références néo-elfiques de Paul Strack et Eldamo. Les versions de Blackclaw sont expérimentales, l'anglais étant disponible pour la copie technique."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Moteur et polices"
@@ -654,3 +654,75 @@ msgstr "Blackclaw ne pouvait pas démarrer. Essayer à nouveau."
 
 msgid "STARTUP_RETRY"
 msgstr "Essayer à nouveau"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Dernier adversaire fatal"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Aucun adversaire fatal enregistré."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Le personnage associé est indisponible."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Impossible de charger le personnage associé depuis Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Clé Census"
+
+msgid "FIELD_TIER"
+msgstr "Rang"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "Identifiant de l’arbre de progression"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "Identifiant de la progression"
+
+msgid "FIELD_ORDER"
+msgstr "Ordre"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Nom du profil"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Points disponibles"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Points dépensés"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Points de gardien"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Points d’artisanat disponibles"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Points d’artisanat dépensés"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Points de concentration disponibles"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Points de concentration dépensés"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Points de prestige disponibles"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Points de prestige dépensés"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Points de prestige d’artisanat disponibles"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Points de prestige d’artisanat dépensés"
+
+msgid "FIELD_WARDROBE"
+msgstr "Garde-robe"
+
+msgid "FIELD_WARDERS"
+msgstr "Gardiens"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Progression %s"

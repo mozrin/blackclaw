@@ -8,7 +8,18 @@ const FIELD_LABELS := {
 	"dbid": "FIELD_DATABASE_ID", "secondarytradeskills": "FIELD_SECONDARY_TRADES",
 	"tradeskills": "FIELD_TRADES", "stats": "FIELD_STATS", "statistics": "FIELD_STATISTICS",
 	"pvp": "FIELD_PVP", "alternateadvancements": "FIELD_ALTERNATE_ADVANCEMENTS",
+	"alternateadvancement_list": "FIELD_ALTERNATE_ADVANCEMENTS",
 	"orderedalternateadvancement_list": "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED",
+	"tier": "FIELD_TIER", "treeID": "FIELD_ADVANCEMENT_TREE_ID", "treeid": "FIELD_ADVANCEMENT_TREE_ID",
+	"nodeid": "FIELD_ADVANCEMENT_ID", "order": "FIELD_ORDER", "profilename": "FIELD_PROFILE_NAME",
+	"availablepoints": "FIELD_AVAILABLE_POINTS", "spentpoints": "FIELD_SPENT_POINTS",
+	"warderpoints": "FIELD_WARDER_POINTS", "tsavailablepoints": "FIELD_CRAFTING_POINTS_AVAILABLE",
+	"tsspentpoints": "FIELD_CRAFTING_POINTS_SPENT", "focusavailablepoints": "FIELD_FOCUS_POINTS_AVAILABLE",
+	"focusspentpoints": "FIELD_FOCUS_POINTS_SPENT", "prestigeavailablepoints": "FIELD_PRESTIGE_POINTS_AVAILABLE",
+	"prestigespentpoints": "FIELD_PRESTIGE_POINTS_SPENT",
+	"tsprestigeavailablepoints": "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE",
+	"tsprestigespentpoints": "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT",
+	"wardrobeslot_list": "FIELD_WARDROBE", "warder_list": "FIELD_WARDERS",
 	"equipmentslot_list": "FIELD_EQUIPMENT", "appearanceslot_list": "FIELD_APPEARANCE",
 	"equipped_mount": "FIELD_EQUIPPED_MOUNT", "mount_list": "FIELD_MOUNTS",
 	"equipped_familiar": "FIELD_EQUIPPED_FAMILIAR", "familiar_list": "FIELD_FAMILIARS",
@@ -36,6 +47,9 @@ const FIELD_HELP := {
 const EQ2_ONLY := ["dbid", "ts", "last_update", "playedtime", "crc", "visible", "type", "id"]
 
 @export var scroll: ScrollContainer
+
+var resolve_reference: Callable
+var resolve_advancement_names: Callable
 
 var _pages: Array[Dictionary] = []
 var _rows: Array = []
@@ -97,13 +111,26 @@ func _render(position := 0, focus_index := -1) -> void:
 	_more = null
 	_shown = 0
 	var page: Dictionary = _pages.back()
+	var page_key: String = page.get("row", {}).get("key", "")
 	var value: Variant = page.value
 	if value is Dictionary:
+		if not page_key.is_empty():
+			_rows.append({"label": "CENSUS_FIELD_KEY", "value": page_key, "help": ""})
 		for key: String in value:
 			_rows.append(_describe(key, value[key], page.get("list_key", "") == key, _pages.size() == 1))
 	elif value is Array:
+		if not page_key.is_empty():
+			add_child(_label(_key_caption(page_key), "RecordKey"))
+		var advancement_names: Dictionary = page.get("advancement_names", {})
 		for index: int in value.size():
-			_rows.append({"label": "LIST_ENTRY", "number": index + 1, "value": value[index], "help": ""})
+			var entry: Variant = value[index]
+			var row := {"label": "LIST_ENTRY", "number": index + 1, "value": entry, "help": ""}
+			if page_key == "alternateadvancement_list" and entry is Dictionary:
+				row.label = "FIELD_ADVANCEMENT_ENTRY"
+				row.number = _value_text(entry.get("id"))
+				var tree_names: Dictionary = advancement_names.get(_value_text(entry.get("treeID")), {})
+				row.entry_name = tree_names.get(row.number, "")
+			_rows.append(row)
 	if not page.get("metadata", {}).is_empty():
 		_rows.append({"label": "RESPONSE_INFORMATION", "value": page.metadata, "help": ""})
 	_append_rows()
@@ -114,24 +141,63 @@ func _render(position := 0, focus_index := -1) -> void:
 
 func _describe(key: String, value: Variant, record_list: bool, root_field: bool) -> Dictionary:
 	if record_list:
-		return {"label": "MATCHING_RECORDS", "value": value, "help": ""}
+		return {"key": key, "label": "MATCHING_RECORDS", "value": value, "help": ""}
+	if _eq2_character and key == "last_killer" and _pages.back().get("row", {}).get("key") == "pvp":
+		if not (value is Dictionary or value is Array):
+			return _last_killer_row(value)
 	var label_key: String = FIELD_LABELS.get(key, "")
 	var help_key: String = FIELD_HELP.get(key, "")
 	if key in EQ2_ONLY and not (_eq2_character and root_field):
 		label_key = "" if key != "id" else "FIELD_PUBLIC_ID"
 		help_key = ""
+	if key == "id" and _pages.back().get("row", {}).get("label") == "FIELD_ADVANCEMENT_ENTRY":
+		label_key = "FIELD_ADVANCEMENT_ID"
 	return {
-		"label": label_key, "raw_title": key.replace("_", " ").capitalize(),
+		"key": key, "label": label_key, "raw_title": key.replace("_", " ").capitalize(),
 		"value": value,
-		"help": tr("UNKNOWN_FIELD_HELP") % key if label_key.is_empty() else ("" if help_key.is_empty() else tr(help_key)),
+		"help": "" if help_key.is_empty() else tr(help_key),
+	}
+
+
+func _last_killer_row(value: Variant) -> Dictionary:
+	var character: Dictionary = _pages[_pages.size() - 2].value
+	var location: Variant = character.get("locationdata")
+	var world: Variant = location.get("worldid") if location is Dictionary else null
+	var database_id := _value_text(value) if _has_data(value) else ""
+	var unrecorded := database_id in ["", "-1", "0", "4294967295"]
+	return {
+		"key": "last_killer", "label": "FIELD_LAST_KILLER", "value": value, "help": "",
+		"value_label": "STATUS_NO_LAST_KILLER" if unrecorded else "",
+		"reference": {
+			"database_id": database_id, "unrecorded": unrecorded,
+			"world_id": _value_text(world), "source_id": _value_text(character.get("id")),
+		},
 	}
 
 
 func _title(row: Dictionary) -> String:
+	if row.has("number"):
+		var entry_name: String = row.get("entry_name", "")
+		if entry_name.is_empty() and row.value is Dictionary:
+			entry_name = _english_record_name(row.value)
+		return tr(row.label) % row.number if entry_name.is_empty() else entry_name
 	if String(row.label).is_empty():
-		return row.raw_title
-	var title := tr(row.label)
-	return title % row.number if row.has("number") else title
+		if TranslationServer.get_locale().get_slice("_", 0) == "en":
+			return row.raw_title
+		if row.value is Array:
+			return tr("ARRAY")
+		return tr("OBJECT") if row.value is Dictionary else tr("FIELD")
+	return tr(row.label)
+
+
+func _english_record_name(record: Dictionary) -> String:
+	for key in ["profilename", "displayname", "display_name", "name"]:
+		var entry: Variant = record.get(key)
+		if entry is Dictionary:
+			entry = entry.get("en", entry.get("first", ""))
+		if entry is String and not entry.strip_edges().is_empty():
+			return entry
+	return ""
 
 
 func _append_rows() -> void:
@@ -160,23 +226,38 @@ func _show_more() -> void:
 func _add_row(row: Dictionary, index: int) -> void:
 	var value: Variant = row.value
 	var group := value is Dictionary or value is Array
-	var opens: bool = group and not value.is_empty()
+	var reference: Dictionary = row.get("reference", {})
+	var has_reference := not reference.is_empty()
+	var can_select := group or has_reference
+	var message: String = _pages.back().get("reference_messages", {}).get(index, "")
+	var opens: bool = (group and _has_data(value)) or (
+		has_reference and not reference.unrecorded and message != "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+	)
 	var labels := VBoxContainer.new()
 	labels.add_theme_constant_override("separation", 3)
 	labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	labels.add_child(_label(_title(row), "RecordField"))
-	if not opens:
-		var detail := _label(_value_text(value), "RecordHint" if group else "RecordValue")
+	if not opens or has_reference:
+		var value_label: String = row.get("value_label", "")
+		var detail_text := _value_text(value) if value_label.is_empty() else tr(value_label)
+		if group and not opens:
+			detail_text = tr("NOTHING_LISTED")
+		var detail := _label(detail_text, "RecordHint" if group else "RecordValue")
 		detail.text_direction = Control.TEXT_DIRECTION_AUTO
 		labels.add_child(detail)
 	if not String(row.help).is_empty():
 		labels.add_child(_label(row.help, "RecordHint"))
+	if not message.is_empty():
+		labels.add_child(_label(tr(message), "RecordHint"))
+	var source_key: String = row.get("key", "")
+	if not source_key.is_empty() and (not value is Dictionary or not opens):
+		labels.add_child(_label(_key_caption(source_key), "RecordKey"))
 
 	var section := PanelContainer.new()
 	section.theme_type_variation = &"RecordValuePanel"
 	section.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not opens:
+	if not can_select:
 		add_child(section)
 		section.add_child(labels)
 		return
@@ -190,16 +271,22 @@ func _add_row(row: Dictionary, index: int) -> void:
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	section.add_child(content)
 	content.add_child(labels)
-	var arrow := _label("‹" if is_layout_rtl() else "›", "RecordArrow")
-	arrow.autowrap_mode = TextServer.AUTOWRAP_OFF
-	arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	content.add_child(arrow)
+	if opens:
+		var arrow := _label("‹" if is_layout_rtl() else "›", "RecordArrow")
+		arrow.autowrap_mode = TextServer.AUTOWRAP_OFF
+		arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		content.add_child(arrow)
 	var button := Button.new()
 	button.theme_type_variation = &"RecordLink"
 	button.custom_minimum_size.y = 52
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.accessibility_name = "%s. %s" % [_title(row), tr("VIEW_DETAILS")]
-	button.accessibility_description = row.help
+	button.accessibility_name = _title(row)
+	if opens:
+		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		button.accessibility_name += ". " + tr("VIEW_DETAILS")
+	var description_key: String = row.get("value_label", "") if message.is_empty() else message
+	button.accessibility_description = row.help if description_key.is_empty() else tr(description_key)
+	if not source_key.is_empty():
+		button.accessibility_description += " " + _key_caption(source_key)
 	button.pressed.connect(_open.bind(row, index))
 	clickable.add_child(button)
 	_buttons[index] = button
@@ -213,6 +300,10 @@ func _label(text: String, variation: StringName) -> Label:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
+
+
+func _key_caption(key: String) -> String:
+	return "%s · %s" % [tr("CENSUS_FIELD_KEY"), key]
 
 
 func _value_text(value: Variant) -> String:
@@ -229,6 +320,48 @@ func _value_text(value: Variant) -> String:
 	return JSON.stringify(value)
 
 
+func _has_data(value: Variant) -> bool:
+	if value is Dictionary or value is Array:
+		var entries: Array = value.values() if value is Dictionary else value
+		for entry: Variant in entries:
+			if _has_data(entry):
+				return true
+		return false
+	if value is String:
+		return not value.strip_edges().is_empty()
+	return value != null
+
+
 func _open(row: Dictionary, index: int) -> void:
-	_pages.append({"value": row.value, "row": row, "scroll": scroll.scroll_vertical, "index": index})
+	focus_row(index)
+	var value: Variant = row.value
+	var reference: Dictionary = row.get("reference", {})
+	if reference.is_empty() and not _has_data(value):
+		return
+	if not reference.is_empty():
+		var origin: Dictionary = _pages.back()
+		var messages: Dictionary = origin.get("reference_messages", {})
+		if reference.unrecorded or not resolve_reference.is_valid() or (
+			messages.get(index, "") in ["STATUS_QUERYING", "STATUS_LINKED_CHARACTER_UNAVAILABLE"]
+		):
+			return
+		origin.reference_messages = messages
+		messages[index] = "STATUS_QUERYING"
+		var result: Dictionary = await resolve_reference.call(reference)
+		messages.erase(index)
+		if _pages.is_empty() or not is_same(_pages.back(), origin) or not is_visible_in_tree():
+			return
+		if not _has_data(result.get("document")):
+			messages[index] = result.get("message", "STATUS_LINKED_CHARACTER_UNAVAILABLE")
+			_render(scroll.scroll_vertical, index)
+			return
+		value = result.document
+	var page := {"value": value, "row": row, "scroll": scroll.scroll_vertical, "index": index}
+	_pages.append(page)
 	_render()
+	if _eq2_character and row.get("key") == "alternateadvancement_list" and value is Array and resolve_advancement_names.is_valid():
+		page.advancement_names = await resolve_advancement_names.call(value)
+		if not _pages.is_empty() and is_same(_pages.back(), page) and is_visible_in_tree():
+			var focused := get_viewport().gui_get_focus_owner()
+			var focus_index: int = _buttons.find_key(focused) if focused in _buttons.values() else -1
+			_render(scroll.scroll_vertical, focus_index)
