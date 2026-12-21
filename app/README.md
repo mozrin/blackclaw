@@ -5,11 +5,12 @@ game to find an EverQuest II character, a PlanetSide 2 item, a DC Universe
 Online character, or a Magic Online tournament. The browser is a read-only
 reference app for the public [GDScript SDK](../packages/gdscript/).
 
-[Phone layout](screenshots/phone.jpeg) · [Tablet layout](screenshots/tablet.jpeg) ·
+[Phone layout](screenshots/phone.jpeg) · [Landscape layout](screenshots/phone-landscape.jpeg) ·
+[Tablet layout](screenshots/tablet.jpeg) ·
 [Desktop layout](screenshots/desktop.jpeg) · [Phone results](screenshots/phone-record.jpeg) ·
 [Collection help](screenshots/phone-collection.jpeg) ·
 [EverQuest II game bar](screenshots/phone-game.jpeg) ·
-[Arabic game bar](screenshots/phone-game-arabic.jpeg) ·
+[Arabic homepage](screenshots/phone-arabic.jpeg) · [Arabic game bar](screenshots/phone-game-arabic.jpeg) ·
 [Language picker](screenshots/phone-language-picker.jpeg) ·
 [Credits](screenshots/phone-credits.jpeg) ·
 [Startup artwork](screenshots/phone-startup.jpeg)
@@ -50,6 +51,10 @@ use the ID for this session. Change the ID under **Advanced options** →
 PlanetSide live events require a personal service ID.
 
 ## Find and inspect data
+
+The four games fill Home between the header and footer. All four cards and
+**Other Census data source** are visible without scrolling. Wide landscape
+screens show the four cards in one row.
 
 1. Select a game from Home. The game artwork folds into a slim, sticky bar under
    the Blackclaw title. PlanetSide 2 shows separate PC, US PlayStation and EU

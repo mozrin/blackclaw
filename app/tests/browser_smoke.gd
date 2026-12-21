@@ -49,8 +49,11 @@ static func _exercise(browser: Control) -> String:
 	var header := browser.get_node("%Brand").get_parent().get_parent() as Control
 	var viewport := browser.get_node("%Viewport") as ScrollContainer
 	var copyright := browser.get_node("%Copyright") as LinkButton
-	if bar.visible or browser.get_node("%QueryPanel").visible or not browser.get_node("%Games").visible:
-		return "home contains only the game and namespace chooser"
+	await tree.process_frame
+	if bar.visible or browser.get_node("%QueryPanel").visible or viewport.visible:
+		return "home uses a fixed game chooser outside the scroll container"
+	if not _home_fills_screen(browser):
+		return "four equal cards fill the home grid and keep Other visible"
 	if not browser._collection_requests.is_empty():
 		return "home waits for a game selection before discovery"
 	_choose_game(browser, 1)
@@ -93,7 +96,7 @@ static func _exercise(browser: Control) -> String:
 	for index: int in 4:
 		_choose_game(browser, index)
 		await tree.process_frame
-		if not bar.visible or browser.get_node("%Hero").visible or browser.get_node("%Games").visible:
+		if not bar.visible or browser.get_node("%HomePage").visible or browser.get_node("%Games").is_visible_in_tree():
 			return "game opens its own screen"
 		if absf(bar.position.y - header.size.y) > 1.0 or absf(bar.size.y - header.size.y * 0.5) > 3.0:
 			return "compact secondary game bar under the main header"
@@ -109,7 +112,7 @@ static func _exercise(browser: Control) -> String:
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
 		browser.get_node("%Home").pressed.emit()
-		if bar.visible or not browser.get_node("%Hero").visible or not browser.get_node("%Home").is_visible_in_tree():
+		if bar.visible or not browser.get_node("%HomePage").visible or not browser.get_node("%Home").is_visible_in_tree():
 			return "sticky Home navigation"
 	browser.get_node("%Games").game_selected.emit(1)
 	if not browser.get_node("%PlatformPage").visible or heading.text != "PlanetSide 2":
@@ -271,6 +274,31 @@ static func _exercise(browser: Control) -> String:
 	languages.pressed.emit()
 	choices.get_child(0).pressed.emit()
 	return ""
+
+
+static func _home_fills_screen(browser: Control) -> bool:
+	var home: Control = browser.get_node("%HomePage")
+	var gallery: GridContainer = browser.get_node("%Games")
+	var other: Control = browser.get_node("%OtherNamespace")
+	if not home.is_visible_in_tree() or not gallery.is_visible_in_tree() or not other.is_visible_in_tree():
+		return false
+	if gallery.get_child_count() != 4:
+		return false
+	var first := (gallery.get_child(0) as Button).get_global_rect()
+	var occupied := first
+	for child: Button in gallery.get_children():
+		var rect := child.get_global_rect()
+		if absf(rect.size.x - first.size.x) > 1.0 or absf(rect.size.y - first.size.y) > 1.0:
+			return false
+		occupied = occupied.merge(rect)
+	var grid := gallery.get_global_rect()
+	var frame := home.get_global_rect()
+	var custom_source := other.get_global_rect()
+	return occupied.position.distance_to(grid.position) <= 1.0 \
+		and occupied.end.distance_to(grid.end) <= 2.0 \
+		and frame.encloses(custom_source) \
+		and absf(grid.end.y + 8.0 - custom_source.position.y) <= 1.0 \
+		and absf(frame.end.y - custom_source.end.y - 8.0) <= 1.0
 
 
 static func _choose_game(browser: Control, index: int) -> void:

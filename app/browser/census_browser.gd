@@ -115,8 +115,6 @@ func _ready() -> void:
 	_setup_languages()
 	_setup_controls()
 	_restore_service()
-	%HeroArt.texture = GameGallery.artwork(0)
-	%HeroShade.texture = GameGallery.shade(true)
 	_show_game(-1)
 	_update_language_text()
 	_update_layout()
@@ -378,7 +376,6 @@ func _update_language_text() -> void:
 	_languages.tooltip_text = tr("LANGUAGE")
 	_languages.accessibility_name = tr("LANGUAGE")
 	%Copyright.accessibility_name = tr("CREDITS_TITLE")
-	%Copyright.tooltip_text = tr("CREDITS_TITLE")
 	%Home.tooltip_text = tr("HOME")
 	%Home.accessibility_name = tr("HOME")
 	_update_game_bar()
@@ -388,7 +385,6 @@ func _update_language_text() -> void:
 	_tree.refresh()
 	_show_collection_options()
 	_update_back_icon()
-	%HeroShade.flip_h = is_layout_rtl()
 	%GameBarShade.flip_h = is_layout_rtl()
 	_update_actions()
 	_update_status_text()
@@ -398,12 +394,14 @@ func _update_language_text() -> void:
 func _update_layout() -> void:
 	_clear_game_flight()
 	var narrow := size.x < 730.0
-	_gallery.columns = 2 if narrow else 4
+	_gallery.columns = 4 if size.x >= size.y * 1.85 else 2
+	var scale_factor := maxf(get_viewport().get_stretch_transform().get_scale().y, 0.45)
+	var other: Button = %OtherNamespace
+	other.custom_minimum_size.y = maxf(48.0, 44.0 / scale_factor)
+	other.add_theme_font_size_override("font_size", maxi(16, roundi(13.0 / scale_factor)))
 	_body.vertical = narrow
 	_settings.custom_minimum_size.x = 0 if narrow else clampf(size.x * 0.32, 306, 425)
 	%Brand.add_theme_font_size_override("font_size", 18 if size.x < 370 else 22)
-	%HeroTitle.add_theme_font_size_override("font_size", 29 if narrow else 42)
-	%Hero.custom_minimum_size.y = 128 if narrow else 157
 	_update_page_visibility()
 
 
@@ -411,9 +409,8 @@ func _update_page_visibility() -> void:
 	var narrow := _body.vertical
 	var home := _page == Page.HOME
 	var workbench := _page == Page.GAME or (_page == Page.RESULTS and not narrow)
-	%Hero.visible = home
-	_gallery.visible = home
-	%OtherNamespace.visible = home
+	%HomePage.visible = home
+	_scroll.visible = not home
 	%PlatformPage.visible = _page == Page.PLATFORM
 	%NamespacePage.visible = _page == Page.NAMESPACE
 	_update_game_bar()
@@ -442,7 +439,7 @@ func _update_page_visibility() -> void:
 	_next.visible = root_result and paginated and _can_advance
 	_copy.visible = root_result and not _copy_text.is_empty()
 	var margin := maxi(12, roundi((size.x - 1230.0) / 2.0))
-	if not home and not workbench:
+	if not workbench:
 		margin = maxi(12, roundi((size.x - 780.0) / 2.0))
 	%PageMargin.add_theme_constant_override("margin_left", margin)
 	%PageMargin.add_theme_constant_override("margin_right", margin)
