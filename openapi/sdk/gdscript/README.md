@@ -21,7 +21,9 @@ func _ready() -> void:
 Requests return a dictionary with an `ok` flag and either `data` or failure
 details. Once a request has been built, `request_url` gives its encoded address
 with the service ID redacted. XML calls return the original body and classify
-Census error roots even when HTTP succeeds. The `unsupported` result means a
+Census error roots even when HTTP succeeds. XML collection pages expose their
+`returned` count when Census supplies it. Pass advertised image paths to
+`image_at()` to retrieve a public asset. The `unsupported` result means a
 collection reports a negative count. An empty typed lookup returns `null` data.
 Typed lookup methods accept optional ordered Census query pairs. Ordered query pairs allow
 repeated Census filters. The `raw` dictionary retains the complete JSON

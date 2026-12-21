@@ -130,6 +130,14 @@ func image(product: String, directory: String, filename: String) -> Dictionary:
 	return await _request(Routes.GET_IMAGE_FILE, [product, directory, filename], [])
 
 
+## Fetches a public image identified by a path from a Census record.
+func image_at(path: String) -> Dictionary:
+	var parts := path.strip_edges().split("/", false)
+	if not path.begins_with("/files/") or parts.size() != 5 or parts[2] != "images":
+		return {"ok": false, "kind": "request"}
+	return await image(parts[1], parts[3], parts[4])
+
+
 func _read(route: String, segments: Array[String], filters: Array = []) -> Dictionary:
 	var response: Dictionary = await _request(route, segments, filters)
 	if not response.ok:
@@ -153,6 +161,9 @@ func _read_xml(route: String, segments: Array[String], filters: Array) -> Dictio
 				continue
 			if parser.get_node_name() in ["error", "errorCode", "errorMessage"]:
 				return _with_request({"ok": false, "kind": "census", "body": response.body}, response)
+			var returned := parser.get_named_attribute_value_safe("returned")
+			if returned.is_valid_int():
+				response["returned"] = returned.to_int()
 			return response
 	return _with_request({"ok": false, "kind": "invalid_document", "body": response.body}, response)
 
