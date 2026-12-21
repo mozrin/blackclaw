@@ -142,11 +142,44 @@ def fix_wire_serialization(staging: Path) -> None:
         1,
     )
 
+    typescript = staging / "typescript-axios/package.json"
+    replace_generated_code(typescript, '"axios": "^1.15.2"', '"axios": "^1.20.0"', 1)
+    replace_generated_code(
+        typescript.with_name("common.ts"),
+        "return <T = unknown, R = AxiosResponse<T>>"
+        "(axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {",
+        "return <T = unknown, R = AxiosResponse<T>>(\n"
+        "        axios: AxiosInstance = globalAxios,\n"
+        "        basePath: string = BASE_PATH,\n"
+        "    ): ReturnType<typeof axios.request<T, R>> => {",
+        1,
+    )
+    python_package = staging / "python"
+    replace_generated_code(
+        python_package / "pyproject.toml", 'requires-python = ">=3.9"',
+        'requires-python = ">=3.10"', 1,
+    )
+    replace_generated_code(
+        python_package / "pyproject.toml", "urllib3 (>=2.1.0,<3.0.0)",
+        "urllib3 (>=2.8.1,<3.0.0)", 1,
+    )
+    replace_generated_code(
+        python_package / "pyproject.toml", 'pytest = ">= 7.2.1"', 'pytest = ">= 9.0.3"', 1,
+    )
+    replace_generated_code(python_package / "pyproject.toml", 'tox = ">= 3.9.0"\n', "", 1)
+    for name in ("requirements.txt", "setup.py"):
+        replace_generated_code(
+            python_package / name, "urllib3 >= 2.1.0, < 3.0.0",
+            "urllib3 >= 2.8.1, < 3.0.0", 1,
+        )
+
     composer = staging / "php/composer.json"
     manifest = json.loads(composer.read_text(encoding="utf-8"))
     manifest["name"] = "mozrin/blackclaw-census"
     manifest["homepage"] = "https://github.com/mozrin/blackclaw"
     manifest["require"]["php"] = "~8.4.27 || ~8.5.12"
+    manifest["require"]["guzzlehttp/guzzle"] = "^7.19.1"
+    manifest["require"]["guzzlehttp/psr7"] = "^2.13.8"
     del manifest["require-dev"], manifest["autoload-dev"], manifest["license"]
     composer.write_text(json.dumps(manifest, indent=4) + "\n", encoding="utf-8")
 
