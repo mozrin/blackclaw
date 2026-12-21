@@ -582,3 +582,66 @@ msgstr "ОК, продолжить без удостоверения лично�
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Для проведения прямых трансляций PlanetSide требуется личный идентификатор службы. Добавьте свой в дополнительных настройках."
+
+msgid "CREDITS_TITLE"
+msgstr "Кредиты"
+
+msgid "CREDITS_PROJECT"
+msgstr "Черный коготь"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Авторы Mozrin и Blackclaw. Независимый браузер сообщества для Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Данные игры и скриншоты"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Компания Daybreak Game предоставляет данные переписи населения и официальные скриншоты EverQuest II и PlanetSide 2. DC Universe Online упоминает DC Comics и Warner Bros. Games. Wizards of the Coast владеет товарными знаками Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Иллюстрации"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "На плитках DC Universe Online и Magic Online используются оригинальные иллюстрации для Blackclaw, созданные искусственным интеллектом."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Источники и термины произведений искусства"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Искусственные языки"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Клингонский Марк Окранд со ссылками из Института клингонского языка. Современный голический вулкан Марка Р. Гарднера и Института языка Вулкана. Квенья и синдарин Дж. Р. Р. Толкина с нео-эльфийскими отсылками от Пола Страка и Эльдамо. Версии Blackclaw являются экспериментальными, для технической копии доступен английский язык."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Движок и шрифты"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Создано с использованием Godot Engine и шрифтов от авторов проекта Noto. Шрифты Noto распространяются по лицензии SIL Open Font License."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Уведомления третьих лиц Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Лицензии на шрифты Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Выберите свою платформу"
+
+msgid "PLATFORM_PC"
+msgstr "ПК"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation США"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation ЕС"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Введите точное пространство имен переписи для данных, которые вы хотите просмотреть."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Открытый источник данных"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Другой источник данных переписи населения"

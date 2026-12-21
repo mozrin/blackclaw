@@ -1,0 +1,458 @@
+# Blackclaw UI. Experimental constructed-language catalog.
+msgid ""
+msgstr ""
+"Language: qgv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Paglayaret Census"
+
+msgid "QUERY_HEADING"
+msgstr "Kuvau psthan"
+
+msgid "SERVICE_ID"
+msgstr "Sha'es t'Census"
+
+msgid "NAMESPACE"
+msgstr "Shu-pal t'zhagra"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Dvel-tor shu-pal"
+
+msgid "DISCOVER"
+msgstr "Tal-tor tershayalar"
+
+msgid "COLLECTION"
+msgstr "Tershaya"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Tershayalar"
+
+msgid "RUN_QUERY"
+msgstr "Pstha"
+
+msgid "RESULTS"
+msgstr "Kesayalar"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Fashi"
+
+msgid "NEXT"
+msgstr "Thurai"
+
+msgid "COPY_JSON"
+msgstr "Va'asau JSON"
+
+msgid "FIELD"
+msgstr "Zhit"
+
+msgid "VALUE"
+msgstr "Tala"
+
+msgid "ARRAY"
+msgstr "Feim"
+
+msgid "OBJECT"
+msgstr "Travek"
+
+msgid "LANGUAGE"
+msgstr "Gen-lis"
+
+msgid "STATUS_IDLE"
+msgstr "Pstha heh zan-tor kesaya."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Tal-tor tershayalar…"
+
+msgid "STATUS_QUERYING"
+msgstr "Bek-tor Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Tershayalar · %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Vipladayalar · %d · %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Dvel-tor shu-pal."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Dvel-tor shu-pal heh tershaya."
+
+msgid "STATUS_HTTP"
+msgstr "Census · HTTP %d"
+
+msgid "STATUS_CENSUS"
+msgstr "Lafosh t'Census. Nis-tor sha'es heh psthan."
+
+msgid "STATUS_INVALID"
+msgstr "Kesaya t'Census · lafosh."
+
+msgid "STATUS_NETWORK"
+msgstr "Tersaya t'Census · lafosh. Pstha va'ashiv."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Va'asaular."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Tal-tor elifsular, vellar heh vipladayalar."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Tal-tor elifsu"
+
+msgid "GUIDE_ITEM"
+msgstr "Tal-tor vel"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Tal-tor pavek"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Shu-pal vath"
+
+msgid "OPERATION"
+msgstr "Psthan"
+
+msgid "OP_QUERY"
+msgstr "Zan-tor vipladayalar"
+
+msgid "OP_LOOKUP"
+msgstr "Pstha tovok sha'es"
+
+msgid "OP_COUNT"
+msgstr "Tala t'kesayalar"
+
+msgid "OP_XML_QUERY"
+msgstr "Pstha · XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Tal-tor vipladaya · XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Tala · XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Tal-tor tershayalar · XML"
+
+msgid "OP_IMAGE"
+msgstr "Zan-tor glakuv t'Census"
+
+msgid "OP_EVENTS"
+msgstr "Zan-tor paveklar t'PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Sha'es t'vipladaya"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Is-tor li-fal"
+
+msgid "ASSET_PATH"
+msgstr "Shi t'glakuv"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Sha'es t'elifsular"
+
+msgid "EVENT_WORLDS"
+msgstr "Sha'es t'panular"
+
+msgid "EVENT_NAMES"
+msgstr "Ahmlar t'paveklar"
+
+msgid "ADVANCED"
+msgstr "Weh"
+
+msgid "PROJECTION"
+msgstr "Gluvau zhitlar"
+
+msgid "PAGE_SIZE"
+msgstr "Tala t'vipladayalar"
+
+msgid "DISCOVER_SHORT"
+msgstr "Tershayalar"
+
+msgid "COPY_RESULT"
+msgstr "Va'asau"
+
+msgid "LOAD_IMAGE"
+msgstr "Gluvau glakuv"
+
+msgid "LOOKUP_RECORD"
+msgstr "Tal-tor vipladaya"
+
+msgid "START_EVENTS"
+msgstr "Palikau"
+
+msgid "STOP_EVENTS"
+msgstr "Pehkau"
+
+msgid "STATUS_NEED_ID"
+msgstr "Is-tor sha'es ha li-fal."
+
+msgid "STATUS_EMPTY"
+msgstr "Rim vipladayalar. Pstha va'ashiv."
+
+msgid "STATUS_RECORD"
+msgstr "Tal-tor vipladaya."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Kesaya. Zan-tor zhitlar."
+
+msgid "STATUS_COUNT"
+msgstr "Tala t'vipladayalar · %s"
+
+msgid "STATUS_XML"
+msgstr "Kesaya · XML"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Ri-vath tershaya."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Dvel-tor panu t'PlanetSide 2."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Tersaya t'PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Bek-tor pavek…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Pehkau…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Pehkaular."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "%d paveklar"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Tala %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Gluvau glakuv t'vipladaya"
+
+msgid "HOME"
+msgstr "Ha-kel"
+
+msgid "SEARCH_TITLE"
+msgstr "Tal-tor faik t'zhagra"
+
+msgid "BACK"
+msgstr "Fun-tor"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Fun-tor ak'psthan"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Fun-tor ak'kesayalar"
+
+msgid "DONE"
+msgstr "Shahtau"
+
+msgid "SEARCH_DETAILS"
+msgstr "Ro'fori t'psthan"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Tala %s"
+
+msgid "LIST_ENTRY"
+msgstr "Vel %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Vipladayalar"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Ro'fori t'kesaya"
+
+msgid "MORE_FIELDS"
+msgstr "Gluvau weh"
+
+msgid "NOTHING_LISTED"
+msgstr "Rim"
+
+msgid "VIEW_DETAILS"
+msgstr "Zan-tor ro'fori"
+
+msgid "NO_VALUE"
+msgstr "Rim tala"
+
+msgid "EMPTY_TEXT"
+msgstr "Herbosh"
+
+msgid "YES"
+msgstr "Ha"
+
+msgid "NO"
+msgstr "Rai"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "Sha'es t'elifsu"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Ar'kada-tukh"
+
+msgid "FIELD_SERVER_ID"
+msgstr "Sha'es t'ser"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Wak t'zhagra"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Ahm fasi"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Ahm"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Sha'es t'elifsu"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Sha'es t'vel"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Sha'es"
+
+msgid "FIELD_GUILD_ID"
+msgstr "Sha'es t'torpunshaya"
+
+msgid "FIELD_LEVEL"
+msgstr "Tala"
+
+msgid "FIELD_NAME"
+msgstr "Ahm"
+
+msgid "FIELD_SKILLS"
+msgstr "Renkup'es"
+
+msgid "FIELD_GUILD"
+msgstr "Torpunshaya"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Srashivlar"
+
+msgid "FIELD_SPELLS"
+msgstr "Seeslar"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Ne-klomshlar"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Tershayalar"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Gen-lislar"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Tala t'kesayalar"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Vath…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Vath…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Dvel-tor tershaya"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Dvel-tor %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Elifsular"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Vellar"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Paveklar"
+
+msgid "COLLECTION_INFO"
+msgstr "Ro'fori t'tershaya"
+
+msgid "SERVICE_SIGNUP"
+msgstr "Tal-tor sha'es t'Census"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Vokau sha'es"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Is-tor sha'es etek"
+
+msgid "SERVICE_INVALID"
+msgstr "Sha'es · zunlar heh su'uslar."
+
+msgid "SERVICE_INTRO"
+msgstr "Is-tor sha'es t'Daybreak Census."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Torsha t'Daybreak. K'ashausha, is-tor sha'es."
+
+msgid "SERVICE_CONTINUE"
+msgstr "Ha, palikau"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Sha'es t'Census kor t'PlanetSide."
+
+msgid "CREDITS_TITLE"
+msgstr "Vidonkur"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin heh Blackclaw fereiksular. Gluvau Blackclaw faik t'Daybreak Census."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Faik t'zhagra heh glakuvel"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Shu-pal t'faik t'Census heh toyeht glakuvel t'EverQuest II heh PlanetSide 2 · Daybreak Game Company. To-tanlar t'DC Universe Online · DC Comics heh Warner Bros. Games. Ahmlar t'Magic Online · Wizards of the Coast."
+
+msgid "CREDITS_ART"
+msgstr "Tanaf"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Kras-tor AI glakuvel t'DC Universe Online heh Magic Online."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Shu-pal t'tanaf heh kalihpu"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Gen-lislar"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Fereiksu t'tlhIngan Hol · Marc Okrand. Shu-pal · Klingon Language Institute. Fereiksular t'Golic Vulcan · Mark R. Gardner heh Vulcan Language Institute. Fereiksu t'Quenya heh Sindarin · J. R. R. Tolkien. Shu-pal · Paul Strack heh Eldamo. Nis-tor Blackclaw mesukhlar. English kor tor."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Mishu heh zunlar"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Is-tor Blackclaw Godot Engine heh zunlar t'Noto Project Authors. Kalihpu t'Noto · SIL Open Font License."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Ro'fori t'Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Kalihpu t'Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Dvel-tor el'mish"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Is-tor ahm t'shu-pal t'Census."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Tu'ash shu-pal"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Shu-pal vath t'Census"

@@ -582,3 +582,66 @@ msgstr "ঠিক আছে, আইডি ছাড়া চালিয়ে 
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "প্ল্যানেটসাইড লাইভ ইভেন্টগুলির একটি ব্যক্তিগত পরিষেবা আইডি প্রয়োজন। উন্নত বিকল্পে আপনার যোগ করুন."
+
+msgid "CREDITS_TITLE"
+msgstr "ক্রেডিট"
+
+msgid "CREDITS_PROJECT"
+msgstr "ব্ল্যাকক্ল"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin এবং Blackclaw অবদানকারী। ডেব্রেক সেন্সাসের জন্য একটি স্বাধীন সম্প্রদায় ব্রাউজার।"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "গেম ডেটা এবং স্ক্রিনশট"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "ডেব্রেক গেম কোম্পানি সেন্সাস ডেটা এবং অফিসিয়াল EverQuest II এবং PlanetSide 2 স্ক্রিনশট প্রদান করে। DC Universe Online DC Comics এবং Warner Bros. Games কে কৃতিত্ব দেয়। উইজার্ডস অফ দ্য কোস্ট ম্যাজিক অনলাইন ট্রেডমার্কের মালিক।"
+
+msgid "CREDITS_ART"
+msgstr "ইলাস্ট্রেশন"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "ডিসি ইউনিভার্স অনলাইন এবং ম্যাজিক অনলাইন টাইলস ব্ল্যাকক্লোর জন্য আসল, এআই-জেনারেটেড চিত্র ব্যবহার করে।"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "আর্টওয়ার্ক উত্স এবং শর্তাবলী"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "নির্মিত ভাষা"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "মার্ক ওক্রান্ডের ক্লিংগন, ক্লিঙ্গন ল্যাঙ্গুয়েজ ইনস্টিটিউট থেকে রেফারেন্স সহ। মার্ক আর গার্ডনার এবং ভলকান ভাষা ইনস্টিটিউটের আধুনিক গোলিক ভলকান। পল স্ট্র্যাক এবং এলডামো থেকে নিও-এলভিশ রেফারেন্স সহ জে.আর.আর. টলকিয়েনের কুয়েনিয়া এবং সিন্ডারিন। ব্ল্যাকক্লের সংস্করণগুলি পরীক্ষামূলক, প্রযুক্তিগত অনুলিপির জন্য ইংরেজি উপলব্ধ।"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "ইঞ্জিন এবং ফন্ট"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "নটো প্রজেক্ট লেখকদের কাছ থেকে Godot ইঞ্জিন এবং ফন্ট দিয়ে নির্মিত। নোটো ফন্টগুলি এসআইএল ওপেন ফন্ট লাইসেন্সের অধীনে বিতরণ করা হয়।"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot তৃতীয় পক্ষের নোটিশ"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "নোটো ফন্ট লাইসেন্স"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "আপনার প্ল্যাটফর্ম চয়ন করুন"
+
+msgid "PLATFORM_PC"
+msgstr "পিসি"
+
+msgid "PLATFORM_US"
+msgstr "প্লেস্টেশন মার্কিন"
+
+msgid "PLATFORM_EU"
+msgstr "প্লেস্টেশন ইইউ"
+
+msgid "NAMESPACE_INTRO"
+msgstr "আপনি যে ডেটা ব্রাউজ করতে চান তার জন্য সঠিক সেন্সাস নামস্থান লিখুন।"
+
+msgid "OPEN_NAMESPACE"
+msgstr "ডাটা সোর্স খুলুন"
+
+msgid "OTHER_NAMESPACE"
+msgstr "অন্যান্য আদমশুমারি তথ্য উৎস"

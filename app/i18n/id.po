@@ -582,3 +582,66 @@ msgstr "Oke, lanjutkan tanpa ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Siaran langsung PlanetSide memerlukan ID layanan pribadi. Tambahkan milik Anda di Opsi lanjutan."
+
+msgid "CREDITS_TITLE"
+msgstr "Kredit"
+
+msgid "CREDITS_PROJECT"
+msgstr "cakar hitam"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Kontributor Mozrin dan Blackclaw. Peramban komunitas independen untuk Sensus Fajar."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Data permainan dan tangkapan layar"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company menyediakan data Sensus dan tangkapan layar resmi EverQuest II dan PlanetSide 2. DC Universe Online memberi kredit pada DC Comics dan Warner Bros. Games. Wizards of the Coast memiliki merek dagang Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Ilustrasi"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Ubin DC Universe Online dan Magic Online menggunakan ilustrasi asli yang dihasilkan AI untuk Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Sumber dan istilah karya seni"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Bahasa yang dibangun"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon oleh Marc Okrand, dengan referensi dari Klingon Language Institute. Vulcan Golic Modern oleh Mark R. Gardner dan Institut Bahasa Vulcan. Quenya dan Sindarin oleh J. R. R. Tolkien, dengan referensi Neo-Elvish dari Paul Strack dan Eldamo. Versi Blackclaw bersifat eksperimental, dengan bahasa Inggris tersedia untuk salinan teknis."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Mesin dan font"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Dibangun dengan Godot Engine dan font dari Noto Project Authors. Font Noto didistribusikan di bawah Lisensi Font Terbuka SIL."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Pemberitahuan pihak ketiga Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Lisensi font Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Pilih platform Anda"
+
+msgid "PLATFORM_PC"
+msgstr "komputer"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation AS"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation UE"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Masukkan namespace Sensus yang tepat untuk data yang ingin Anda telusuri."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Sumber data terbuka"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Sumber data Sensus lainnya"

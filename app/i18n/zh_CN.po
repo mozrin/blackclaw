@@ -582,3 +582,66 @@ msgstr "好的，无需 ID 即可继续"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "PlanetSide 现场活动需要个人服务 ID。在高级选项中添加您的。"
+
+msgid "CREDITS_TITLE"
+msgstr "制作人员"
+
+msgid "CREDITS_PROJECT"
+msgstr "黑爪"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin 和 Blackclaw 贡献者。用于 Daybreak Census 的独立社区浏览器。"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "游戏数据和截图"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company 提供了人口普查数据以及《无尽的任务 II》和《PlanetSide 2》的官方屏幕截图。 DC 宇宙在线归功于 DC 漫画和华纳兄弟游戏。威世智拥有万智牌在线商标。"
+
+msgid "CREDITS_ART"
+msgstr "插图"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "DC Universe Online 和 Magic Online 版块使用 AI 生成的原始 Blackclaw 插图。"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "艺术品来源和术语"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "人工语言"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "克林贡语，作者：Marc Okrand，参考资料来自克林贡语言学院。现代 Golic Vulcan，马克·R·加德纳 (Mark R. Gardner) 和瓦肯语言学院 (Vulcan Language Institute)。 J. R. R. 托尔金 (J. R. R. Tolkien) 的昆雅语和辛达林语，以及 Paul Strack 和 Eldamo 的新精灵语参考资料。 Blackclaw 的版本是实验性的，技术版本有英文版本。"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "引擎和字体"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "使用 Godot 引擎和 Noto 项目作者提供的字体构建。 Noto 字体根据 SIL 开放字体许可证分发。"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot 第三方声明"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Noto 字体许可"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "选择您的平台"
+
+msgid "PLATFORM_PC"
+msgstr "电脑"
+
+msgid "PLATFORM_US"
+msgstr "美国PlayStation"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation 欧盟"
+
+msgid "NAMESPACE_INTRO"
+msgstr "输入您要浏览的数据的确切人口普查命名空间。"
+
+msgid "OPEN_NAMESPACE"
+msgstr "开放数据源"
+
+msgid "OTHER_NAMESPACE"
+msgstr "其他人口普查数据源"

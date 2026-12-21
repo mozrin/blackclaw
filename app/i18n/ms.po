@@ -582,3 +582,66 @@ msgstr "OK, teruskan tanpa ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "Acara langsung PlanetSide memerlukan ID perkhidmatan peribadi. Tambahkan pilihan anda dalam pilihan Lanjutan."
+
+msgid "CREDITS_TITLE"
+msgstr "Kredit"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin dan penyumbang Blackclaw. Pelayar komuniti bebas untuk Banci Daybreak."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Data permainan dan tangkapan skrin"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Syarikat Permainan Daybreak menyediakan data Banci dan tangkapan skrin rasmi EverQuest II dan PlanetSide 2. DC Universe Online menghargai DC Comics dan Warner Bros Games. Wizards of the Coast memiliki tanda dagangan Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "Ilustrasi"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "Jubin DC Universe Online dan Magic Online menggunakan ilustrasi asli yang dijana AI untuk Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "Sumber karya seni dan istilah"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Bahasa yang dibina"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon oleh Marc Okrand, dengan rujukan dari Institut Bahasa Klingon. Vulcan Golic Moden oleh Mark R. Gardner dan Institut Bahasa Vulcan. Quenya dan Sindarin oleh J. R. R. Tolkien, dengan rujukan Neo-Elvish daripada Paul Strack dan Eldamo. Versi Blackclaw adalah percubaan, dengan bahasa Inggeris tersedia untuk salinan teknikal."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "Enjin dan fon"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Dibina dengan Enjin Godot dan fon daripada Noto Project Authors. Fon Noto diedarkan di bawah Lesen Font Terbuka SIL."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Notis pihak ketiga Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Lesen fon Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Pilih platform anda"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation AS"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "Masukkan ruang nama Banci yang tepat untuk data yang ingin anda semak imbas."
+
+msgid "OPEN_NAMESPACE"
+msgstr "Sumber data terbuka"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Sumber data Banci yang lain"

@@ -17,7 +17,6 @@ static func _exercise(browser: Control) -> String:
 	if browser.get_node("%Version").text != "Blackclaw v%s" % ProjectSettings.get_setting("application/config/version"):
 		return "sticky footer version"
 	var query := browser.get_node("%Query") as Button
-	var namespace_field := browser.get_node("%Namespace") as LineEdit
 	var collection := browser.get_node("%Collection") as LineEdit
 	var results: VBoxContainer = browser.get_node("%Results")
 	browser._apply_locale(0)
@@ -45,6 +44,16 @@ static func _exercise(browser: Control) -> String:
 	browser.get_node("%UsePersonalService").pressed.emit()
 	if browser._service_id() != "blackclawfixture" or browser.ServiceAccess.remembered_id() != "blackclawfixture":
 		return "remembered service ID"
+	var bar := browser.get_node("%GameBar") as Control
+	var heading := browser.get_node("%GameBarTitle") as Label
+	var header := browser.get_node("%Brand").get_parent().get_parent() as Control
+	var viewport := browser.get_node("%Viewport") as ScrollContainer
+	var copyright := browser.get_node("%Copyright") as LinkButton
+	if bar.visible or browser.get_node("%QueryPanel").visible or not browser.get_node("%Games").visible:
+		return "home contains only the game and namespace chooser"
+	if not browser._collection_requests.is_empty():
+		return "home waits for a game selection before discovery"
+	_choose_game(browser, 1)
 	var personal_key := ["ps2:v2", "blackclawfixture"]
 	var service_deadline := Time.get_ticks_msec() + 9000
 	while not browser._collection_cache.has(personal_key) and Time.get_ticks_msec() < service_deadline:
@@ -60,10 +69,9 @@ static func _exercise(browser: Control) -> String:
 	browser.get_node("%Back").pressed.emit()
 	if not browser._service_id().is_empty() or not browser.ServiceAccess.remembered_id().is_empty():
 		return "continuing without an ID clears the stored personal ID"
-	var source_picker := browser.get_node("%Presets") as OptionButton
 	var collection_button := browser.get_node("%Collections") as Button
 	var collections := browser.get_node("%CollectionPicker") as VBoxContainer
-	if namespace_field.visible or collection.visible:
+	if browser.get_node("%NamespacePage").visible or collection.visible:
 		return "preset fields should not be duplicated"
 	collection_button.pressed.emit()
 	var deadline := Time.get_ticks_msec() + 8000
@@ -81,36 +89,50 @@ static func _exercise(browser: Control) -> String:
 	browser.get_node("%Back").pressed.emit()
 	if not _pick(collections, "Choose Characters") or collection.text != "character" or collection.visible:
 		return "select exact base collection from its family"
-	source_picker.select(source_picker.item_count - 1)
-	source_picker.item_selected.emit(source_picker.selected)
-	collection_button.pressed.emit()
-	if not _pick(collections, "Other") or not namespace_field.visible or not collection.visible:
-		return "custom source and collection reveal their fields"
+	browser.get_node("%Home").pressed.emit()
 	for index: int in 4:
-		browser.get_node("%Games").game_selected.emit(index)
+		_choose_game(browser, index)
+		await tree.process_frame
+		if not bar.visible or browser.get_node("%Hero").visible or browser.get_node("%Games").visible:
+			return "game opens its own screen"
+		if absf(bar.position.y - header.size.y) > 1.0 or absf(bar.size.y - header.size.y * 0.5) > 3.0:
+			return "compact secondary game bar under the main header"
+		if index == 0 and heading.text != "EverQuest II":
+			return "EverQuest II title in sticky game bar"
+		var saved_position := bar.global_position
+		viewport.scroll_vertical = 150
+		if not bar.global_position.is_equal_approx(saved_position):
+			return "game bar stays fixed while scrolling"
 		browser.get_node("%ExampleID").pressed.emit()
 		if not await _idle(tree, query) or not results.visible:
 			return "guided lookup %d" % index
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
 		browser.get_node("%Home").pressed.emit()
-		if not browser.get_node("%Hero").visible or not browser.get_node("%Home").is_visible_in_tree():
+		if bar.visible or not browser.get_node("%Hero").visible or not browser.get_node("%Home").is_visible_in_tree():
 			return "sticky Home navigation"
+	browser.get_node("%Games").game_selected.emit(1)
+	if not browser.get_node("%PlatformPage").visible or heading.text != "PlanetSide 2":
+		return "PlanetSide platform chooser"
+	for pair: Array in [["%PlatformUS", "ps2ps4us:v2", "PlayStation US"],
+			["%PlatformEU", "ps2ps4eu:v2", "PlayStation EU"]]:
+		browser.get_node(pair[0]).pressed.emit()
+		if browser._game_namespace != pair[1] or not heading.text.ends_with(pair[2]):
+			return "distinct PlanetSide platform namespace"
+		browser.get_node("%Back").pressed.emit()
+		if not browser.get_node("%PlatformPage").visible:
+			return "Back to platform chooser"
+	_open_namespace(browser, "future:v3")
+	collection_button.pressed.emit()
+	if not _pick(collections, "Other"):
+		return "switch to arbitrary collection"
+	collection.text = "future.collection"
 	browser.get_node("%AdvancedToggle").pressed.emit()
 	if not browser.get_node("%AdvancedPage").visible or browser.get_node("%QueryPanel").visible:
 		return "advanced full-page navigation"
 	browser.get_node("%Back").pressed.emit()
 	if browser.get_node("%AdvancedPage").visible or not browser.get_node("%QueryPanel").visible:
 		return "advanced Back navigation"
-
-	_select(browser, browser.QUERY)
-	source_picker.select(source_picker.item_count - 1)
-	source_picker.item_selected.emit(source_picker.selected)
-	collection_button.pressed.emit()
-	if not _pick(collections, "Other"):
-		return "switch to arbitrary collection"
-	namespace_field.text = "future:v3"
-	collection.text = "future.collection"
 	browser.get_node("%Filters").text = "name=A+B & C"
 	browser.get_node("%PageSize").text = "1"
 	browser.get_node("%Projection").text = "id,children"
@@ -144,12 +166,8 @@ static func _exercise(browser: Control) -> String:
 		return "nested record drilldown"
 	if not _has_label(results, "9007199254740997"):
 		return "exact ID on nested details page"
-	browser.get_node("%Home").pressed.emit()
-	if not results.at_root() or not browser.get_node("%Hero").visible:
-		return "Home from nested details"
-	browser._open_results()
-	if not _open_field(results, "Matching records") or not _open_field(results, "Entry 1"):
-		return "reopen preserved results"
+	browser.get_node("%Back").pressed.emit()
+	browser.get_node("%Back").pressed.emit()
 	browser.get_node("%Back").pressed.emit()
 	if browser.get_node("%ResultTitle").text != "Matching records":
 		return "Back to results list"
@@ -175,20 +193,23 @@ static func _exercise(browser: Control) -> String:
 	if not await _idle(tree, query) or browser._status_key != "STATUS_UNSUPPORTED":
 		return "unsupported count"
 
+	browser.get_node("%Home").pressed.emit()
+	_choose_game(browser, 1)
 	_select(browser, browser.XML_QUERY)
-	namespace_field.text = "ps2:v2"
 	collection.text = "faction"
 	query.pressed.emit()
 	if not await _idle(tree, query) or not browser.get_node("%RawText").text.contains("faction_list"):
 		return "XML display"
-	namespace_field.text = "upstream-error"
+	_open_namespace(browser, "upstream-error")
+	_select(browser, browser.XML_QUERY)
+	collection.text = "faction"
 	query.pressed.emit()
 	if not await _idle(tree, query) or browser._status_key != "STATUS_CENSUS":
 		return "HTTP 200 Census XML error"
 
-	_select(browser, browser.QUERY)
 	for pair: Array in [["upstream-error", "STATUS_CENSUS"], ["unavailable", "STATUS_HTTP"]]:
-		namespace_field.text = pair[0]
+		_open_namespace(browser, pair[0])
+		collection.text = "faction"
 		query.pressed.emit()
 		if not await _idle(tree, query) or browser._status_key != pair[1]:
 			return "Census and HTTP errors should be distinct"
@@ -200,13 +221,14 @@ static func _exercise(browser: Control) -> String:
 		return "public asset preview"
 
 	if not browser._fixture_stream_endpoint.is_empty():
+		browser.get_node("%Home").pressed.emit()
+		_choose_game(browser, 1)
 		_select(browser, browser.EVENTS)
 		browser.get_node("%AdvancedToggle").pressed.emit()
 		browser.get_node("%OpenService").pressed.emit()
 		service_field.text = "BlackclawFixture"
 		browser.get_node("%UsePersonalService").pressed.emit()
 		browser.get_node("%Back").pressed.emit()
-		namespace_field.text = "ps2:v2"
 		browser.get_node("%EventCharacters").text = "9007199254740997"
 		query.pressed.emit()
 		var stream_deadline := Time.get_ticks_msec() + 6000
@@ -218,18 +240,44 @@ static func _exercise(browser: Control) -> String:
 
 	var languages := browser.get_node("%Languages") as MenuButton
 	var menu := languages.get_popup()
-	if menu.item_count != 20 or not languages.text.is_empty() or languages.icon == null:
-		return "twenty-language icon menu"
+	if menu.item_count != 24 or not languages.text.is_empty() or languages.icon == null:
+		return "24-language icon menu"
+	browser.get_node("%Home").pressed.emit()
+	_choose_game(browser, 0)
 	for index: int in menu.item_count:
 		menu.index_pressed.emit(index)
 		await tree.process_frame
 		var expected: String = browser.LANGUAGES.keys()[index]
 		if TranslationServer.get_locale() != expected or browser.tr("FIELD_DATABASE_ID_HELP") == "FIELD_DATABASE_ID_HELP":
 			return "locale activation and catalog " + expected
+		copyright.pressed.emit()
+		await tree.process_frame
+		var credits := browser.get_node("%CreditsPage") as VBoxContainer
+		if not credits.visible or bar.visible or browser.tr("CREDITS_TITLE") == "CREDITS_TITLE":
+			return "localized credits page " + expected
+		if credits.get_combined_minimum_size().x > browser.size.x:
+			return "credits fits current viewport " + expected
+		browser.get_node("%Back").pressed.emit()
+		if not bar.visible or credits.visible:
+			return "credits Back returns to game " + expected
 		if browser.is_layout_rtl() != (expected == "ar"):
 			return "locale direction " + expected
 	menu.index_pressed.emit(0)
 	return ""
+
+
+static func _choose_game(browser: Control, index: int) -> void:
+	browser.get_node("%Games").game_selected.emit(index)
+	if index == 1:
+		browser.get_node("%PlatformPC").pressed.emit()
+
+
+static func _open_namespace(browser: Control, namespace_name: String) -> void:
+	browser.get_node("%Home").pressed.emit()
+	browser.get_node("%OtherNamespace").pressed.emit()
+	var field := browser.get_node("%Namespace") as LineEdit
+	field.text = namespace_name
+	field.text_submitted.emit(namespace_name)
 
 
 static func _has_choice(picker: VBoxContainer, title: String) -> bool:

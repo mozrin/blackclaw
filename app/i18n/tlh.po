@@ -1,0 +1,647 @@
+# Blackclaw UI. Experimental constructed-language catalog.
+msgid ""
+msgstr ""
+"Language: tlh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Census yInej"
+
+msgid "QUERY_HEADING"
+msgstr "yu'ghach yIchenmoH"
+
+msgid "SERVICE_ID"
+msgstr "Census ngoq"
+
+msgid "NAMESPACE"
+msgstr "Quj De' Hal"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "De' Hal yIwIv"
+
+msgid "DISCOVER"
+msgstr "ghommey tInej"
+
+msgid "COLLECTION"
+msgstr "De' ghom"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "ghommey tu'lu'bogh"
+
+msgid "FILTERS"
+msgstr "Census wIvmeH pat"
+
+msgid "FILTER_HINT"
+msgstr "tlhegh HochDaq wa' field=value yIghItlh."
+
+msgid "RUN_QUERY"
+msgstr "yInej"
+
+msgid "RESULTS"
+msgstr "jangmeH De'"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "vorgh"
+
+msgid "NEXT"
+msgstr "veb"
+
+msgid "COPY_JSON"
+msgstr "JSON yIqonqa'"
+
+msgid "FIELD"
+msgstr "De' 'ay'"
+
+msgid "VALUE"
+msgstr "De' mI'"
+
+msgid "ARRAY"
+msgstr "tetlh"
+
+msgid "OBJECT"
+msgstr "De' ghom"
+
+msgid "LANGUAGE"
+msgstr "Hol"
+
+msgid "STATUS_IDLE"
+msgstr "De' DaleghmeH yInej."
+
+msgid "STATUS_DISCOVERING"
+msgstr "ghommey nejlu'taH…"
+
+msgid "STATUS_QUERYING"
+msgstr "Census loSlu'taH…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "ghommey tu'lu'bogh · %d"
+
+msgid "STATUS_RETURNED"
+msgstr "ta'mey · %d · taghbogh mI' · %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "ghommey DanejmeH De' Hal yIghItlh."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "De' Hal ghommey je yIghItlh."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "tlhegh %d yInuD. field=value yIlo'. navmey wIvmeH leQmey tIlo'."
+
+msgid "STATUS_HTTP"
+msgstr "HTTP %d DangeH Census."
+
+msgid "STATUS_CENSUS"
+msgstr "yu'ghach lajbe' Census. ngoq yu'ghach je tInuD."
+
+msgid "STATUS_INVALID"
+msgstr "De' pIm ngeH Census."
+
+msgid "STATUS_NETWORK"
+msgstr "Census rI'laHbe' pat. rarghach yInuD, ghIq yInIDqa'."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "De' qonqa'lu'."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Quj ghotpu', Dochmey, ta'mey je tInej."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Quj ghot yInej"
+
+msgid "GUIDE_ITEM"
+msgstr "Doch yInej"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Quj may' yInej"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "De' Hal pIm"
+
+msgid "OPERATION"
+msgstr "De' Daneqbogh yIwIv"
+
+msgid "OP_QUERY"
+msgstr "ta'mey tIlegh"
+
+msgid "OP_LOOKUP"
+msgstr "ngoq yIlo' 'ej yInej"
+
+msgid "OP_COUNT"
+msgstr "ta'mey tItogh"
+
+msgid "OP_XML_QUERY"
+msgstr "XML De' yInej"
+
+msgid "OP_XML_LOOKUP"
+msgstr "XML ta yInej"
+
+msgid "OP_XML_COUNT"
+msgstr "XML ta'mey tItogh"
+
+msgid "OP_XML_DISCOVER"
+msgstr "XML ghommey tInej"
+
+msgid "OP_IMAGE"
+msgstr "Census mIllogh yIlegh"
+
+msgid "OP_EVENTS"
+msgstr "PlanetSide qaSbogh wanI'mey tIbej"
+
+msgid "RECORD_ID"
+msgstr "ta ngoq"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "ta chovmeH yInID"
+
+msgid "ASSET_PATH"
+msgstr "mIllogh Quv"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Quj ghotpu' ngoqmey"
+
+msgid "EVENT_WORLDS"
+msgstr "qo'mey ngoqmey"
+
+msgid "EVENT_NAMES"
+msgstr "wanI'mey pongmey"
+
+msgid "EVENT_HINT"
+msgstr "wa' Quj ghot pagh qo' ngoq yIghItlh. ngoqmey wavmeH comma yIlo'."
+
+msgid "ADVANCED"
+msgstr "latlh wIvmey"
+
+msgid "PROJECTION"
+msgstr "De' 'ay'mey Daleghbogh tIwIv"
+
+msgid "SORT"
+msgstr "tetlh yIcher"
+
+msgid "JOIN"
+msgstr "tImuvmoH"
+
+msgid "RESOLVE"
+msgstr "De' latlh yItlhap"
+
+msgid "PAGE_SIZE"
+msgstr "wa' navDaq ta'mey mI'"
+
+msgid "DISCOVER_SHORT"
+msgstr "ghommey"
+
+msgid "COPY_RESULT"
+msgstr "yIqonqa'"
+
+msgid "LOAD_IMAGE"
+msgstr "mIllogh yIcha'"
+
+msgid "LOOKUP_RECORD"
+msgstr "ta yInej"
+
+msgid "START_EVENTS"
+msgstr "yItagh"
+
+msgid "STOP_EVENTS"
+msgstr "yImev"
+
+msgid "STATUS_NEED_ID"
+msgstr "ta ngoq yIghItlh pagh ta chovmeH yInID."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Census taDaq mIllogh Quv yIghItlh."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "navDaq ta'mey mI' yIghItlh. pagh law' mI' law'."
+
+msgid "STATUS_EMPTY"
+msgstr "ta'mey tu'be'lu'. ngoq latlh yInID pagh De' wIvmeH pat yIchoH."
+
+msgid "STATUS_RECORD"
+msgstr "ta tu'lu'."
+
+msgid "STATUS_DOCUMENT"
+msgstr "jangmeH De' Hevlu'. De' 'ay'mey tIpoSmoH."
+
+msgid "STATUS_COUNT"
+msgstr "ta'mey mI' · %s"
+
+msgid "STATUS_XML"
+msgstr "XML De' Hevlu'."
+
+msgid "STATUS_IMAGE"
+msgstr "mIllogh cha'lu'. Quv qonqa'laHlu'."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "mIllogh cha'laHbe' pat. PNG, JPEG, WebP ghap yInID."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "De' ghomvamDaq Qu'vam ta'laHbe' Census."
+
+msgid "STATUS_REQUEST"
+msgstr "Qu' DuQIjbogh De' 'ay'mey tInuD."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "PlanetSide 2 qo' yIwIv."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "wa' Quj ghot pagh qo' ngoq yIghItlh."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "PlanetSide rI'lu'taH…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "rarlu'. wanI' loSlu'taH…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "mevlu'taH…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "mevlu'."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "qaStaH · %d QIn Hevlu'"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · patlh %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "ta mIllogh yIcha'"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "ta mIllogh cha'lu'. ta naQ De' ghajlu'taH."
+
+msgid "HOME"
+msgstr "juH"
+
+msgid "SEARCH_TITLE"
+msgstr "Quj De' yInej"
+
+msgid "BACK"
+msgstr "yIchegh"
+
+msgid "BACK_TO_SEARCH"
+msgstr "nejmeH yIchegh"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "De'Daq yIchegh"
+
+msgid "DONE"
+msgstr "rIntaH"
+
+msgid "SEARCH_DETAILS"
+msgstr "nejmeH De'"
+
+msgid "CHARACTER_LEVEL"
+msgstr "patlh %s"
+
+msgid "LIST_ENTRY"
+msgstr "ta %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "ta'mey tu'lu'bogh"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "jangmeH De'vam"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Census De' 'ay' · %s. QIjmeH De' tu'be'lu'."
+
+msgid "MORE_FIELDS"
+msgstr "latlh tIcha'"
+
+msgid "NOTHING_LISTED"
+msgstr "pagh tu'lu'"
+
+msgid "VIEW_DETAILS"
+msgstr "De' yIlegh"
+
+msgid "NO_VALUE"
+msgstr "De' nobbe'lu'"
+
+msgid "EMPTY_TEXT"
+msgstr "chIm"
+
+msgid "YES"
+msgstr "HIja'"
+
+msgid "NO"
+msgstr "ghobe'"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "Quj ghot De' ngoq"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "Quj ghot ngu'meH ngoqvam qo' ngoq je lo' EverQuest II. Quj ghot DanejmeH ghot ngoq yIlo'."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Doch chenmoHmeH laHmey latlh"
+
+msgid "FIELD_TRADES"
+msgstr "Doch chenmoHmeH laHmey"
+
+msgid "FIELD_STATS"
+msgstr "Quj ghot patlh laHmey je"
+
+msgid "FIELD_STATISTICS"
+msgstr "Quj ta'mey mI'mey je"
+
+msgid "FIELD_PVP"
+msgstr "QujwI'pu' may'"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "patlh wIvmey"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "patlh wIvmey tetlh"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "janmey"
+
+msgid "FIELD_APPEARANCE"
+msgstr "tuQbogh Sut"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "DaH lIghbogh Ha'DIbaH"
+
+msgid "FIELD_MOUNTS"
+msgstr "lIghmeH Ha'DIbaHmey"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "DaH tlhejbogh Ha'DIbaH"
+
+msgid "FIELD_FAMILIARS"
+msgstr "tlhejbogh Ha'DIbaHmey"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "cha'meH Ha'DIbaH"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "cha'meH tlhejbogh Ha'DIbaH"
+
+msgid "FIELD_LOCATION"
+msgstr "qo' De'"
+
+msgid "FIELD_SERVER_ID"
+msgstr "qo' ngoq"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "QujtaHvIS poH"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "QujtaHvIS poH naQ, lupmey mI'."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Census poH mI'"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "choH vorgh"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Census poH, UTC January 1 1970 tagh lupmey mI'."
+
+msgid "FIELD_PROFILE"
+msgstr "Quj ghot De'"
+
+msgid "FIELD_RESISTANCES"
+msgstr "QIH botmeH laHmey"
+
+msgid "FIELD_LAST_NAME"
+msgstr "tuq pong"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "ghot pong"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "nejmeH pong"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "pong cha'lu'bogh"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Quj ghot ngoq"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Doch ngoq"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "ngoq leghlaHbogh Hoch"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "CensusDaq Quj ghot DanejmeH mI'vam yIlo'."
+
+msgid "FIELD_GUILD_ID"
+msgstr "ghom ngoq"
+
+msgid "FIELD_LEVEL"
+msgstr "patlh"
+
+msgid "FIELD_NAME"
+msgstr "pong"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "SIQta'bogh wanI'mey"
+
+msgid "FIELD_SKILLS"
+msgstr "laHmey"
+
+msgid "FIELD_GUILD"
+msgstr "ghom"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "ta'mey"
+
+msgid "FIELD_QUESTS"
+msgstr "Qu'mey"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "QIjmeH De'"
+
+msgid "FIELD_SPELLS"
+msgstr "'IDnar mu'mey"
+
+msgid "FIELD_DUNGEONS"
+msgstr "bIghHa'mey"
+
+msgid "FIELD_SERVER"
+msgstr "qo'"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Hoch leghlaH'a'"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "mI' 1 ghajchugh, ghot De' leghlaH Hoch."
+
+msgid "FIELD_VERSION"
+msgstr "ta pong choH"
+
+msgid "FIELD_MERCENARIES"
+msgstr "DIlbogh SuvwI'pu'"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "ghot qun"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "De' ghommey"
+
+msgid "FIELD_ASCENSION"
+msgstr "patlh Seghmey"
+
+msgid "FIELD_HOUSES"
+msgstr "juHmey"
+
+msgid "FIELD_FACTIONS"
+msgstr "ghommey"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Holmey"
+
+msgid "FIELD_ACCOUNT"
+msgstr "lo'wI' De'"
+
+msgid "FIELD_ARENA"
+msgstr "may' Quj ta'mey"
+
+msgid "FIELD_CHECKSUM"
+msgstr "ta mI' nuDlu'bogh"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "ta choH tu'meH mI'vam lo' pat."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "ta'mey mI'"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "latlh…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "latlh…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "De' ghom yIwIv"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "%s yIwIv"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Quj ghotpu'"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Dochmey"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Quj may'mey"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "De' ghommey cha'laHbe' pat. yInIDqa' pagh ghom pong yIghItlh."
+
+msgid "COLLECTION_INFO"
+msgstr "De' ghomvam De'"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Census pong · %s. latlh DawIvchugh, pongvam yIghItlh."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "QujwI'pu' pongmey patlhmey je, cha'laHchugh Quj."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Quj Dochmey, pongmey, Seghmey, QIjmeH De' je."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Magic Online Quj may'mey poHmey wanI'mey je."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "ghommey muvlaHbogh QujwI'pu'."
+
+msgid "SERVICE_SIGNUP"
+msgstr "nav chu'Daq Census ngoq yISuq"
+
+msgid "SERVICE_REMEMBER"
+msgstr "janvamDaq yIpol"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "ngoqwIj yIlo'"
+
+msgid "SERVICE_INVALID"
+msgstr "Census ngoq yIghItlh. ngutlhmey mI'mey je tIlo'."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "choH pollaHbe' janvam. jan pat yInuD pagh polbe'meH yInID."
+
+msgid "SERVICE_INTRO"
+msgstr "Daybreak CensusDaq De' DatlhaplaHmeH ngoqlIj yIghItlh."
+
+msgid "SERVICE_THROTTLE"
+msgstr "ngoq Hutlhchugh yu'ghach, QIt janglaH Daybreak pagh lajbe'."
+
+msgid "SERVICE_CONTINUE"
+msgstr "maj, ngoq vIlo'be'"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "PlanetSide wanI'mey DaleghmeH ngoqlIj Dalo'nIS. latlh wIvmeyDaq yIghItlh."
+
+msgid "CREDITS_TITLE"
+msgstr "tlho'"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 Mozrin, Blackclaw chenmoHwI'pu' je. Daybreak Census De' cha' Blackclaw."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "Quj De', mIlloghmey je"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Census De', EverQuest II mIlloghmey, PlanetSide 2 mIlloghmey je nob Daybreak Game Company. DC Comics, Warner Bros. Games je quvmoH DC Universe Online. Magic Online pongmey ghaj Wizards of the Coast."
+
+msgid "CREDITS_ART"
+msgstr "mIlloghmey"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "BlackclawvaD mIlloghmey chu' chenmoH qoq. DC Universe Online, Magic Online je cha' mIlloghmeyvetlh."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "mIllogh Hal chut je"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "Holmey chenmoHlu'bogh"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "tlhIngan Hol chenmoH Marc Okrand. De' nob Klingon Language Institute. Modern Golic Vulcan chenmoH Mark R. Gardner, Vulcan Language Institute je. Quenya, Sindarin je chenmoH J. R. R. Tolkien. Elvish De' nob Paul Strack, Eldamo je. Holmeyvam chov Blackclaw. De' 'opDaq DIvI' Hol lo'lu'."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "pat ngutlh mIlloghmey je"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "Godot Engine lo' Blackclaw. ngutlh mIlloghmey nob Noto Project Authors. SIL Open Font License pab Noto."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot ghItlhmey"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "Noto chutmey"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "Quj jan yIwIv"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "De' DaleghmeH Census De' Hal pongna' yIghItlh."
+
+msgid "OPEN_NAMESPACE"
+msgstr "De' Hal yIpoSmoH"
+
+msgid "OTHER_NAMESPACE"
+msgstr "Census De' Hal latlh"

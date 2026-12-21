@@ -15,26 +15,21 @@ const LANGUAGES := {
 	"lo": "ລາວ", "zh_CN": "简体中文", "ja": "日本語", "ko": "한국어",
 	"hi": "हिन्दी", "bn": "বাংলা", "ar": "العربية", "es": "Español",
 	"pt_BR": "Português (Brasil)", "fr": "Français", "de": "Deutsch", "ru": "Русский",
+	"tlh": "tlhIngan Hol · Klingon", "qgv": "Vuhlkansu · Vulcan",
+	"qya": "Quenya", "sjn": "Sindarin",
 }
 const PREFERENCES_PATH := "user://preferences.cfg"
 const GAME_NAMESPACES := [CensusClient.EQ2, CensusClient.PS2_PC, CensusClient.DCUO, CensusClient.MTGO]
+const PLANETSIDE_NAMESPACES := [CensusClient.PS2_PC, CensusClient.PS2_PLAYSTATION_US, CensusClient.PS2_PLAYSTATION_EU]
 const GAME_COLLECTIONS := ["character", "item", "character", "tournament_calendar"]
 const EXAMPLE_IDS := ["450971707027", "80", "562949958882512", "184612"]
-const NAMESPACES := [
-	CensusClient.EQ2, CensusClient.PS2_PC, CensusClient.PS2_PLAYSTATION_US,
-	CensusClient.PS2_PLAYSTATION_EU, CensusClient.DCUO, CensusClient.MTGO,
-]
-const NAMESPACE_LABELS := [
-	"EverQuest II", "PlanetSide 2 · PC", "PlanetSide 2 · US PlayStation",
-	"PlanetSide 2 · EU PlayStation", "DC Universe Online", "Magic Online",
-]
 const OPERATION_LABELS := [
 	"OP_QUERY", "OP_LOOKUP", "OP_COUNT", "OP_XML_QUERY", "OP_XML_LOOKUP",
 	"OP_XML_COUNT", "OP_XML_DISCOVER", "OP_IMAGE", "OP_EVENTS",
 ]
 
 enum { QUERY, LOOKUP, COUNT, XML_QUERY, XML_LOOKUP, XML_COUNT, XML_DISCOVER, IMAGE, EVENTS }
-enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS, SERVICE }
+enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS, SERVICE, CREDITS, GAME, PLATFORM, NAMESPACE }
 
 @onready var _body: BoxContainer = %Body
 @onready var _scroll: ScrollContainer = %Viewport
@@ -42,7 +37,6 @@ enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS, SERVICE }
 @onready var _languages: MenuButton = %Languages
 @onready var _gallery: GameGallery = %Games
 @onready var _namespace: LineEdit = %Namespace
-@onready var _presets: OptionButton = %Presets
 @onready var _service: LineEdit = %Service
 @onready var _collections: Button = %Collections
 @onready var _collection_picker = %CollectionPicker
@@ -71,13 +65,20 @@ var _copy_text := ""
 var _record_image_path := ""
 var _offset := 0
 var _can_advance := false
-var _selected_game := -1
+var _selected_game := -2
+var _game_origin := Page.HOME
+var _game_namespace := ""
+var _game_platform := ""
+var _game_heading := ""
+var _game_flight: TextureRect
 var _status_key := "STATUS_IDLE"
 var _status_values: Array = []
 var _stream_open := false
 var _event_count := 0
 var _fixture_stream_endpoint := ""
 var _page := Page.HOME
+var _credits_origin := Page.HOME
+var _credits_scroll := 0
 var _service_origin := Page.HOME
 var _service_scroll := 0
 var _active_service := ""
@@ -111,7 +112,9 @@ func _ready() -> void:
 	_setup_languages()
 	_setup_controls()
 	_restore_service()
-	_select_game(1)
+	%HeroArt.texture = GameGallery.artwork(0)
+	%HeroShade.texture = GameGallery.shade(true)
+	_show_game(-1)
 	_update_language_text()
 	_update_layout()
 	resized.connect(_update_layout)
@@ -147,19 +150,22 @@ func _apply_locale(index: int) -> void:
 
 func _setup_controls() -> void:
 	_gallery.game_selected.connect(_select_game)
-	for name: String in NAMESPACE_LABELS:
-		_presets.add_item(name)
-	_presets.add_item("")
 	for key: String in OPERATION_LABELS:
 		_operation.add_item(tr(key))
-	_presets.item_selected.connect(_select_namespace)
-	_namespace.text_changed.connect(_namespace_changed)
+	%OtherNamespace.pressed.connect(_open_namespace_entry)
+	%OpenNamespace.pressed.connect(_open_custom_namespace)
+	_namespace.text_changed.connect(func(value: String) -> void:
+		%OpenNamespace.disabled = value.strip_edges().is_empty()
+	)
+	%PlatformPC.pressed.connect(_open_platform.bind(CensusClient.PS2_PC, "PLATFORM_PC"))
+	%PlatformUS.pressed.connect(_open_platform.bind(CensusClient.PS2_PLAYSTATION_US, "PLATFORM_US"))
+	%PlatformEU.pressed.connect(_open_platform.bind(CensusClient.PS2_PLAYSTATION_EU, "PLATFORM_EU"))
 	_operation.item_selected.connect(_operation_changed)
 	_collections.pressed.connect(_open_collection_picker)
 	_collection_picker.collection_chosen.connect(_select_collection)
 	_collection_picker.level_changed.connect(_collection_level_changed)
 	%CollectionRetry.pressed.connect(_discover_collections)
-	_namespace.text_submitted.connect(func(_text: String) -> void: _open_collection_picker())
+	_namespace.text_submitted.connect(func(_text: String) -> void: _open_custom_namespace())
 	_identifier.text_submitted.connect(func(_text: String) -> void: _start_query())
 	_collection.text_submitted.connect(func(_text: String) -> void: _start_query())
 	_query.pressed.connect(_start_query)
@@ -169,6 +175,7 @@ func _setup_controls() -> void:
 	%RecordImage.pressed.connect(_preview_record_image)
 	%Home.pressed.connect(_go_home)
 	%Back.pressed.connect(_navigate_back)
+	%Copyright.pressed.connect(_open_credits)
 	%OpenService.pressed.connect(_open_service)
 	%ServiceSignup.pressed.connect(ServiceAccess.open_signup)
 	%UsePersonalService.pressed.connect(_use_personal_service)
@@ -192,19 +199,66 @@ func _setup_controls() -> void:
 func _select_game(index: int) -> void:
 	if _request_pending:
 		return
-	_namespace.text = GAME_NAMESPACES[index]
-	_collection.text = GAME_COLLECTIONS[index]
-	_presets.select(NAMESPACES.find(_namespace.text))
-	_namespace.hide()
+	var from := _gallery.card_rect(index)
+	if index == 1:
+		_show_game(index)
+		_game_heading = GameGallery.GAMES[index]
+		_game_platform = ""
+		_page = Page.PLATFORM
+		_update_page_visibility()
+		_scroll_to(0, %PlatformPC)
+	else:
+		_open_game(index, GAME_NAMESPACES[index], "", Page.HOME)
+	_animate_game_bar(from)
+
+
+func _open_platform(namespace_name: String, platform: String) -> void:
+	_open_game(1, namespace_name, platform, Page.PLATFORM)
+
+
+func _open_namespace_entry() -> void:
+	if _request_pending:
+		return
+	_show_game(-1)
+	_namespace.clear()
+	%OpenNamespace.disabled = true
+	_page = Page.NAMESPACE
+	_update_page_visibility()
+	_scroll_to(0, %Back)
+
+
+func _open_custom_namespace() -> void:
+	var namespace_name := _namespace.text.strip_edges()
+	if not namespace_name.is_empty() and not _request_pending:
+		_open_game(-1, namespace_name, "", Page.NAMESPACE)
+
+
+func _open_game(index: int, namespace_name: String, platform: String, origin: Page) -> void:
+	_game_namespace = namespace_name
+	_game_platform = platform
+	_game_heading = GameGallery.GAMES[index] if index >= 0 else namespace_name
+	_game_origin = origin
+	_collection.text = GAME_COLLECTIONS[index] if index >= 0 else ""
 	_editing_collection = false
 	_identifier.clear()
 	_filters.clear()
-	for field: LineEdit in [%Projection, %Sort, %Join, %Resolve]:
+	for field: LineEdit in [%Projection, %Sort, %Join, %Resolve, %AssetPath, %EventCharacters, %EventWorlds, %EventNames]:
 		field.clear()
-	_operation.select(LOOKUP)
+	%PageSize.text = str(PAGE_SIZE)
+	_has_results = false
+	_submitted.clear()
+	_search_feedback = false
+	%SearchStatus.hide()
+	_tree.reset_navigation()
+	var operation := LOOKUP if index >= 0 else QUERY
+	_operation.select(operation)
 	_update_collection_button()
 	_show_game(index)
-	_operation_changed(LOOKUP)
+	_operation_changed(operation)
+	_dismiss_keyboard()
+	_page = Page.GAME
+	_update_page_visibility()
+	_scroll_to(0, _operation)
 	_discover_collections.call_deferred()
 
 
@@ -212,30 +266,43 @@ func _show_game(index: int) -> void:
 	if _selected_game == index:
 		return
 	_selected_game = index
+	var appearance := index if index >= 0 else 1
 	_gallery.select(index)
-	var appearance := maxi(index, 1) if index < 0 else index
-	%HeroArt.texture = GameGallery.artwork(appearance)
-	%HeroShade.texture = GameGallery.shade(true)
+	%GameBarArt.texture = GameGallery.artwork(appearance)
+	%GameBarShade.texture = GameGallery.shade(true)
+	%GameBarArt.visible = index >= 0
+	%GameBarShade.visible = index >= 0
+	%GameBar.color = Color("#0c1220").lerp(GameGallery.ACCENTS[appearance], 0.14)
 	theme = BrowserTheme.create(GameGallery.ACCENTS[appearance])
 	%Background.color = Color("#090e1b").lerp(GameGallery.ACCENTS[appearance], 0.045)
 
 
-func _select_namespace(index: int) -> void:
-	_namespace.visible = index == NAMESPACES.size()
-	if _namespace.visible:
-		_namespace.grab_focus()
+func _animate_game_bar(from: Rect2) -> void:
+	if OS.has_feature("web") and JavaScriptBridge.eval("matchMedia('(prefers-reduced-motion: reduce)').matches") == true:
 		return
-	_namespace.text = NAMESPACES[index]
-	_update_collection_button()
-	_show_game(_game_for(_namespace.text))
-	_operation_changed(_operation.selected)
-	_discover_collections.call_deferred()
+	var art := TextureRect.new()
+	art.texture = %GameBarArt.texture
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(art)
+	_game_flight = art
+	art.global_position = from.position
+	art.size = from.size
+	await get_tree().process_frame
+	if not is_instance_valid(art) or art.is_queued_for_deletion():
+		return
+	var target: Rect2 = %GameBar.get_global_rect()
+	var motion := create_tween().bind_node(art).set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	motion.tween_property(art, "global_position", target.position, 0.24)
+	motion.tween_property(art, "size", target.size, 0.24)
+	motion.tween_property(art, "modulate:a", 0.0, 0.14).set_delay(0.10)
+	motion.chain().tween_callback(art.queue_free)
 
 
-func _namespace_changed(value: String) -> void:
-	_update_collection_button()
-	_show_game(_game_for(value))
-	_operation_changed(_operation.selected)
+func _clear_game_flight() -> void:
+	if is_instance_valid(_game_flight):
+		_game_flight.queue_free()
 
 
 func _select_collection(choice: String) -> void:
@@ -248,7 +315,7 @@ func _select_collection(choice: String) -> void:
 
 
 func _game_for(namespace_name: String) -> int:
-	match namespace_name.strip_edges().get_slice(":", 0):
+	match namespace_name.get_slice(":", 0):
 		"eq2": return 0
 		"ps2", "ps2ps4us", "ps2ps4eu": return 1
 		"dcuo": return 2
@@ -288,9 +355,11 @@ func _select_language(index: int) -> void:
 func _update_language_text() -> void:
 	_languages.tooltip_text = tr("LANGUAGE")
 	_languages.accessibility_name = tr("LANGUAGE")
+	%Copyright.accessibility_name = tr("CREDITS_TITLE")
+	%Copyright.tooltip_text = tr("CREDITS_TITLE")
 	%Home.tooltip_text = tr("HOME")
 	%Home.accessibility_name = tr("HOME")
-	_presets.set_item_text(NAMESPACES.size(), tr("CUSTOM_SOURCE_OPTION"))
+	_update_game_bar()
 	_update_collection_button()
 	for index: int in OPERATION_LABELS.size():
 		_operation.set_item_text(index, tr(OPERATION_LABELS[index]))
@@ -298,12 +367,14 @@ func _update_language_text() -> void:
 	_show_collection_options()
 	_update_back_icon()
 	%HeroShade.flip_h = is_layout_rtl()
+	%GameBarShade.flip_h = is_layout_rtl()
 	_update_actions()
 	_update_status_text()
 	%ServiceFeedback.text = tr(_service_feedback_key)
 
 
 func _update_layout() -> void:
+	_clear_game_flight()
 	var narrow := size.x < 730.0
 	_gallery.columns = 2 if narrow else 4
 	_body.vertical = narrow
@@ -316,21 +387,27 @@ func _update_layout() -> void:
 
 func _update_page_visibility() -> void:
 	var narrow := _body.vertical
-	var home := _page == Page.HOME or (_page == Page.RESULTS and not narrow)
+	var home := _page == Page.HOME
+	var workbench := _page == Page.GAME or (_page == Page.RESULTS and not narrow)
 	%Hero.visible = home
 	_gallery.visible = home
-	_settings.visible = home
-	%OpenResults.visible = narrow and home and _has_results
-	%ResultPanel.visible = _page in [Page.RESULTS, Page.DETAILS] or (home and not narrow and _has_results)
+	%OtherNamespace.visible = home
+	%PlatformPage.visible = _page == Page.PLATFORM
+	%NamespacePage.visible = _page == Page.NAMESPACE
+	_update_game_bar()
+	_settings.visible = workbench
+	%OpenResults.visible = narrow and workbench and _has_results
+	%ResultPanel.visible = _page in [Page.RESULTS, Page.DETAILS] or (workbench and not narrow and _has_results)
 	%ResultPanel.theme_type_variation = &"FullResult" if narrow or _page == Page.DETAILS else &"PanelContainer"
 	_body.visible = _settings.visible or %ResultPanel.visible
 	%AdvancedPage.visible = _page == Page.ADVANCED
 	%RequestPage.visible = _page == Page.REQUEST
 	%CollectionPage.visible = _page == Page.COLLECTIONS
 	%ServicePage.visible = _page == Page.SERVICE
+	%CreditsPage.visible = _page == Page.CREDITS
 	%Home.disabled = not _service_chosen
 	var root_result := _page != Page.DETAILS
-	%Back.visible = _page != Page.HOME and _service_chosen
+	%Back.visible = _page == Page.CREDITS or (_page != Page.HOME and _service_chosen)
 	_update_back_icon()
 	%StatusPanel.visible = root_result and (_record_title.is_empty() or _status_key not in ["STATUS_RECORD", "STATUS_RETURNED"])
 	_summary.visible = root_result and not _summary.text.is_empty()
@@ -342,10 +419,15 @@ func _update_page_visibility() -> void:
 	_next.visible = root_result and paginated and _can_advance
 	_copy.visible = root_result and not _copy_text.is_empty()
 	var margin := maxi(12, roundi((size.x - 1230.0) / 2.0))
-	if not home:
+	if not home and not workbench:
 		margin = maxi(12, roundi((size.x - 780.0) / 2.0))
 	%PageMargin.add_theme_constant_override("margin_left", margin)
 	%PageMargin.add_theme_constant_override("margin_right", margin)
+
+
+func _update_game_bar() -> void:
+	%GameBar.visible = _page in [Page.GAME, Page.PLATFORM, Page.RESULTS, Page.DETAILS, Page.ADVANCED, Page.COLLECTIONS, Page.REQUEST]
+	%GameBarTitle.text = _game_heading if _game_platform.is_empty() else "%s · %s" % [_game_heading, tr(_game_platform)]
 
 
 func _update_back_icon() -> void:
@@ -363,26 +445,40 @@ func _update_back_icon() -> void:
 func _go_home() -> void:
 	if not _service_chosen:
 		return
-	if _page == Page.SERVICE:
+	if _page == Page.SERVICE or (_page == Page.CREDITS and _credits_origin == Page.SERVICE):
 		_service.clear()
 		ServiceAccess.configure_web_keyboard(false)
 	_dismiss_keyboard()
 	if _stream_open:
 		_stream.stop()
+	_clear_game_flight()
 	_page = Page.HOME
+	_game_namespace = ""
+	_show_game(-1)
 	_tree.reset_navigation()
 	_update_page_visibility()
 	_scroll_to(0, %Home)
 
 
+func _open_credits() -> void:
+	if _page == Page.CREDITS:
+		return
+	_dismiss_keyboard()
+	_credits_origin = _page
+	_credits_scroll = _scroll.scroll_vertical
+	_page = Page.CREDITS
+	_update_page_visibility()
+	_scroll_to(0, %Back)
+
+
 func _return_to_search() -> void:
-	_page = Page.HOME
+	_page = Page.GAME
 	_update_page_visibility()
 	_scroll_to(_search_scroll, _search_focus)
 
 
 func _open_results() -> void:
-	if _page == Page.HOME:
+	if _page == Page.GAME:
 		_search_scroll = _scroll.scroll_vertical
 		var focused := get_viewport().gui_get_focus_owner()
 		_search_focus = focused if focused is Button and _settings.is_ancestor_of(focused) else _query
@@ -465,9 +561,30 @@ func _notification(what: int) -> void:
 
 
 func _navigate_back() -> bool:
+	if _page == Page.CREDITS:
+		_page = _credits_origin
+		_update_page_visibility()
+		_scroll_to(_credits_scroll, %Copyright)
+		return true
 	if not _service_chosen:
 		return true
+	_clear_game_flight()
 	match _page:
+		Page.GAME:
+			if _stream_open:
+				_stream.stop()
+			match _game_origin:
+				Page.PLATFORM:
+					_game_platform = ""
+					_page = Page.PLATFORM
+					_update_page_visibility()
+					_scroll_to(0, %PlatformPC)
+				Page.NAMESPACE:
+					_page = Page.NAMESPACE
+					_update_page_visibility()
+					_scroll_to(0, %OpenNamespace)
+				_: _go_home()
+		Page.PLATFORM, Page.NAMESPACE: _go_home()
 		Page.SERVICE: _close_service()
 		Page.RESULTS: _return_to_search()
 		Page.DETAILS: _tree.back()
@@ -516,7 +633,7 @@ func _collection_level_changed(position: int) -> void:
 
 
 func _collection_key() -> Array:
-	return [_namespace.text.strip_edges(), _service_id()]
+	return [_game_namespace, _service_id()]
 
 
 func _show_collection_options() -> void:
@@ -571,7 +688,7 @@ func _start_query() -> void:
 	if operation == EVENTS:
 		_toggle_events()
 		return
-	var namespace_name := _namespace.text.strip_edges()
+	var namespace_name := _game_namespace
 	var collection_name := _collection.text.strip_edges()
 	var identifier := _identifier.text.strip_edges()
 	if operation != IMAGE and (namespace_name.is_empty() or (collection_name.is_empty() and operation != XML_DISCOVER)):
@@ -773,8 +890,8 @@ func _toggle_events() -> void:
 	if _stream_open:
 		_stream.stop()
 		return
-	var namespace_name := _namespace.text.strip_edges()
-	if _game_for(namespace_name) != 1:
+	var namespace_name := _game_namespace
+	if namespace_name not in PLANETSIDE_NAMESPACES:
 		_set_status("STATUS_EVENTS_PLATFORM")
 		return
 	var characters := _csv(%EventCharacters.text)
@@ -986,7 +1103,7 @@ func _set_pending(pending: bool, status: String = "") -> void:
 	for field: Control in [_namespace, _collection, _service, _filters, _identifier, %Projection,
 			%Sort, %Join, %Resolve, %PageSize, %AssetPath]:
 		field.set("editable", not pending)
-	_presets.disabled = pending
+	%OtherNamespace.disabled = pending
 	_operation.disabled = pending
 	_collections.disabled = pending
 	_update_actions()

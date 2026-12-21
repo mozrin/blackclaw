@@ -582,3 +582,66 @@ msgstr "ตกลง ดำเนินการต่อโดยไม่ม�
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "กิจกรรมสดของ PlanetSide จำเป็นต้องมีรหัสบริการส่วนบุคคล เพิ่มของคุณในตัวเลือกขั้นสูง"
+
+msgid "CREDITS_TITLE"
+msgstr "เครดิต"
+
+msgid "CREDITS_PROJECT"
+msgstr "แบล็คคลอว์"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 ผู้ร่วมให้ข้อมูลของ Mozrin และ Blackclaw เบราว์เซอร์ชุมชนอิสระสำหรับการสำรวจสำมะโนประชากรของ Daybreak"
+
+msgid "CREDITS_DAYBREAK"
+msgstr "ข้อมูลเกมและภาพหน้าจอ"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "Daybreak Game Company ให้ข้อมูลการสำรวจสำมะโนประชากรและภาพหน้าจออย่างเป็นทางการของ EverQuest II และ PlanetSide 2 เครดิต DC Universe Online จาก DC Comics และ Warner Bros. Games Wizards of the Coast เป็นเจ้าของเครื่องหมายการค้า Magic Online"
+
+msgid "CREDITS_ART"
+msgstr "ภาพประกอบ"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "ไทล์ DC Universe Online และ Magic Online ใช้ภาพประกอบต้นฉบับที่สร้างโดย AI สำหรับ Blackclaw"
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "แหล่งที่มาและข้อกำหนดของงานศิลปะ"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "ภาษาที่สร้างขึ้น"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "คลิงออนโดย Marc Okrand อ้างอิงจากสถาบันภาษาคลิงออน Modern Golic Vulcan โดย Mark R. Gardner และ Vulcan Language Institute Quenya และ Sindarin โดย J. R. R. Tolkien โดยมีการอ้างอิงจาก Neo-Elvish จาก Paul Strack และ Eldamo เวอร์ชันของ Blackclaw เป็นเวอร์ชันทดลอง โดยมีภาษาอังกฤษสำหรับสำเนาทางเทคนิค"
+
+msgid "CREDITS_SOFTWARE"
+msgstr "เครื่องยนต์และแบบอักษร"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "สร้างด้วย Godot Engine และแบบอักษรจากผู้เขียนโครงการ Noto แบบอักษร Noto ได้รับการเผยแพร่ภายใต้ SIL Open Font License"
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "ประกาศของบุคคลที่สามของ Godot"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "ใบอนุญาตแบบอักษร Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "เลือกแพลตฟอร์มของคุณ"
+
+msgid "PLATFORM_PC"
+msgstr "พีซี"
+
+msgid "PLATFORM_US"
+msgstr "เพลย์สเตชันสหรัฐอเมริกา"
+
+msgid "PLATFORM_EU"
+msgstr "เพลย์สเตชันสหภาพยุโรป"
+
+msgid "NAMESPACE_INTRO"
+msgstr "ป้อนเนมสเปซ Census ให้ตรงกันสำหรับข้อมูลที่คุณต้องการเรียกดู"
+
+msgid "OPEN_NAMESPACE"
+msgstr "เปิดแหล่งข้อมูล"
+
+msgid "OTHER_NAMESPACE"
+msgstr "แหล่งข้อมูลการสำรวจสำมะโนประชากรอื่นๆ"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://browser/census_browser.gd" id="1"]
 [ext_resource type="Script" path="res://browser/response_tree/response_tree.gd" id="2"]
@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://browser/collection_picker/collection_picker.gd" id="8"]
 
 [ext_resource type="Texture2D" path="res://browser/browser_theme/chevron_down.png" id="9"]
+
+[ext_resource type="Script" path="res://browser/credits_page/credits_page.gd" id="10"]
 
 [node name="CensusBrowser" type="Control"]
 layout_mode = 1
@@ -88,6 +90,54 @@ custom_minimum_size = Vector2(48, 48)
 icon = ExtResource("6")
 icon_alignment = 1
 mouse_default_cursor_shape = 2
+
+[node name="GameBar" type="ColorRect" parent="SafeArea/Screen"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 26)
+clip_contents = true
+mouse_filter = 2
+
+[node name="GameBarArt" type="TextureRect" parent="SafeArea/Screen/GameBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GameBarShade" type="TextureRect" parent="SafeArea/Screen/GameBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GameBarTitle" type="Label" parent="SafeArea/Screen/GameBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+offset_left = 12.0
+offset_right = -12.0
+auto_translate_mode = 2
+theme_type_variation = &"GameBarText"
+vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="Viewport" type="ScrollContainer" parent="SafeArea/Screen"]
 layout_mode = 2
@@ -171,6 +221,78 @@ columns = 4
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 script = ExtResource("4")
+
+[node name="OtherNamespace" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "OTHER_NAMESPACE"
+text_overrun_behavior = 3
+
+[node name="PlatformPage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="PlatformTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/PlatformPage"]
+layout_mode = 2
+text = "CHOOSE_PLATFORM"
+autowrap_mode = 3
+theme_type_variation = &"SectionTitle"
+
+[node name="PlatformPC" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/PlatformPage"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "PLATFORM_PC"
+text_overrun_behavior = 3
+
+[node name="PlatformUS" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/PlatformPage"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "PLATFORM_US"
+text_overrun_behavior = 3
+
+[node name="PlatformEU" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/PlatformPage"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "PLATFORM_EU"
+text_overrun_behavior = 3
+
+[node name="NamespacePage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="NamespaceTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/NamespacePage"]
+layout_mode = 2
+text = "OTHER_NAMESPACE"
+autowrap_mode = 3
+theme_type_variation = &"SectionTitle"
+
+[node name="NamespaceIntro" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/NamespacePage"]
+layout_mode = 2
+text = "NAMESPACE_INTRO"
+autowrap_mode = 3
+
+[node name="Namespace" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/NamespacePage"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "ps2:v2"
+text_direction = 1
+
+[node name="OpenNamespace" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/NamespacePage"]
+layout_mode = 2
+unique_name_in_owner = true
+disabled = true
+custom_minimum_size = Vector2(0, 48)
+text = "OPEN_NAMESPACE"
+theme_type_variation = &"PrimaryAction"
 
 [node name="Body" type="BoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
 layout_mode = 2
@@ -323,26 +445,6 @@ unique_name_in_owner = true
 visible = false
 text = "RETURN_TO_RESULTS"
 custom_minimum_size = Vector2(0, 48)
-
-[node name="ScopeLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
-layout_mode = 2
-text = "NAMESPACE"
-theme_type_variation = &"FieldLabel"
-text_overrun_behavior = 3
-
-[node name="Presets" type="OptionButton" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
-layout_mode = 2
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-fit_to_longest_item = false
-
-[node name="Namespace" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
-layout_mode = 2
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 48)
-placeholder_text = "ps2:v2"
-text_direction = 1
 
 [node name="CollectionLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
 unique_name_in_owner = true
@@ -736,9 +838,23 @@ unique_name_in_owner = true
 text = "SERVICE_CONTINUE"
 custom_minimum_size = Vector2(0, 48)
 
+[node name="CreditsPage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 17
+script = ExtResource("10")
+
+[node name="CreditsTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/CreditsPage"]
+layout_mode = 2
+text = "CREDITS_TITLE"
+theme_type_variation = &"SectionTitle"
+autowrap_mode = 3
+
 [node name="FooterBar" type="PanelContainer" parent="SafeArea/Screen"]
 layout_mode = 2
 layout_direction = 2
+custom_minimum_size = Vector2(0, 28)
 theme_type_variation = &"FooterBar"
 
 [node name="Footer" type="HBoxContainer" parent="SafeArea/Screen/FooterBar"]
@@ -751,8 +867,12 @@ auto_translate_mode = 2
 theme_type_variation = &"FooterText"
 size_flags_horizontal = 3
 
-[node name="Copyright" type="Label" parent="SafeArea/Screen/FooterBar/Footer"]
+[node name="Copyright" type="LinkButton" parent="SafeArea/Screen/FooterBar/Footer"]
 layout_mode = 2
+unique_name_in_owner = true
+size_flags_vertical = 4
 auto_translate_mode = 2
 text = "© 2026 Mozrin"
-theme_type_variation = &"FooterText"
+theme_type_variation = &"FooterLink"
+focus_mode = 2
+mouse_default_cursor_shape = 2

@@ -582,3 +582,66 @@ msgstr "ຕົກລົງ, ສືບຕໍ່ໂດຍບໍ່ມີ ID"
 
 msgid "SERVICE_EVENTS_NEED_ID"
 msgstr "ເຫດການສົດຂອງ PlanetSide ຕ້ອງການ ID ບໍລິການສ່ວນຕົວ. ເພີ່ມຂອງທ່ານໃນຕົວເລືອກຂັ້ນສູງ."
+
+msgid "CREDITS_TITLE"
+msgstr "ສິນເຊື່ອ"
+
+msgid "CREDITS_PROJECT"
+msgstr "Blackclaw"
+
+msgid "CREDITS_PROJECT_TEXT"
+msgstr "© 2026 ຜູ້ປະກອບສ່ວນ Mozrin ແລະ Blackclaw. ຕົວທ່ອງເວັບຊຸມຊົນເອກະລາດສໍາລັບການສໍາມະໂນຄົວ Daybreak."
+
+msgid "CREDITS_DAYBREAK"
+msgstr "ຂໍ້ມູນເກມ ແລະພາບໜ້າຈໍ"
+
+msgid "CREDITS_DAYBREAK_TEXT"
+msgstr "ບໍລິສັດເກມ Daybreak ສະໜອງຂໍ້ມູນສຳມະໂນຄົວ ແລະພາບໜ້າຈໍ EverQuest II ແລະ PlanetSide 2 ຢ່າງເປັນທາງການ. DC Universe Online ໃຫ້ສິນເຊື່ອ DC Comics ແລະ Warner Bros. Games. Wizards of the Coast ເປັນເຈົ້າຂອງເຄື່ອງໝາຍການຄ້າ Magic Online."
+
+msgid "CREDITS_ART"
+msgstr "ຮູບປະກອບ"
+
+msgid "CREDITS_ART_TEXT"
+msgstr "ກະໂລ້ DC Universe Online ແລະ Magic Online ໃຊ້ຮູບແຕ້ມທີ່ສ້າງໂດຍ AI ຕົ້ນສະບັບສຳລັບ Blackclaw."
+
+msgid "CREDITS_ART_SOURCES"
+msgstr "ແຫຼ່ງຂໍ້ມູນແລະຂໍ້ກໍານົດຂອງ Artwork"
+
+msgid "CREDITS_LANGUAGES"
+msgstr "ພາສາທີ່ສ້າງຂຶ້ນ"
+
+msgid "CREDITS_LANGUAGES_TEXT"
+msgstr "Klingon ໂດຍ Marc Okrand, ມີການອ້າງອີງຈາກສະຖາບັນພາສາ Klingon. Modern Golic Vulcan ໂດຍ Mark R. Gardner ແລະສະຖາບັນພາສາ Vulcan. Quenya ແລະ Sindarin ໂດຍ J. R. R. Tolkien, ດ້ວຍການອ້າງອີງ Neo-Elvish ຈາກ Paul Strack ແລະ Eldamo. ສະບັບຂອງ Blackclaw ແມ່ນທົດລອງ, ມີພາສາອັງກິດສໍາລັບສໍາເນົາດ້ານວິຊາການ."
+
+msgid "CREDITS_SOFTWARE"
+msgstr "ເຄື່ອງຈັກແລະຕົວອັກສອນ"
+
+msgid "CREDITS_SOFTWARE_TEXT"
+msgstr "ສ້າງຂຶ້ນດ້ວຍເຄື່ອງຈັກ Godot ແລະຕົວອັກສອນຈາກຜູ້ຂຽນໂຄງການ Noto. ຟອນ Noto ຖືກແຈກຢາຍພາຍໃຕ້ SIL Open Font License."
+
+msgid "CREDITS_ENGINE_NOTICES"
+msgstr "Godot ແຈ້ງການພາກສ່ວນທີສາມ"
+
+msgid "CREDITS_FONT_NOTICES"
+msgstr "ໃບອະນຸຍາດຟອນ Noto"
+
+msgid "CHOOSE_PLATFORM"
+msgstr "ເລືອກເວທີຂອງທ່ານ"
+
+msgid "PLATFORM_PC"
+msgstr "PC"
+
+msgid "PLATFORM_US"
+msgstr "PlayStation US"
+
+msgid "PLATFORM_EU"
+msgstr "PlayStation EU"
+
+msgid "NAMESPACE_INTRO"
+msgstr "ກະລຸນາໃສ່ພື້ນທີ່ສໍາມະໂນຄົວທີ່ແນ່ນອນສໍາລັບຂໍ້ມູນທີ່ທ່ານຕ້ອງການເບິ່ງ."
+
+msgid "OPEN_NAMESPACE"
+msgstr "ເປີດແຫຼ່ງຂໍ້ມູນ"
+
+msgid "OTHER_NAMESPACE"
+msgstr "ແຫຼ່ງຂໍ້ມູນສໍາມະໂນຄົວອື່ນໆ"
