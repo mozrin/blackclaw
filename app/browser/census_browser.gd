@@ -225,13 +225,18 @@ func _query_page(start: int) -> void:
 	_set_pending(false)
 	_set_status("STATUS_RETURNED", [int(returned), _offset])
 	if _body.vertical:
-		_scroll.ensure_control_visible.call_deferred(_result_title)
+		_reveal_results.call_deferred()
 
 
 func _update_result_title() -> void:
 	_result_title.text = tr("RESULTS") if _submitted.is_empty() else (
 		tr("RESULTS_FOR") % [_submitted.namespace, _submitted.collection]
 	)
+
+
+func _reveal_results() -> void:
+	var position := _result_title.global_position.y - _scroll.global_position.y
+	_scroll.scroll_vertical += roundi(position - 12.0)
 
 
 func _service_id() -> String:
