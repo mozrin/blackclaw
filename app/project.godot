@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Blackclaw Census"
-config/version="0.1.0"
+config/version="0.2.0"
 config/icon="res://addons/blackclaw_census/blackclaw_logo.png"
 run/main_scene="res://startup/startup.tscn"
 boot_splash/image="res://startup/logo.png"
