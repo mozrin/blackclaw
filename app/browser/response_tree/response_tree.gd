@@ -10,6 +10,13 @@ func _ready() -> void:
 	set_column_expand_ratio(1, 3)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		var root := get_root()
+		if root != null:
+			_update_group_labels(root)
+
+
 func show_document(document: Dictionary) -> void:
 	clear()
 	var root := create_item()
@@ -30,7 +37,9 @@ func _add_field(parent: TreeItem, key: String, value: Variant) -> void:
 	var item := create_item(parent)
 	item.set_text(0, key)
 	if value is Dictionary or value is Array:
-		item.set_text(1, "%s %d" % [tr("OBJECT") if value is Dictionary else tr("ARRAY"), value.size()])
+		var group: Array = ["OBJECT" if value is Dictionary else "ARRAY", value.size()]
+		item.set_metadata(1, group)
+		item.set_text(1, "%s %d" % [tr(group[0]), group[1]])
 		if not value.is_empty():
 			item.set_metadata(0, value)
 			create_item(item)
@@ -52,3 +61,11 @@ func _on_item_collapsed(item: TreeItem) -> void:
 	if placeholder != null:
 		placeholder.free()
 	_append_children(item, value)
+
+
+func _update_group_labels(item: TreeItem) -> void:
+	var group: Variant = item.get_metadata(1)
+	if group is Array:
+		item.set_text(1, "%s %d" % [tr(group[0]), group[1]])
+	for child: TreeItem in item.get_children():
+		_update_group_labels(child)
