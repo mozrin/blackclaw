@@ -1,4 +1,4 @@
-<h1 align="left"><img src="assets/blackclaw-wordmark.png" width="420" alt="Blackclaw"></h1>
+<h1 align="left"><img src="assets/wordmark.png" width="420" alt="Blackclaw"></h1>
 
 Blackclaw provides an OpenAPI contract and eight generated clients for the
 public Daybreak Census API. Your application talks directly to Census.
