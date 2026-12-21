@@ -19,7 +19,11 @@ func _ready() -> void:
 ```
 
 Requests return a dictionary with an `ok` flag and either `data` or failure
-details. An empty typed lookup returns `null` data. Ordered query pairs allow
+details. Once a request has been built, `request_url` gives its encoded address
+with the service ID redacted. XML calls return the original body and classify
+Census error roots even when HTTP succeeds. The `unsupported` result means a
+collection reports a negative count. An empty typed lookup returns `null` data.
+Typed lookup methods accept optional ordered Census query pairs. Ordered query pairs allow
 repeated Census filters. The `raw` dictionary retains the complete JSON
 record, with large JSON integer tokens decoded as strings to preserve exact
 identifiers. Use `event_stream.gd` for a scoped PlanetSide 2 event subscription. The node
