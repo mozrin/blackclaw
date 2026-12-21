@@ -114,6 +114,9 @@ static func _exercise(browser: Control) -> String:
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
 		if index == 0:
+			var language_error := await _exercise_localized_advancements(browser, results)
+			if not language_error.is_empty():
+				return language_error
 			var relationship_error := await _exercise_last_killer(browser, results, query)
 			if not relationship_error.is_empty():
 				return relationship_error
@@ -174,7 +177,7 @@ static func _exercise(browser: Control) -> String:
 	var drilldown_error := _exercise_collection_drilldown(browser, results)
 	if not drilldown_error.is_empty():
 		return drilldown_error
-	if not _open_field(results, "Children") or not _open_field(results, "Entry 1"):
+	if not _open_field(results, "Children") or not _open_field(results, "Nested"):
 		return "nested record drilldown"
 	if not _has_label(results, "9007199254740997"):
 		return "exact ID on nested details page"
@@ -252,8 +255,12 @@ static func _exercise(browser: Control) -> String:
 
 	var languages := browser.get_node("%Languages") as Button
 	var choices := browser.get_node("%LanguageList") as VBoxContainer
-	if choices.get_child_count() != 24 or not languages.text.is_empty() or languages.icon == null:
-		return "24-language globe picker"
+	if choices.get_child_count() != 23 or not languages.text.is_empty() or languages.icon == null:
+		return "23-language globe picker"
+	for option: Array in [["pt_BR", "Portuguese"], ["tlh", "Klingon"], ["qgv", "Vulcan"], ["qya", "Elvish"]]:
+		var index: int = browser.LANGUAGES.keys().find(option[0])
+		if index < 0 or choices.get_child(index).text != option[1]:
+			return "simplified language name " + option[1]
 	browser.get_node("%Home").pressed.emit()
 	_choose_game(browser, 0)
 	for index: int in choices.get_child_count():
@@ -268,6 +275,8 @@ static func _exercise(browser: Control) -> String:
 			return "language selection returns to the game and marks its choice"
 		if TranslationServer.get_locale() != expected or browser.tr("FIELD_DATABASE_ID_HELP") == "FIELD_DATABASE_ID_HELP":
 			return "locale activation and catalog " + expected
+		if expected != "en" and browser.tr("CENSUS_FIELD_KEY") == "Census key":
+			return "Census key caption uses the selected catalog " + expected
 		copyright.pressed.emit()
 		await tree.process_frame
 		var credits := browser.get_node("%CreditsPage") as VBoxContainer
@@ -313,6 +322,31 @@ static func _exercise_collection_drilldown(browser: Control, results: VBoxContai
 		browser.get_node("%Back").pressed.emit()
 	if results.current_title() != origin:
 		return "Back restores the originating record"
+	return ""
+
+
+static func _exercise_localized_advancements(browser: Control, results: VBoxContainer) -> String:
+	var title := browser.tr("FIELD_ALTERNATE_ADVANCEMENTS")
+	if not _open_field(results, title) or not _has_label(results, "alternateadvancements"):
+		return "object displays its exact key as data"
+	if not _open_field(results, title) or not _has_label(results, "Census key · alternateadvancement_list"):
+		return "advancement collection displays its exact key under the translated heading"
+	var end := Time.get_ticks_msec() + 6000
+	var advancement := "Magician's Aptitude"
+	while not _has_label(results, advancement) and Time.get_ticks_msec() < end:
+		await browser.get_tree().process_frame
+	if not _open_field(results, advancement) or not _has_label(results, "Advancement tree ID"):
+		return "advancement entries use the names from Census and readable field labels"
+	browser._apply_locale(1)
+	browser._update_language_text()
+	if not _has_label(results, "รหัสผังความก้าวหน้า") or not _has_label(results, "คีย์ Census · treeID"):
+		return "Thai translates the field label and preserves the Census key"
+	if results.current_title() != advancement:
+		return "changing language preserves the English game data"
+	browser._apply_locale(0)
+	browser._update_language_text()
+	for level in 3:
+		browser.get_node("%Back").pressed.emit()
 	return ""
 
 

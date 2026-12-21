@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Linguagens construídas"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon por Marc Okrand, com referências do Klingon Language Institute. Modern Golic Vulcan por Mark R. Gardner e Vulcan Language Institute. Quenya e Sindarin por J. R. R. Tolkien, com referências neo-élficas de Paul Strack e Eldamo. As versões do Blackclaw são experimentais, com inglês disponível para cópia técnica."
+msgstr "Klingon por Marc Okrand, com referências do Klingon Language Institute. Modern Golic Vulcan por Mark R. Gardner e Vulcan Language Institute. Quenya por J. R. R. Tolkien, com referências neo-élficas de Paul Strack e Eldamo. As versões do Blackclaw são experimentais, com inglês disponível para cópia técnica."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Motor e fontes"
@@ -666,3 +666,63 @@ msgstr "O personagem vinculado não está disponível."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Não foi possível carregar o personagem vinculado pelo Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Chave do Census"
+
+msgid "FIELD_TIER"
+msgstr "Grau"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "ID da árvore de progressão"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "ID do avanço"
+
+msgid "FIELD_ORDER"
+msgstr "Ordem"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Nome do perfil"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Pontos disponíveis"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Pontos gastos"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Pontos de guardião"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Pontos de criação disponíveis"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Pontos de criação gastos"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Pontos de foco disponíveis"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Pontos de foco gastos"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Pontos de prestígio disponíveis"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Pontos de prestígio gastos"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Pontos de prestígio de criação disponíveis"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Pontos de prestígio de criação gastos"
+
+msgid "FIELD_WARDROBE"
+msgstr "Guarda-roupa"
+
+msgid "FIELD_WARDERS"
+msgstr "Guardiões"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Avanço %s"

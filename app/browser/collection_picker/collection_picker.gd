@@ -10,6 +10,12 @@ const FAMILY_LABELS := {
 	"item": "COLLECTION_ITEMS",
 	"tournament": "COLLECTION_TOURNAMENTS",
 	"faction": "FIELD_FACTIONS",
+	"alternateadvancement": "FIELD_ALTERNATE_ADVANCEMENTS",
+	"achievement": "FIELD_ACHIEVEMENTS",
+	"guild": "FIELD_GUILD",
+	"quest": "FIELD_QUESTS",
+	"spell": "FIELD_SPELLS",
+	"world": "FIELD_SERVER",
 }
 # EverQuest II also exposes older compound names without separators.
 const LEGACY_PATHS := {
@@ -71,6 +77,10 @@ func title() -> String:
 func display_name(name: String) -> String:
 	if name in DESCRIPTIONS:
 		return _family_title(name.get_slice("_", 0).trim_suffix("s"))
+	if name in FAMILY_LABELS:
+		return _family_title(name)
+	if name == "alternateadvancementtree":
+		return tr("FIELD_ALTERNATE_ADVANCEMENTS")
 	return name
 
 

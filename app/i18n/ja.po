@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "人工言語"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "クリンゴン語: Marc Okrand 著、クリンゴン言語研究所からの参考文献。マーク・R・ガードナーとヴァルカン言語研究所による『現代ゴリック・バルカン』。 J. R. R. トールキンによるクエンヤとシンダール語、ポール ストラックとエルダモによるネオエルフ語の参照。 Blackclaw のバージョンは実験的なもので、テクニカル コピーとして英語が利用可能です。"
+msgstr "クリンゴン語: Marc Okrand 著、クリンゴン言語研究所からの参考文献。マーク・R・ガードナーとヴァルカン言語研究所による『現代ゴリック・バルカン』。 J. R. R. トールキンによるクエンヤ、ポール ストラックとエルダモによるネオエルフ語の参照。 Blackclaw のバージョンは実験的なもので、テクニカル コピーとして英語が利用可能です。"
 
 msgid "CREDITS_SOFTWARE"
 msgstr "エンジンとフォント"
@@ -666,3 +666,63 @@ msgstr "関連キャラクターの情報を取得できません。"
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Census から関連キャラクターを読み込めませんでした。"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Census キー"
+
+msgid "FIELD_TIER"
+msgstr "ランク"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "成長ツリー ID"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "成長項目 ID"
+
+msgid "FIELD_ORDER"
+msgstr "順序"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "プロフィール名"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "利用可能ポイント"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "使用済みポイント"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "ウォーダーのポイント"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "利用可能な生産ポイント"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "使用済み生産ポイント"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "利用可能な集中ポイント"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "使用済み集中ポイント"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "利用可能なプレステージポイント"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "使用済みプレステージポイント"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "利用可能な生産プレステージポイント"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "使用済み生産プレステージポイント"
+
+msgid "FIELD_WARDROBE"
+msgstr "ワードローブ"
+
+msgid "FIELD_WARDERS"
+msgstr "ウォーダー"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "成長項目 %s"

@@ -6,6 +6,6 @@ the Census, artwork, language references, Godot and fonts used in Blackclaw.
 Each live link points to its original source.
 
 Credit summaries live in the app's gettext catalogs. Keep source names and
-credits accurate in every locale. The Quenya and Sindarin wording draws on
+credits accurate in every locale. The Elvish (Quenya) wording draws on
 Paul Strack's [Eldamo](https://eldamo.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The experimental catalogs use English for untranslated strings.
+Klingon, Vulcan, and Elvish are experimental catalogs.

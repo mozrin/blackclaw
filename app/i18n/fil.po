@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Mga binuong wika"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon ni Marc Okrand, na may mga sanggunian mula sa Klingon Language Institute. Modernong Golic Vulcan ni Mark R. Gardner at ng Vulcan Language Institute. Quenya at Sindarin ni J. R. R. Tolkien, na may mga Neo-Elvish na sanggunian mula kay Paul Strack at Eldamo. Ang mga bersyon ng Blackclaw ay eksperimental, na may magagamit na Ingles para sa teknikal na kopya."
+msgstr "Klingon ni Marc Okrand, na may mga sanggunian mula sa Klingon Language Institute. Modernong Golic Vulcan ni Mark R. Gardner at ng Vulcan Language Institute. Quenya ni J. R. R. Tolkien, na may mga Neo-Elvish na sanggunian mula kay Paul Strack at Eldamo. Ang mga bersyon ng Blackclaw ay eksperimental, na may magagamit na Ingles para sa teknikal na kopya."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Engine at mga font"
@@ -666,3 +666,63 @@ msgstr "Hindi makuha ang kaugnay na karakter."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Hindi ma-load ang kaugnay na karakter mula sa Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Susi sa Census"
+
+msgid "FIELD_TIER"
+msgstr "Ranggo"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "ID ng puno ng pag-unlad"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "ID ng pag-unlad"
+
+msgid "FIELD_ORDER"
+msgstr "Pagkakasunod-sunod"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Pangalan ng profile"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Magagamit na puntos"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Nagamit na puntos"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Mga puntos ng warder"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Magagamit na puntos sa paggawa"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Nagamit na puntos sa paggawa"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Magagamit na puntos sa pokus"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Nagamit na puntos sa pokus"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Magagamit na puntos sa prestihiyo"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Nagamit na puntos sa prestihiyo"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Magagamit na puntos sa prestihiyo sa paggawa"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Nagamit na puntos sa prestihiyo sa paggawa"
+
+msgid "FIELD_WARDROBE"
+msgstr "Lalagyan ng damit"
+
+msgid "FIELD_WARDERS"
+msgstr "Mga warder"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Pag-unlad %s"

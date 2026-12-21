@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Искусственные языки"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Клингонский Марк Окранд со ссылками из Института клингонского языка. Современный голический вулкан Марка Р. Гарднера и Института языка Вулкана. Квенья и синдарин Дж. Р. Р. Толкина с нео-эльфийскими отсылками от Пола Страка и Эльдамо. Версии Blackclaw являются экспериментальными, для технической копии доступен английский язык."
+msgstr "Клингонский Марк Окранд со ссылками из Института клингонского языка. Современный голический вулкан Марка Р. Гарднера и Института языка Вулкана. Квенья Дж. Р. Р. Толкина с нео-эльфийскими отсылками от Пола Страка и Эльдамо. Версии Blackclaw являются экспериментальными, для технической копии доступен английский язык."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Движок и шрифты"
@@ -666,3 +666,63 @@ msgstr "Связанный персонаж недоступен."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Не удалось загрузить связанного персонажа из Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Ключ Census"
+
+msgid "FIELD_TIER"
+msgstr "Ранг"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "Идентификатор дерева развития"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "Идентификатор улучшения"
+
+msgid "FIELD_ORDER"
+msgstr "Порядок"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Название профиля"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Доступные очки"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Потраченные очки"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Очки спутника"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Доступные очки ремесла"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Потраченные очки ремесла"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Доступные очки концентрации"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Потраченные очки концентрации"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Доступные очки престижа"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Потраченные очки престижа"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Доступные очки ремесленного престижа"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Потраченные очки ремесленного престижа"
+
+msgid "FIELD_WARDROBE"
+msgstr "Гардероб"
+
+msgid "FIELD_WARDERS"
+msgstr "Спутники"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Улучшение %s"

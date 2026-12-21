@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "ພາສາທີ່ສ້າງຂຶ້ນ"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon ໂດຍ Marc Okrand, ມີການອ້າງອີງຈາກສະຖາບັນພາສາ Klingon. Modern Golic Vulcan ໂດຍ Mark R. Gardner ແລະສະຖາບັນພາສາ Vulcan. Quenya ແລະ Sindarin ໂດຍ J. R. R. Tolkien, ດ້ວຍການອ້າງອີງ Neo-Elvish ຈາກ Paul Strack ແລະ Eldamo. ສະບັບຂອງ Blackclaw ແມ່ນທົດລອງ, ມີພາສາອັງກິດສໍາລັບສໍາເນົາດ້ານວິຊາການ."
+msgstr "Klingon ໂດຍ Marc Okrand, ມີການອ້າງອີງຈາກສະຖາບັນພາສາ Klingon. Modern Golic Vulcan ໂດຍ Mark R. Gardner ແລະສະຖາບັນພາສາ Vulcan. Quenya ໂດຍ J. R. R. Tolkien, ດ້ວຍການອ້າງອີງ Neo-Elvish ຈາກ Paul Strack ແລະ Eldamo. ສະບັບຂອງ Blackclaw ແມ່ນທົດລອງ, ມີພາສາອັງກິດສໍາລັບສໍາເນົາດ້ານວິຊາການ."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "ເຄື່ອງຈັກແລະຕົວອັກສອນ"
@@ -666,3 +666,63 @@ msgstr "ບໍ່ພົບຂໍ້ມູນຕົວລະຄອນທີ່ເ
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "ໂຫຼດຕົວລະຄອນທີ່ເຊື່ອມໂຍງຈາກ Census ບໍ່ໄດ້."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "ຄີ Census"
+
+msgid "FIELD_TIER"
+msgstr "ຂັ້ນ"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "ລະຫັດຜັງຄວາມກ້າວໜ້າ"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "ລະຫັດຄວາມກ້າວໜ້າ"
+
+msgid "FIELD_ORDER"
+msgstr "ລຳດັບ"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "ຊື່ໂປຣໄຟລ໌"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "ຄະແນນທີ່ໃຊ້ໄດ້"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "ຄະແນນທີ່ໃຊ້ແລ້ວ"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "ຄະແນນສັດຄູ່ຫູ"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "ຄະແນນຫັດຖະກຳທີ່ໃຊ້ໄດ້"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "ຄະແນນຫັດຖະກຳທີ່ໃຊ້ແລ້ວ"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "ຄະແນນສະມາທິທີ່ໃຊ້ໄດ້"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "ຄະແນນສະມາທິທີ່ໃຊ້ແລ້ວ"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "ຄະແນນກຽດຕິຍົດທີ່ໃຊ້ໄດ້"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "ຄະແນນກຽດຕິຍົດທີ່ໃຊ້ແລ້ວ"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "ຄະແນນກຽດຕິຍົດຫັດຖະກຳທີ່ໃຊ້ໄດ້"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "ຄະແນນກຽດຕິຍົດຫັດຖະກຳທີ່ໃຊ້ແລ້ວ"
+
+msgid "FIELD_WARDROBE"
+msgstr "ຕູ້ເສື້ອຜ້າ"
+
+msgid "FIELD_WARDERS"
+msgstr "ສັດຄູ່ຫູ"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "ຄວາມກ້າວໜ້າ %s"

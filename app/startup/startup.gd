@@ -26,7 +26,7 @@ func _ready() -> void:
 	var preferences := ConfigFile.new()
 	if preferences.load("user://preferences.cfg") == OK:
 		var locale: String = preferences.get_value("appearance", "locale", TranslationServer.get_locale())
-		TranslationServer.set_locale(locale)
+		TranslationServer.set_locale("qya" if locale == "sjn" else locale)
 	_progress.accessibility_name = tr("STARTUP_LOADING")
 	_frame.resized.connect(_update_artwork_orientation)
 	%Retry.pressed.connect(_start)

@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "ភាសាដែលបានសាងសង់"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon ដោយ Marc Okrand ដោយមានឯកសារយោងពីវិទ្យាស្ថានភាសា Klingon ។ Modern Golic Vulcan ដោយ Mark R. Gardner និងវិទ្យាស្ថានភាសា Vulcan ។ Quenya និង Sindarin ដោយ J. R. R. Tolkien ជាមួយនឹងការយោង Neo-Elvish ពី Paul Strack និង Eldamo ។ កំណែរបស់ Blackclaw គឺជាការពិសោធន៍ ដោយមានភាសាអង់គ្លេសសម្រាប់ចម្លងតាមបច្ចេកទេស។"
+msgstr "Klingon ដោយ Marc Okrand ដោយមានឯកសារយោងពីវិទ្យាស្ថានភាសា Klingon ។ Modern Golic Vulcan ដោយ Mark R. Gardner និងវិទ្យាស្ថានភាសា Vulcan ។ Quenya ដោយ J. R. R. Tolkien ជាមួយនឹងការយោង Neo-Elvish ពី Paul Strack និង Eldamo ។ កំណែរបស់ Blackclaw គឺជាការពិសោធន៍ ដោយមានភាសាអង់គ្លេសសម្រាប់ចម្លងតាមបច្ចេកទេស។"
 
 msgid "CREDITS_SOFTWARE"
 msgstr "ម៉ាស៊ីន និងពុម្ពអក្សរ"
@@ -666,3 +666,63 @@ msgstr "តួអង្គដែលបានភ្ជាប់មិនអាច
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "មិនអាចផ្ទុកតួអង្គដែលបានភ្ជាប់ពី Census បានទេ។"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "កូនសោ Census"
+
+msgid "FIELD_TIER"
+msgstr "កម្រិត"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "លេខសម្គាល់មែកធាងអភិវឌ្ឍន៍"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "លេខសម្គាល់ការអភិវឌ្ឍ"
+
+msgid "FIELD_ORDER"
+msgstr "លំដាប់"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "ឈ្មោះប្រវត្តិរូប"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "ពិន្ទុដែលអាចប្រើបាន"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "ពិន្ទុដែលបានប្រើ"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "ពិន្ទុសត្វអមការពារ"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "ពិន្ទុសិប្បកម្មដែលអាចប្រើបាន"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "ពិន្ទុសិប្បកម្មដែលបានប្រើ"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "ពិន្ទុផ្តោតដែលអាចប្រើបាន"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "ពិន្ទុផ្តោតដែលបានប្រើ"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "ពិន្ទុកិត្យានុភាពដែលអាចប្រើបាន"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "ពិន្ទុកិត្យានុភាពដែលបានប្រើ"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "ពិន្ទុកិត្យានុភាពសិប្បកម្មដែលអាចប្រើបាន"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "ពិន្ទុកិត្យានុភាពសិប្បកម្មដែលបានប្រើ"
+
+msgid "FIELD_WARDROBE"
+msgstr "ទូសម្លៀកបំពាក់"
+
+msgid "FIELD_WARDERS"
+msgstr "សត្វអមការពារ"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "ការអភិវឌ្ឍ %s"

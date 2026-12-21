@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "တည်ဆောက်ထားသော ဘာသာစကားများ"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon ဘာသာစကားအင်စတီကျုမှ အကိုးအကားများဖြင့် Marc Okrand မှ Klingon Mark R. Gardner နှင့် Vulcan Language Institute မှ ခေတ်မီ Golic Vulcan Paul Strack နှင့် Eldamo တို့မှ Neo-Elvish ရည်ညွှန်းချက်များဖြင့် J.R.R. Tolkien မှ Quenya နှင့် Sindarin Blackclaw ၏ ဗားရှင်းများသည် စမ်းသပ်ဆဲဖြစ်ပြီး အင်္ဂလိပ်နည်းပညာ ကော်ပီအတွက် ရရှိနိုင်ပါသည်။"
+msgstr "Klingon ဘာသာစကားအင်စတီကျုမှ အကိုးအကားများဖြင့် Marc Okrand မှ Klingon Mark R. Gardner နှင့် Vulcan Language Institute မှ ခေတ်မီ Golic Vulcan Paul Strack နှင့် Eldamo တို့မှ Neo-Elvish ရည်ညွှန်းချက်များဖြင့် J.R.R. Tolkien မှ Quenya Blackclaw ၏ ဗားရှင်းများသည် စမ်းသပ်ဆဲဖြစ်ပြီး အင်္ဂလိပ်နည်းပညာ ကော်ပီအတွက် ရရှိနိုင်ပါသည်။"
 
 msgid "CREDITS_SOFTWARE"
 msgstr "အင်ဂျင်နှင့်ဖောင့်များ"
@@ -666,3 +666,63 @@ msgstr "ဆက်စပ်ဇာတ်ကောင်ကို မရနို�
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Census မှ ဆက်စပ်ဇာတ်ကောင်ကို ရယူ၍ မရပါ။"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Census သော့အမည်"
+
+msgid "FIELD_TIER"
+msgstr "အဆင့်"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "တိုးတက်မှုလမ်းကြောင်း ID"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "တိုးတက်မှု ID"
+
+msgid "FIELD_ORDER"
+msgstr "အစဉ်"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "ပရိုဖိုင်အမည်"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "သုံးနိုင်သော အမှတ်များ"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "သုံးပြီးသော အမှတ်များ"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "အဖော်အမှတ်များ"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "သုံးနိုင်သော လက်မှုပညာအမှတ်များ"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "သုံးပြီးသော လက်မှုပညာအမှတ်များ"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "သုံးနိုင်သော အာရုံစိုက်အမှတ်များ"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "သုံးပြီးသော အာရုံစိုက်အမှတ်များ"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "သုံးနိုင်သော ဂုဏ်သိက္ခာအမှတ်များ"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "သုံးပြီးသော ဂုဏ်သိက္ခာအမှတ်များ"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "သုံးနိုင်သော လက်မှုပညာဂုဏ်သိက္ခာအမှတ်များ"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "သုံးပြီးသော လက်မှုပညာဂုဏ်သိက္ခာအမှတ်များ"
+
+msgid "FIELD_WARDROBE"
+msgstr "အဝတ်ဗီရို"
+
+msgid "FIELD_WARDERS"
+msgstr "အဖော်များ"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "တိုးတက်မှု %s"

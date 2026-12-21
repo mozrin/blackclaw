@@ -99,6 +99,7 @@ static func create(accent: Color) -> Theme:
 	_label(result, "RecordField", 17, TEXT)
 	_label(result, "RecordValue", 17, accent.lightened(0.2))
 	_label(result, "RecordHint", 14, MUTED)
+	_label(result, "RecordKey", 12, MUTED)
 	_label(result, "RecordArrow", 22, accent)
 	_label(result, "BrandText", 23, TEXT)
 	_label(result, "GameBarText", 14, accent.lightened(0.24))

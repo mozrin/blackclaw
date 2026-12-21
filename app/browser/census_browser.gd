@@ -14,9 +14,8 @@ const LANGUAGES := {
 	"ms": "Bahasa Melayu", "fil": "Filipino", "my": "မြန်မာ", "km": "ខ្មែរ",
 	"lo": "ລາວ", "zh_CN": "简体中文", "ja": "日本語", "ko": "한국어",
 	"hi": "हिन्दी", "bn": "বাংলা", "ar": "العربية", "es": "Español",
-	"pt_BR": "Português (Brasil)", "fr": "Français", "de": "Deutsch", "ru": "Русский",
-	"tlh": "tlhIngan Hol · Klingon", "qgv": "Vuhlkansu · Vulcan",
-	"qya": "Quenya", "sjn": "Sindarin",
+	"pt_BR": "Portuguese", "fr": "Français", "de": "Deutsch", "ru": "Русский",
+	"tlh": "Klingon", "qgv": "Vulcan", "qya": "Elvish",
 }
 const PREFERENCES_PATH := "user://preferences.cfg"
 const GAME_NAMESPACES := [CensusClient.EQ2, CensusClient.PS2_PC, CensusClient.DCUO, CensusClient.MTGO]
@@ -152,6 +151,8 @@ func _setup_languages() -> void:
 	var language := TranslationServer.standardize_locale(locale).get_slice("_", 0)
 	if language == "tl":
 		language = "fil"
+	elif language == "sjn":
+		language = "qya"
 	var selected := 0
 	for supported: String in LANGUAGES:
 		if supported.get_slice("_", 0) == language:
@@ -207,6 +208,7 @@ func _setup_controls() -> void:
 	%PauseEvents.pressed.connect(_stream.stop)
 	_tree.changed.connect(_record_level_changed)
 	_tree.resolve_reference = _resolve_record_reference
+	_tree.resolve_advancement_names = _resolve_advancement_names
 	%ExampleID.pressed.connect(func() -> void:
 		if _selected_game >= 0:
 			_identifier.text = EXAMPLE_IDS[_selected_game]
@@ -594,6 +596,45 @@ func _resolve_record_reference(reference: Dictionary) -> Dictionary:
 	if character == null or character.id != character_id:
 		return {"message": "STATUS_LINKED_CHARACTER_UNAVAILABLE"}
 	return {"document": character.raw}
+
+
+func _resolve_advancement_names(entries: Array) -> Dictionary:
+	var tree_ids := PackedStringArray()
+	for entry: Variant in entries:
+		if entry is Dictionary:
+			var tree_id := _census_identifier(entry.get("treeID"))
+			if not tree_id.is_empty() and tree_id not in tree_ids:
+				tree_ids.append(tree_id)
+	if tree_ids.is_empty():
+		return {}
+	_census.service_id = _submitted.service_id
+	var result := await _census.query(CensusClient.EQ2, "alternateadvancement", [
+		["id", ",".join(tree_ids)],
+		["c:show", "id,alternateadvancementnode_list.nodeid,alternateadvancementnode_list.name"],
+		["c:limit", str(tree_ids.size())],
+	])
+	var names := {}
+	if not result.ok:
+		return names
+	var trees: Variant = result.data.get("alternateadvancement_list")
+	if not trees is Array:
+		return names
+	for tree: Variant in trees:
+		if not tree is Dictionary or not tree.get("alternateadvancementnode_list") is Array:
+			continue
+		var nodes := {}
+		for node: Variant in tree.alternateadvancementnode_list:
+			if node is Dictionary and node.get("name") is String:
+				nodes[_census_identifier(node.get("nodeid"))] = node.name
+		names[_census_identifier(tree.get("id"))] = nodes
+	return names
+
+
+func _census_identifier(value: Variant) -> String:
+	if value is float and value == floorf(value) and absf(value) < 9007199254740992.0:
+		return str(int(value))
+	var text := str(value)
+	return text if text.is_valid_int() else ""
 
 
 func _scroll_to(position: int, focus: Control = null, reveal_result := false, focus_index := -1) -> void:

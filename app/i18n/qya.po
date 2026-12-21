@@ -407,7 +407,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Lambi"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Marc Okrand carnë tlhIngan Hol. Celu · Klingon Language Institute. Mark R. Gardner ar Vulcan Language Institute carner Golic Vulcan. J. R. R. Tolkien carnë Quenya ar Sindarin. Celu · Paul Strack ar Eldamo. Lambi Blackclaw naityain. English istalen."
+msgstr "Marc Okrand carnë tlhIngan Hol. Celu · Klingon Language Institute. Mark R. Gardner ar Vulcan Language Institute carner Golic Vulcan. J. R. R. Tolkien carnë Quenya. Celu · Paul Strack ar Eldamo. Lambi Blackclaw naityain. English istalen."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Tanwi ar tengwar"
@@ -450,3 +450,279 @@ msgstr "Blackclaw úyesta. Á yesta ata."
 
 msgid "STARTUP_RETRY"
 msgstr "Á yesta ata"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Quetta Censuso"
+
+msgid "FIELD_TIER"
+msgstr "Téma"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "Essë aldava"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "Essë alanwa"
+
+msgid "FIELD_ORDER"
+msgstr "Rië"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Essë cilmëo"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Nóti marir"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Nóti náner antainë"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Nóti tirnoiva"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Nóti carmava marir"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Nóti carmava antainë"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Nóti órëo marir"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Nóti órëo antainë"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Nóti alcaro marir"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Nóti alcaro antainë"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Nóti alcaro carmava marir"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Nóti alcaro carmava antainë"
+
+msgid "FIELD_WARDROBE"
+msgstr "Parma laipoiva"
+
+msgid "FIELD_WARDERS"
+msgstr "Tirnor"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Alanwa %s"
+
+msgid "FILTERS"
+msgstr "Cilmar ar Census cilmër"
+
+msgid "FILTER_HINT"
+msgstr "Á tecë minë quetta=mirma mi ilya téma."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Á cenë téma %d. Á tecë quetta=mirma ar á notë rambar i cilmessë."
+
+msgid "STATUS_INVALID"
+msgstr "Census antanë istalë ú-estaina."
+
+msgid "EVENT_HINT"
+msgstr "Á tecë essë námova hya martova. Á finta mirar i tecilenen."
+
+msgid "SORT"
+msgstr "Á panya riessë"
+
+msgid "JOIN"
+msgstr "Á yanta"
+
+msgid "RESOLVE"
+msgstr "Á carë sinwa"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Á tecë tië emmo Census parmassë."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Á tecë nota lá latta i parmallassen."
+
+msgid "STATUS_IMAGE"
+msgstr "Emma tultaina. Colië mapar ta tië."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "I emma lá polë nauva tánaina. Á náva PNG, JPEG hya WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Census lá carë sina tyalië i nyardassë."
+
+msgid "STATUS_REQUEST"
+msgstr "Á cenë i cilmë ar i quettar."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Á tecë essë námova hya martova."
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Emma i parmao tultaina. I parma quanta ná marila."
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Quetta Censuso: %s. Úmis sinwë."
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "Sina nota yantanë námo ar mar. Á cesë i aestaina essenen mi Census."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Carmaron entalë"
+
+msgid "FIELD_TRADES"
+msgstr "Carmaron istyar"
+
+msgid "FIELD_STATS"
+msgstr "Námova valdar"
+
+msgid "FIELD_STATISTICS"
+msgstr "Notessi ar parmar tyalmiéva"
+
+msgid "FIELD_PVP"
+msgstr "Mahtië imbi tyaliendi"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Alanwar"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Alanwar riessë"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Hammar cantova"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Rocco sina lúmessë"
+
+msgid "FIELD_MOUNTS"
+msgstr "Roccori"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Meldon sina lúmessë"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Meldoni"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Rocco cantova"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Meldon cantova"
+
+msgid "FIELD_LOCATION"
+msgstr "Ista martova"
+
+msgid "FIELD_SERVER_ID"
+msgstr "Essë martova"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Lúmë tyalmiéva mi titillë."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Lúmetec Censuso"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Melmë enta"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Lúmë Censuso mi titillë et 1970-01-01 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Námova cilma"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Varya na harma"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Essë cesiéva"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Á cesë i námo mi Census sina notanen."
+
+msgid "FIELD_GUILD_ID"
+msgstr "Essë ocombaiva"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Istya"
+
+msgid "FIELD_GUILD"
+msgstr "Ocombë"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Carnië"
+
+msgid "FIELD_QUESTS"
+msgstr "Móti"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Sambor nunduinë"
+
+msgid "FIELD_SERVER"
+msgstr "Mar"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Cenwë"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "1 tanwa i námo cénima."
+
+msgid "FIELD_VERSION"
+msgstr "Parmao ranya"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Mahtari paimainë"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Coivië nyárë"
+
+msgid "FIELD_ASCENSION"
+msgstr "Ambar alanwa"
+
+msgid "FIELD_FACTIONS"
+msgstr "Ocombi"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Ista nōtessëo"
+
+msgid "FIELD_ARENA"
+msgstr "Istalë mahtaléo"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Notessë parmao"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Nota ya tana i parma ahyaina."
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Nyardar ú-tultainë. Á cesë ata hya á tecë essë nyardava."
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Census essë: %s. Á tecë sina essë mi Enta."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Cénimë parmar tyaliendiva: essi ar istar alanwa."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Nati tyalmiessë, essi ar sinwë marila."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Magic Online mahtémar ar i lúmessar."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Ocombi i tyaliendi polir cilë."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Lá polë calë i ahyalië. Á cenë cilmër hya á cesë ú tarissan i essë."
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "PlanetSide nati maurar essë Census tyaliendiva. Á tecë ta mi enta cilmër."
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Nahtar métima"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Úmis nahtar tecë."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "I námo yantaina ú-marila."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census lá polë tulta i námo yantaina."

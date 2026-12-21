@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "구축된 언어"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Klingon 언어 연구소의 참고 자료가 포함된 Marc Okrand의 Klingon입니다. Mark R. Gardner와 Vulcan Language Institute의 Modern Golic Vulcan. J. R. R. Tolkien의 Quenya 및 Sindarin, Paul Strack 및 Eldamo의 Neo-Elvish 참조. Blackclaw의 버전은 실험적이며 영어로 기술 사본을 사용할 수 있습니다."
+msgstr "Klingon 언어 연구소의 참고 자료가 포함된 Marc Okrand의 Klingon입니다. Mark R. Gardner와 Vulcan Language Institute의 Modern Golic Vulcan. J. R. R. Tolkien의 Quenya, Paul Strack 및 Eldamo의 Neo-Elvish 참조. Blackclaw의 버전은 실험적이며 영어로 기술 사본을 사용할 수 있습니다."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "엔진 및 글꼴"
@@ -666,3 +666,63 @@ msgstr "연결된 캐릭터 정보를 사용할 수 없습니다."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Census에서 연결된 캐릭터를 불러오지 못했습니다."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Census 키"
+
+msgid "FIELD_TIER"
+msgstr "등급"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "성장 트리 ID"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "성장 항목 ID"
+
+msgid "FIELD_ORDER"
+msgstr "순서"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "프로필 이름"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "사용 가능한 점수"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "사용한 점수"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "수호수 점수"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "사용 가능한 제작 점수"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "사용한 제작 점수"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "사용 가능한 집중 점수"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "사용한 집중 점수"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "사용 가능한 위신 점수"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "사용한 위신 점수"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "사용 가능한 제작 위신 점수"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "사용한 제작 위신 점수"
+
+msgid "FIELD_WARDROBE"
+msgstr "의상 보관함"
+
+msgid "FIELD_WARDERS"
+msgstr "수호수"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "성장 항목 %s"

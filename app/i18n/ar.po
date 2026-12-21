@@ -611,7 +611,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "اللغات المبنية"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "كلينجون بقلم مارك أوكراند، مع مراجع من معهد لغة كلينجون. فولكان جوليك الحديث بقلم مارك ر. جاردنر ومعهد فولكان للغات. Quenya وSindarin بقلم جي آر آر تولكين، مع مراجع من لغة إلفيش الجديدة من بول ستراك وإلدامو. تعد إصدارات Blackclaw تجريبية، وتتوفر النسخة الفنية باللغة الإنجليزية."
+msgstr "كلينجون بقلم مارك أوكراند، مع مراجع من معهد لغة كلينجون. فولكان جوليك الحديث بقلم مارك ر. جاردنر ومعهد فولكان للغات. Quenya بقلم جي آر آر تولكين، مع مراجع من لغة إلفيش الجديدة من بول ستراك وإلدامو. تعد إصدارات Blackclaw تجريبية، وتتوفر النسخة الفنية باللغة الإنجليزية."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "المحرك والخطوط"
@@ -666,3 +666,63 @@ msgstr "الشخصية المرتبطة غير متاحة."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "تعذّر تحميل الشخصية المرتبطة من Census."
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "مفتاح Census"
+
+msgid "FIELD_TIER"
+msgstr "الرتبة"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "معرّف شجرة التقدّم"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "معرّف التقدّم"
+
+msgid "FIELD_ORDER"
+msgstr "الترتيب"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "اسم الملف"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "النقاط المتاحة"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "النقاط المُنفقة"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "نقاط الحارس"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "نقاط الصياغة المتاحة"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "نقاط الصياغة المُنفقة"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "نقاط التركيز المتاحة"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "نقاط التركيز المُنفقة"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "نقاط المكانة المتاحة"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "نقاط المكانة المُنفقة"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "نقاط مكانة الصياغة المتاحة"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "نقاط مكانة الصياغة المُنفقة"
+
+msgid "FIELD_WARDROBE"
+msgstr "خزانة الملابس"
+
+msgid "FIELD_WARDERS"
+msgstr "الحراس"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "تقدّم %s"

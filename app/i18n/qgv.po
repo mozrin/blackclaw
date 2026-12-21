@@ -422,7 +422,7 @@ msgid "CREDITS_LANGUAGES"
 msgstr "Gen-lislar"
 
 msgid "CREDITS_LANGUAGES_TEXT"
-msgstr "Fereiksu t'tlhIngan Hol · Marc Okrand. Shu-pal · Klingon Language Institute. Fereiksular t'Golic Vulcan · Mark R. Gardner heh Vulcan Language Institute. Fereiksu t'Quenya heh Sindarin · J. R. R. Tolkien. Shu-pal · Paul Strack heh Eldamo. Nis-tor Blackclaw mesukhlar. English kor tor."
+msgstr "Fereiksu t'tlhIngan Hol · Marc Okrand. Shu-pal · Klingon Language Institute. Fereiksular t'Golic Vulcan · Mark R. Gardner heh Vulcan Language Institute. Fereiksu t'Quenya · J. R. R. Tolkien. Shu-pal · Paul Strack heh Eldamo. Nis-tor Blackclaw mesukhlar. English kor tor."
 
 msgid "CREDITS_SOFTWARE"
 msgstr "Mishu heh zunlar"
@@ -465,3 +465,264 @@ msgstr "Ri-palikau Blackclaw. Palikau va'ashiv."
 
 msgid "STARTUP_RETRY"
 msgstr "Palikau va'ashiv"
+
+msgid "CENSUS_FIELD_KEY"
+msgstr "Ish-veh Census"
+
+msgid "FIELD_TIER"
+msgstr "Kauth"
+
+msgid "FIELD_ADVANCEMENT_TREE_ID"
+msgstr "Rai t'nam-tor"
+
+msgid "FIELD_ADVANCEMENT_ID"
+msgstr "Nam-tor ish-veh"
+
+msgid "FIELD_ORDER"
+msgstr "K'ash"
+
+msgid "FIELD_PROFILE_NAME"
+msgstr "Nam t'ish-veh"
+
+msgid "FIELD_AVAILABLE_POINTS"
+msgstr "Kuv nahp"
+
+msgid "FIELD_SPENT_POINTS"
+msgstr "Kuv tra'"
+
+msgid "FIELD_WARDER_POINTS"
+msgstr "Kuv t'k'war'ma'khon"
+
+msgid "FIELD_CRAFTING_POINTS_AVAILABLE"
+msgstr "Kuv nahp t'mar"
+
+msgid "FIELD_CRAFTING_POINTS_SPENT"
+msgstr "Kuv tra' t'mar"
+
+msgid "FIELD_FOCUS_POINTS_AVAILABLE"
+msgstr "Kuv nahp t'vokaya"
+
+msgid "FIELD_FOCUS_POINTS_SPENT"
+msgstr "Kuv tra' t'vokaya"
+
+msgid "FIELD_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Kuv nahp t'shah"
+
+msgid "FIELD_PRESTIGE_POINTS_SPENT"
+msgstr "Kuv tra' t'shah"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_AVAILABLE"
+msgstr "Kuv nahp t'shah-mar"
+
+msgid "FIELD_CRAFTING_PRESTIGE_POINTS_SPENT"
+msgstr "Kuv tra' t'shah-mar"
+
+msgid "FIELD_WARDROBE"
+msgstr "Rai t'ahm"
+
+msgid "FIELD_WARDERS"
+msgstr "K'war'ma'khon"
+
+msgid "FIELD_ADVANCEMENT_ENTRY"
+msgstr "Nam-tor %s"
+
+msgid "FILTERS"
+msgstr "Vokaya tevan heh Census mesukhlar"
+
+msgid "FILTER_HINT"
+msgstr "Nam-tor wuh ish-veh=mauk svi wuh ri"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Kroykah tevan ri %d. Nam-tor ish-veh=mauk; tish tor ri mesukhlar."
+
+msgid "EVENT_HINT"
+msgstr "Nam-tor wuh ish-veh t'wak or nam-tor. Tish mauklar na ri'shi."
+
+msgid "SORT"
+msgstr "Rai tor"
+
+msgid "JOIN"
+msgstr "Dahshaya"
+
+msgid "RESOLVE"
+msgstr "Shu-pal izh"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Nam-tor ri t'horu svi Census vesht."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Nam-tor kuv savel t'veshtlar svi worla."
+
+msgid "STATUS_IMAGE"
+msgstr "Horu wak. Kop tel ri."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Horu klau. Nishau PNG, JPEG or WebP."
+
+msgid "STATUS_REQUEST"
+msgstr "Shau tor mesukhlar heh ish-vehlar."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Nam-tor wuh ish-veh t'wak or nam-tor."
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Horu t'vesht wak. Vesht ish-veh ko-telsu."
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Census ish-veh: %s. Na'ashan vesht."
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "Nam-tor tel ish-veh t'wak. Nam-tor wak tor Census."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Mar-vel nahn heh ki'sarlah"
+
+msgid "FIELD_TRADES"
+msgstr "Mar-vel"
+
+msgid "FIELD_STATS"
+msgstr "T'kahr t'wak"
+
+msgid "FIELD_STATISTICS"
+msgstr "Kuvlar heh veshtlar t'tevan"
+
+msgid "FIELD_PVP"
+msgstr "Wak tal wak"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Nam-tor izh"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Nam-tor izh rai"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Vesht t'wak ra'kalan"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Kor t'ish-veh"
+
+msgid "FIELD_MOUNTS"
+msgstr "Kor-lar"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "K'war'ma'khon svi'ish"
+
+msgid "FIELD_FAMILIARS"
+msgstr "K'war'ma'khonlar"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Kor t'ra'kalan"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "K'war'ma'khon t'ra'kalan"
+
+msgid "FIELD_LOCATION"
+msgstr "Vesht t'nam-tor"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Kuv t'tevan svi sehlat."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Census yel"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Yel ryll"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Census kuv svi sehlat, 1970-01-01 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Vesht t'wak"
+
+msgid "FIELD_RESISTANCES"
+msgstr "T'kahr t'rak tor"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Nam ryll"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Nam t'nishau"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Nishau nam wak svi Census."
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Tevan istaya"
+
+msgid "FIELD_QUESTS"
+msgstr "Tevanlar"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Vesht t'ish-veh"
+
+msgid "FIELD_SERVER"
+msgstr "Nam-tor"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Wak shau"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "1 ish-veh wuh wak shau."
+
+msgid "FIELD_VERSION"
+msgstr "Vesht ryll"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Wak t'mar kor"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Vesht t'nam-tor wak"
+
+msgid "FIELD_ASCENSION"
+msgstr "T'kahr t'nam-tor"
+
+msgid "FIELD_HOUSES"
+msgstr "Ra'kalan"
+
+msgid "FIELD_FACTIONS"
+msgstr "Veshlar t'wak"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Vesht t'ish-veh"
+
+msgid "FIELD_ARENA"
+msgstr "Vesht t'tal"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Kuv t'shau vesht"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Kuv heh shau tor vesht ryll."
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Tevan ra na-shau. Nishau nam-tor or tor izh."
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Census nam: %s. Nam-tor ish-veh svi izh."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Veshtlar t'wak shau; nam heh t'kahr."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Ra'kalan svi tevan; nam heh vesht."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Magic Online tal-lar heh yellar."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Veshlar t'wak t'shau."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Vesht ryll na-shau. Tevan izh or nam-tor na'ashan."
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Tal-kai ryll"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Na'ashan tal-kai vesht."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Dahshaya wak na-shau."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census na-shau tor dahshaya wak."
