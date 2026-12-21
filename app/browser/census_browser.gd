@@ -6,6 +6,7 @@ const EventStream := preload("res://addons/blackclaw_census/event_stream.gd")
 const QueryInput := preload("query_input/query_input.gd")
 const BrowserTheme := preload("browser_theme/browser_theme.gd")
 const GameGallery := preload("game_gallery/game_gallery.gd")
+const ServiceAccess := preload("service_access/service_access.gd")
 const BACK_ICON := preload("browser_theme/back.png")
 const PAGE_SIZE := 12
 const LANGUAGES := {
@@ -33,7 +34,7 @@ const OPERATION_LABELS := [
 ]
 
 enum { QUERY, LOOKUP, COUNT, XML_QUERY, XML_LOOKUP, XML_COUNT, XML_DISCOVER, IMAGE, EVENTS }
-enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS }
+enum Page { HOME, RESULTS, ADVANCED, DETAILS, REQUEST, COLLECTIONS, SERVICE }
 
 @onready var _body: BoxContainer = %Body
 @onready var _scroll: ScrollContainer = %Viewport
@@ -77,6 +78,12 @@ var _stream_open := false
 var _event_count := 0
 var _fixture_stream_endpoint := ""
 var _page := Page.HOME
+var _service_origin := Page.HOME
+var _service_scroll := 0
+var _active_service := ""
+var _service_chosen := false
+var _remember_service := false
+var _service_feedback_key := ""
 var _advanced_origin := Page.HOME
 var _has_results := false
 var _search_scroll := 0
@@ -94,7 +101,7 @@ var _page_transition := 0
 
 func _ready() -> void:
 	get_viewport().disable_3d = true
-	_census = CensusClient.new()
+	_census = CensusClient.new("")
 	add_child(_census)
 	_stream = EventStream.new()
 	add_child(_stream)
@@ -103,6 +110,7 @@ func _ready() -> void:
 	_stream.failed.connect(_on_stream_failure)
 	_setup_languages()
 	_setup_controls()
+	_restore_service()
 	_select_game(1)
 	_update_language_text()
 	_update_layout()
@@ -161,6 +169,11 @@ func _setup_controls() -> void:
 	%RecordImage.pressed.connect(_preview_record_image)
 	%Home.pressed.connect(_go_home)
 	%Back.pressed.connect(_navigate_back)
+	%OpenService.pressed.connect(_open_service)
+	%ServiceSignup.pressed.connect(ServiceAccess.open_signup)
+	%UsePersonalService.pressed.connect(_use_personal_service)
+	%ContinueWithoutService.pressed.connect(func() -> void: _choose_service("", false))
+	_service.text_submitted.connect(func(_text: String) -> void: _use_personal_service())
 	%OpenResults.pressed.connect(func() -> void: _open_results())
 	%AdvancedToggle.pressed.connect(_open_advanced)
 	%AdvancedDone.pressed.connect(_close_advanced)
@@ -286,6 +299,7 @@ func _update_language_text() -> void:
 	%HeroShade.flip_h = is_layout_rtl()
 	_update_actions()
 	_update_status_text()
+	%ServiceFeedback.text = tr(_service_feedback_key)
 
 
 func _update_layout() -> void:
@@ -312,8 +326,10 @@ func _update_page_visibility() -> void:
 	%AdvancedPage.visible = _page == Page.ADVANCED
 	%RequestPage.visible = _page == Page.REQUEST
 	%CollectionPage.visible = _page == Page.COLLECTIONS
+	%ServicePage.visible = _page == Page.SERVICE
+	%Home.disabled = not _service_chosen
 	var root_result := _page != Page.DETAILS
-	%Back.visible = _page != Page.HOME
+	%Back.visible = _page != Page.HOME and _service_chosen
 	_update_back_icon()
 	%StatusPanel.visible = root_result and (_record_title.is_empty() or _status_key not in ["STATUS_RECORD", "STATUS_RETURNED"])
 	_summary.visible = root_result and not _summary.text.is_empty()
@@ -344,6 +360,8 @@ func _update_back_icon() -> void:
 
 
 func _go_home() -> void:
+	if not _service_chosen:
+		return
 	_dismiss_keyboard()
 	if _stream_open:
 		_stream.stop()
@@ -443,7 +461,10 @@ func _notification(what: int) -> void:
 
 
 func _navigate_back() -> bool:
+	if not _service_chosen:
+		return true
 	match _page:
+		Page.SERVICE: _close_service()
 		Page.RESULTS: _return_to_search()
 		Page.DETAILS: _tree.back()
 		Page.ADVANCED: _close_advanced()
@@ -510,6 +531,8 @@ func _show_collection_options() -> void:
 
 
 func _discover_collections() -> void:
+	if not _service_chosen:
+		return
 	var key := _collection_key()
 	var namespace_name: String = key[0]
 	if namespace_name.is_empty() or _collection_cache.has(key) or _collection_requests.has(key):
@@ -537,7 +560,7 @@ func _discover_collections() -> void:
 
 
 func _start_query() -> void:
-	if _request_pending:
+	if _request_pending or not _service_chosen:
 		return
 	_search_feedback = true
 	var operation := _operation.selected
@@ -759,6 +782,9 @@ func _toggle_events() -> void:
 	if events.is_empty():
 		events = ["PlayerLogin"]
 	_dismiss_keyboard()
+	if _service_id().is_empty():
+		_set_status("SERVICE_EVENTS_NEED_ID")
+		return
 	var result := _stream.open_subscription(_service_id(), namespace_name.get_slice(":", 0),
 		characters, worlds, events, false, _fixture_stream_endpoint)
 	if not result.ok:
@@ -868,8 +894,69 @@ func _dismiss_keyboard() -> void:
 
 
 func _service_id() -> String:
-	var value := _service.text.strip_edges().trim_prefix("s:")
-	return "example" if value.is_empty() else value
+	return _active_service
+
+
+func _restore_service() -> void:
+	var saved := ServiceAccess.remembered_id()
+	if saved.is_empty():
+		_page = Page.SERVICE
+		return
+	_active_service = saved
+	_remember_service = true
+	_service_chosen = true
+
+
+func _open_service() -> void:
+	if _request_pending:
+		return
+	_service_origin = _page
+	_service_scroll = _scroll.scroll_vertical
+	_service.text = _active_service
+	%RememberService.button_pressed = _remember_service
+	%ServiceFeedback.hide()
+	_page = Page.SERVICE
+	_update_page_visibility()
+	_scroll_to(0, %Back)
+
+
+func _use_personal_service() -> void:
+	var value := ServiceAccess.personal_id(_service.text)
+	if value.is_empty():
+		_show_service_feedback("SERVICE_INVALID")
+		return
+	_choose_service(value, %RememberService.button_pressed)
+
+
+func _choose_service(value: String, remember: bool) -> void:
+	if not ServiceAccess.remember(value if remember else ""):
+		_show_service_feedback("SERVICE_STORAGE_ERROR")
+		return
+	if value != _active_service:
+		_collection_cache.clear()
+		if not _submitted.is_empty():
+			_submitted["service_id"] = value
+		if _stream_open:
+			_stream.stop()
+	_active_service = value
+	_remember_service = remember
+	_service_chosen = true
+	_close_service()
+	_discover_collections()
+
+
+func _close_service() -> void:
+	_dismiss_keyboard()
+	_service.clear()
+	_page = _service_origin
+	_update_page_visibility()
+	_scroll_to(_service_scroll, %OpenService if _page == Page.ADVANCED else %Home)
+
+
+func _show_service_feedback(key: String) -> void:
+	_service_feedback_key = key
+	%ServiceFeedback.text = tr(key)
+	%ServiceFeedback.show()
 
 
 func _copy_response() -> void:

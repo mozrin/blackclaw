@@ -555,3 +555,30 @@ msgstr "Запланированные турниры Magic Online и подро
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Игроки сторон могут присоединиться к игре."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Получить идентификатор услуги в новой вкладке"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Помните, на этом устройстве"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Используйте мой идентификатор услуги"
+
+msgid "SERVICE_INVALID"
+msgstr "Введите свой личный идентификатор услуги, используя буквы и цифры."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Этому устройству не удалось сохранить изменения. Проверьте настройки браузера или устройства или попробуйте не запоминать идентификатор."
+
+msgid "SERVICE_INTRO"
+msgstr "Введите свой собственный идентификатор службы Daybreak Census для более надежного доступа."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak может замедлять или блокировать запросы, у которых нет идентификатора службы."
+
+msgid "SERVICE_CONTINUE"
+msgstr "ОК, продолжить без удостоверения личности"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Для проведения прямых трансляций PlanetSide требуется личный идентификатор службы. Добавьте свой в дополнительных настройках."

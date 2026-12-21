@@ -555,3 +555,30 @@ msgstr "การแข่งขัน Magic Online ตามกำหนดก�
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "ผู้เล่นฝ่ายสามารถเข้าร่วมในเกมได้"
+
+msgid "SERVICE_SIGNUP"
+msgstr "รับรหัสบริการในแท็บใหม่"
+
+msgid "SERVICE_REMEMBER"
+msgstr "จำไว้ในอุปกรณ์นี้"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "ใช้รหัสบริการของฉัน"
+
+msgid "SERVICE_INVALID"
+msgstr "ป้อนรหัสบริการส่วนบุคคลของคุณโดยใช้ตัวอักษรและตัวเลข"
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "อุปกรณ์นี้ไม่สามารถบันทึกการเปลี่ยนแปลงได้ ตรวจสอบการตั้งค่าเบราว์เซอร์หรืออุปกรณ์ของคุณ หรือลองโดยไม่จำ ID"
+
+msgid "SERVICE_INTRO"
+msgstr "ป้อนรหัสบริการ Daybreak Census ของคุณเองเพื่อการเข้าถึงที่เชื่อถือได้มากขึ้น"
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak อาจชะลอหรือบล็อกคำขอที่ไม่มีรหัสบริการ"
+
+msgid "SERVICE_CONTINUE"
+msgstr "ตกลง ดำเนินการต่อโดยไม่มี ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "กิจกรรมสดของ PlanetSide จำเป็นต้องมีรหัสบริการส่วนบุคคล เพิ่มของคุณในตัวเลือกขั้นสูง"

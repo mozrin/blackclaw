@@ -56,3 +56,14 @@ and Magic Online identifier appeared as strings. Representative lookups
 matched the ID on all four products. PlayStation faction data was verified
 on both platforms. The shared PlanetSide character mapping is exercised by
 fixtures and was live checked on PC.
+
+
+### REST requests without a service ID
+
+The GDScript client also accepts an empty service ID and leaves the
+`s:{serviceId}` segment out of REST requests. A live request for PlanetSide 2
+item `80` succeeded without the segment. Daybreak documents throttling for
+requests without a valid ID. PlanetSide live events use a registered service
+ID according to Daybreak's streaming instructions.
+
+[Daybreak Census documentation](https://census.daybreakgames.com/#service-id)

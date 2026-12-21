@@ -21,6 +21,20 @@ godot --path app --editor
 Press **F5** to run the project. Preparation stages the generated SDK and logo
 in the ignored `app/addons/` directory. Run it again after any SDK changes.
 
+## Set up a Census service ID
+
+Each time you launch without a saved ID, enter your own ID or confirm
+**OK, continue without an ID**. Daybreak may throttle or block requests
+without an ID. **Get a service ID in a new tab** opens Daybreak's registration form. Then
+return to Blackclaw and enter the ID with or without the `s:` prefix.
+[Daybreak's service ID registration](https://census.daybreakgames.com/#devSignup)
+
+Choose **Remember on this device** to save it in a first-party cookie on
+Web or in the app's local settings on native builds. Leave that option off to
+use the ID for this session. Change the ID under **Advanced options** →
+**Service ID**. Continuing without an ID also removes a previously saved ID.
+PlanetSide live events require a personal service ID.
+
 ## Find and inspect data
 
 1. Select a game. Enter a record ID or choose **Try an example record**.
@@ -52,8 +66,7 @@ the exact Census field names, values and identifiers.
 [Daybreak Census query controls](https://census.daybreakgames.com/#commands)
 
 The app keeps query inputs and
-results during resizing and rotation. The service ID stays in memory. The
-public `example` ID can be throttled by Daybreak.
+results during resizing and rotation.
 
 Drag from a field or button to scroll with a finger or mouse. Only a quick
 tap or click activates a control on release. Holding or dragging leaves the

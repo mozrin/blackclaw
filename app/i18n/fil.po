@@ -555,3 +555,30 @@ msgstr "Naka-iskedyul na mga paligsahan sa Magic Online at mga detalye ng kanila
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Ang mga side player ay maaaring sumali sa laro."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Kumuha ng ID ng serbisyo sa isang bagong tab"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Tandaan sa device na ito"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Gamitin ang aking service ID"
+
+msgid "SERVICE_INVALID"
+msgstr "Ilagay ang iyong personal service ID gamit ang mga titik at numero."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Hindi ma-save ng device na ito ang pagbabago. Suriin ang mga setting ng iyong browser o device, o subukan nang hindi naaalala ang ID."
+
+msgid "SERVICE_INTRO"
+msgstr "Ilagay ang sarili mong ID ng serbisyo ng Daybreak Census para sa mas maaasahang pag-access."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Ang pagsikat ng araw ay maaaring bumagal o i-block ang mga kahilingan na walang ID ng serbisyo."
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK, magpatuloy nang walang ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Ang mga live na kaganapan sa PlanetSide ay nangangailangan ng isang personal na ID ng serbisyo. Idagdag ang sa iyo sa Advanced na mga opsyon."

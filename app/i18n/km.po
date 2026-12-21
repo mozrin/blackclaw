@@ -555,3 +555,30 @@ msgstr "កាលវិភាគការប្រកួត Magic Online និ�
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "ភាគីខាងអ្នកលេងអាចចូលរួមក្នុងហ្គេម។"
+
+msgid "SERVICE_SIGNUP"
+msgstr "ទទួលបានលេខសម្គាល់សេវាកម្មនៅក្នុងផ្ទាំងថ្មី។"
+
+msgid "SERVICE_REMEMBER"
+msgstr "ចងចាំនៅលើឧបករណ៍នេះ។"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "ប្រើលេខសម្គាល់សេវាកម្មរបស់ខ្ញុំ"
+
+msgid "SERVICE_INVALID"
+msgstr "បញ្ចូលលេខសម្គាល់សេវាកម្មផ្ទាល់ខ្លួនរបស់អ្នកដោយប្រើអក្សរ និងលេខ។"
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "ឧបករណ៍នេះមិនអាចរក្សាទុកការផ្លាស់ប្តូរបានទេ។ ពិនិត្យកម្មវិធីរុករកតាមអ៊ីនធឺណិត ឬការកំណត់ឧបករណ៍របស់អ្នក ឬព្យាយាមដោយមិនចាំលេខសម្គាល់។"
+
+msgid "SERVICE_INTRO"
+msgstr "បញ្ចូលលេខសម្គាល់សេវាជំរឿន Daybreak ផ្ទាល់ខ្លួនរបស់អ្នក សម្រាប់ការចូលប្រើប្រាស់ដែលអាចទុកចិត្តបានកាន់តែច្រើន។"
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak អាចបន្ថយល្បឿន ឬរារាំងសំណើដែលមិនមានលេខសម្គាល់សេវាកម្ម។"
+
+msgid "SERVICE_CONTINUE"
+msgstr "យល់ព្រម បន្តដោយគ្មានអត្តសញ្ញាណ"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "ព្រឹត្តិការណ៍ផ្សាយផ្ទាល់របស់ PlanetSide ទាមទារលេខសម្គាល់សេវាកម្មផ្ទាល់ខ្លួន។ បន្ថែមរបស់អ្នកនៅក្នុងជម្រើសកម្រិតខ្ពស់។"

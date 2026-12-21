@@ -555,3 +555,30 @@ msgstr "予定されている Magic Online トーナメントとそのイベン�
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "プレイヤーがゲームに参加できるサイド。"
+
+msgid "SERVICE_SIGNUP"
+msgstr "新しいタブでサービス ID を取得する"
+
+msgid "SERVICE_REMEMBER"
+msgstr "このデバイスで記憶する"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "私のサービスIDを使用してください"
+
+msgid "SERVICE_INVALID"
+msgstr "文字と数字を使用して個人サービス ID を入力します。"
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "このデバイスは変更を保存できませんでした。ブラウザや端末の設定を確認するか、IDを覚えずにお試しください。"
+
+msgid "SERVICE_INTRO"
+msgstr "より信頼性の高いアクセスを実現するには、独自の Daybreak Census サービス ID を入力してください。"
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak では、サービス ID のないリクエストの速度が低下したり、リクエストがブロックされたりする可能性があります。"
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK、ID なしで続行します"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "PlanetSide ライブ イベントには個人のサービス ID が必要です。詳細オプションに追加してください。"

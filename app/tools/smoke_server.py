@@ -15,7 +15,7 @@ class AppSmokeHandler(CensusFixtureHandler, SimpleHTTPRequestHandler):
     """Use the real SDK URL paths and serve web build files from an explicit root."""
 
     def do_GET(self) -> None:
-        if self.path.startswith(("/s:", "/files/")):
+        if self.path.startswith(("/s:", "/json/", "/xml/", "/files/")):
             CensusFixtureHandler.do_GET(self)
         else:
             SimpleHTTPRequestHandler.do_GET(self)

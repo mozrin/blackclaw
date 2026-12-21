@@ -555,3 +555,30 @@ msgstr "دورات Magic Online المجدولة وتفاصيل أحداثها."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "يمكن للاعبين الجانبين الانضمام إلى اللعبة."
+
+msgid "SERVICE_SIGNUP"
+msgstr "احصل على معرف الخدمة في علامة تبويب جديدة"
+
+msgid "SERVICE_REMEMBER"
+msgstr "تذكر على هذا الجهاز"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "استخدم معرف الخدمة الخاص بي"
+
+msgid "SERVICE_INVALID"
+msgstr "أدخل معرف الخدمة الشخصية الخاص بك باستخدام الحروف والأرقام."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "لم يتمكن هذا الجهاز من حفظ التغيير. تحقق من إعدادات المتصفح أو الجهاز، أو حاول دون تذكر المعرف."
+
+msgid "SERVICE_INTRO"
+msgstr "أدخل معرف خدمة Daybreak Census الخاص بك للوصول بشكل أكثر موثوقية."
+
+msgid "SERVICE_THROTTLE"
+msgstr "قد يؤدي Daybreak إلى إبطاء أو حظر الطلبات التي ليس لها معرف خدمة."
+
+msgid "SERVICE_CONTINUE"
+msgstr "حسنًا، تابع بدون معرف"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "تتطلب أحداث PlanetSide المباشرة معرف خدمة شخصي. أضف لك في الخيارات المتقدمة."

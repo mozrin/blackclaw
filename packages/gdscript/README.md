@@ -37,3 +37,7 @@ Choose `ps2`, `ps2ps4us`, or `ps2ps4eu` for the environment. The original
 `event_subscription.gd` descriptor and decoder also support caller-owned sockets.
 
 [Runnable Godot example](../../examples/gdscript/) · [OpenAPI contract](../../openapi/census.yaml)
+
+Pass an empty service ID, such as `CensusClient.new("")`, to leave the
+service ID segment out of REST requests. Daybreak may throttle these
+requests. PlanetSide event subscriptions use a personal service ID.

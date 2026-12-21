@@ -555,3 +555,30 @@ msgstr "已安排的万智牌在线锦标赛及其赛事详情。"
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "双方玩家都可以加入游戏。"
+
+msgid "SERVICE_SIGNUP"
+msgstr "在新选项卡中获取服务 ID"
+
+msgid "SERVICE_REMEMBER"
+msgstr "在此设备上记住"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "使用我的服务 ID"
+
+msgid "SERVICE_INVALID"
+msgstr "使用字母和数字输入您的个人服务 ID。"
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "该设备无法保存更改。检查您的浏览器或设备设置，或者尝试不记住 ID。"
+
+msgid "SERVICE_INTRO"
+msgstr "输入您自己的 Daybreak Census 服务 ID，以获得更可靠的访问。"
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak 可能会减慢或阻止没有服务 ID 的请求。"
+
+msgid "SERVICE_CONTINUE"
+msgstr "好的，无需 ID 即可继续"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "PlanetSide 现场活动需要个人服务 ID。在高级选项中添加您的。"

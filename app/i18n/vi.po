@@ -555,3 +555,30 @@ msgstr "Các giải đấu Magic Online theo lịch trình và chi tiết sự k
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Các bên người chơi có thể tham gia vào trò chơi."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Nhận ID dịch vụ trong tab mới"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Ghi nhớ trên thiết bị này"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Sử dụng ID dịch vụ của tôi"
+
+msgid "SERVICE_INVALID"
+msgstr "Nhập ID dịch vụ cá nhân của bạn bằng chữ cái và số."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Thiết bị này không thể lưu thay đổi. Kiểm tra cài đặt trình duyệt hoặc thiết bị của bạn hoặc thử mà không nhớ ID."
+
+msgid "SERVICE_INTRO"
+msgstr "Nhập ID dịch vụ Điều tra dân số ban ngày của riêng bạn để truy cập đáng tin cậy hơn."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Bình minh có thể làm chậm hoặc chặn các yêu cầu không có ID dịch vụ."
+
+msgid "SERVICE_CONTINUE"
+msgstr "Được rồi, tiếp tục mà không cần ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Các sự kiện trực tiếp của PlanetSide yêu cầu ID dịch vụ cá nhân. Thêm của bạn trong Tùy chọn nâng cao."

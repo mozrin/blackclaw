@@ -555,3 +555,30 @@ msgstr "Geplante Magic Online-Turniere und ihre Veranstaltungsdetails."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Die Spieler der Seiten können am Spiel teilnehmen."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Rufen Sie eine Service-ID in einem neuen Tab ab"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Denken Sie an dieses Gerät"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Verwenden Sie meine Service-ID"
+
+msgid "SERVICE_INVALID"
+msgstr "Geben Sie Ihre persönliche Service-ID mit Buchstaben und Zahlen ein."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Dieses Gerät konnte die Änderung nicht speichern. Überprüfen Sie die Einstellungen Ihres Browsers oder Geräts oder versuchen Sie es, ohne sich die ID zu merken."
+
+msgid "SERVICE_INTRO"
+msgstr "Geben Sie Ihre eigene Daybreak Census-Dienst-ID ein, um einen zuverlässigeren Zugriff zu erhalten."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak kann Anfragen verlangsamen oder blockieren, die keine Service-ID haben."
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK, ohne Ausweis weitermachen"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Für PlanetSide-Live-Events ist eine persönliche Service-ID erforderlich. Fügen Sie Ihre in den erweiterten Optionen hinzu."
