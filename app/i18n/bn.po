@@ -645,3 +645,12 @@ msgstr "ডাটা সোর্স খুলুন"
 
 msgid "OTHER_NAMESPACE"
 msgstr "অন্যান্য আদমশুমারি তথ্য উৎস"
+
+msgid "STARTUP_LOADING"
+msgstr "Blackclaw লোড হচ্ছে"
+
+msgid "STARTUP_FAILURE"
+msgstr "ব্ল্যাকক্লো শুরু করতে পারেনি। আবার চেষ্টা করুন"
+
+msgid "STARTUP_RETRY"
+msgstr "আবার চেষ্টা করুন"

@@ -11,7 +11,8 @@ reference app for the public [GDScript SDK](../packages/gdscript/).
 [EverQuest II game bar](screenshots/phone-game.jpeg) ·
 [Arabic game bar](screenshots/phone-game-arabic.jpeg) ·
 [Language picker](screenshots/phone-language-picker.jpeg) ·
-[Credits](screenshots/phone-credits.jpeg)
+[Credits](screenshots/phone-credits.jpeg) ·
+[Startup artwork](screenshots/phone-startup.jpeg)
 
 ## Run from source
 
@@ -24,6 +25,14 @@ godot --path app --editor
 
 Press **F5** to run the project. Preparation stages the generated SDK and logo
 in the ignored `app/addons/` directory. Run it again after any SDK changes.
+
+## Start the app
+
+Blackclaw shows themed artwork while the app starts. Each scene holds for at
+least three seconds. A fast start shows two scenes. A slower start continues
+through the four-game sequence. The logo and progress indicator sit below
+the artwork. Browsers that request reduced motion see direct cuts between
+scenes. [Magic Online loading artwork](screenshots/phone-startup-magic.jpeg)
 
 ## Set up a Census service ID
 

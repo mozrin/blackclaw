@@ -645,3 +645,12 @@ msgstr "Sumber data terbuka"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Sumber data Banci yang lain"
+
+msgid "STARTUP_LOADING"
+msgstr "Memuatkan Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw tidak boleh bermula. Cuba lagi."
+
+msgid "STARTUP_RETRY"
+msgstr "Cuba lagi"

@@ -645,3 +645,12 @@ msgstr "فتح مصدر البيانات"
 
 msgid "OTHER_NAMESPACE"
 msgstr "مصدر بيانات التعداد الأخرى"
+
+msgid "STARTUP_LOADING"
+msgstr "تحميل المخلب الأسود"
+
+msgid "STARTUP_FAILURE"
+msgstr "لا يمكن أن يبدأ Blackclaw. حاول ثانية."
+
+msgid "STARTUP_RETRY"
+msgstr "حاول ثانية"

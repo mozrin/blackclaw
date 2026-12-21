@@ -645,3 +645,12 @@ msgstr "បើកប្រភពទិន្នន័យ"
 
 msgid "OTHER_NAMESPACE"
 msgstr "ប្រភពទិន្នន័យជំរឿនផ្សេងទៀត។"
+
+msgid "STARTUP_LOADING"
+msgstr "កំពុងផ្ទុក Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw មិនអាចចាប់ផ្តើមបានទេ។ ព្យាយាមម្តងទៀត។"
+
+msgid "STARTUP_RETRY"
+msgstr "ព្យាយាមម្តងទៀត"

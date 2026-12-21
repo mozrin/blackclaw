@@ -645,3 +645,12 @@ msgstr "Offene Datenquelle"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Andere Datenquelle der Volkszählung"
+
+msgid "STARTUP_LOADING"
+msgstr "Blackclaw wird geladen"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw konnte nicht starten. Versuchen Sie es erneut."
+
+msgid "STARTUP_RETRY"
+msgstr "Versuchen Sie es erneut"

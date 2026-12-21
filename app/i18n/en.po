@@ -644,3 +644,12 @@ msgstr "Open data source"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Other Census data source"
+
+msgid "STARTUP_LOADING"
+msgstr "Loading Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw could not start. Try again."
+
+msgid "STARTUP_RETRY"
+msgstr "Try again"

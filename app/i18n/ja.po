@@ -645,3 +645,12 @@ msgstr "オープンデータソース"
 
 msgid "OTHER_NAMESPACE"
 msgstr "その他の国勢調査データソース"
+
+msgid "STARTUP_LOADING"
+msgstr "ブラッククローの読み込み中"
+
+msgid "STARTUP_FAILURE"
+msgstr "ブラッククローを起動できませんでした。もう一度やり直してください。"
+
+msgid "STARTUP_RETRY"
+msgstr "もう一度やり直してください"

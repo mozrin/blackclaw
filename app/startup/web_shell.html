@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blackclaw Census</title>
+  $GODOT_HEAD_INCLUDE
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #090e1b;
+      color: #f3f3fa;
+      font-family: system-ui, sans-serif;
+      --transition: 420ms;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --transition: 0ms; }
+    }
+    body { margin: 0; overflow: hidden; touch-action: none; }
+    #canvas { display: block; border: 0; outline: none; }
+    #status {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      background: #090e1b;
+      transition: opacity var(--transition) ease-in-out;
+    }
+    #status.leaving { opacity: 0; }
+    .artwork {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: radial-gradient(ellipse at center, #202738, #090e1b 76%);
+    }
+    .artwork img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      z-index: 0;
+    }
+    .artwork img.active { opacity: 1; }
+    .artwork img.incoming {
+      z-index: 1;
+      transition: opacity var(--transition) ease-in-out;
+    }
+    .artwork::after {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background: linear-gradient(180deg, transparent 72%, #090e1b66);
+    }
+    .rail {
+      display: grid;
+      gap: 12px;
+      padding: 12px max(18px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      background: #090e1b;
+      border-top: 1px solid #ffffff24;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; font-size: 20px; font-weight: 600; }
+    .brand img { width: 40px; height: 40px; border-radius: 5px; }
+    progress {
+      display: block;
+      width: 100%;
+      height: 3px;
+      border: 0;
+      color: #f6c472;
+      accent-color: #f6c472;
+      background: #323a49;
+    }
+    progress::-webkit-progress-bar { background: #323a49; }
+    progress::-webkit-progress-value { background: #f6c472; }
+    progress::-moz-progress-bar { background: #f6c472; }
+    #status-error { margin: 0; }
+    #retry {
+      justify-self: start;
+      min-height: 44px;
+      padding-inline: 18px;
+      border: 1px solid #f6c472;
+      border-radius: 6px;
+      background: #222d3d;
+      color: inherit;
+      font: inherit;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <script defer src="$GODOT_URL"></script>
+</head>
+<body>
+  <canvas id="canvas" aria-label="Blackclaw Census" inert></canvas>
+  <main id="status" aria-busy="true">
+    <div class="artwork" aria-hidden="true">
+      <img class="active" src="@EVERQUEST@" alt="">
+      <img alt="">
+    </div>
+    <div class="rail">
+      <div class="brand"><img src="@LOGO@" alt="">Blackclaw</div>
+      <progress id="status-progress" max="1" value="0"></progress>
+      <p id="status-error" role="alert" hidden></p>
+      <button id="retry" type="button" hidden></button>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const SCENE_HOLD_MS = 3000;
+      const MINIMUM_SCENES = 2;
+      const STALL_TIMEOUT_MS = 45000;
+      const TRANSITION_MS = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+      const status = document.querySelector("#status");
+      const progress = document.querySelector("#status-progress");
+      const error = document.querySelector("#status-error");
+      const retry = document.querySelector("#retry");
+      const canvas = document.querySelector("#canvas");
+      const messages = @STARTUP_MESSAGES@;
+      const language = navigator.languages.map(tag => tag.toLowerCase().split("-")[0])
+        .map(tag => tag === "tl" ? "fil" : tag).find(tag => Object.hasOwn(messages, tag)) || "en";
+      const words = messages[language];
+      const frames = [...document.querySelectorAll(".artwork img")];
+      const artwork = [
+        [frames[0].src, "50%"], ["@PLANETSIDE@", "50%"],
+        ["@DC_UNIVERSE@", "88%"], ["@MAGIC_ONLINE@", "83%"],
+      ];
+      const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+      const paint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      let lastBytes = 0;
+      let lastProgressAt = performance.now();
+      let browserReady = false;
+      let failed = false;
+
+      document.documentElement.lang = language;
+      status.dir = language === "ar" ? "rtl" : "ltr";
+      progress.setAttribute("aria-label", words.STARTUP_LOADING);
+      retry.textContent = words.STARTUP_RETRY;
+      retry.addEventListener("click", () => location.reload());
+
+      const stallCheck = setInterval(() => {
+        if (performance.now() - lastProgressAt >= STALL_TIMEOUT_MS) {
+          window.blackclawStartupFailed(new Error("Blackclaw startup stalled."));
+        }
+      }, 1000);
+
+      window.blackclawStartupReady = () => {
+        clearInterval(stallCheck);
+        browserReady = true;
+        progress.value = 1;
+      };
+      window.blackclawStartupFailed = details => {
+        clearInterval(stallCheck);
+        failed = true;
+        status.setAttribute("aria-busy", "false");
+        progress.hidden = true;
+        error.hidden = false;
+        retry.hidden = false;
+        error.textContent = words.STARTUP_FAILURE;
+        if (details) console.error(details);
+      };
+
+      async function showArtwork() {
+        let current = frames[0];
+        let next = frames[1];
+        await current.decode();
+        await paint();
+        for (let shown = 1; !failed; shown += 1) {
+          const [source, horizontal] = artwork[shown % artwork.length];
+          next.src = source;
+          next.style.objectPosition = horizontal + " center";
+          await Promise.all([wait(SCENE_HOLD_MS), next.decode()]);
+          if (failed) return;
+          if (browserReady && shown >= MINIMUM_SCENES) {
+            status.classList.add("leaving");
+            await wait(TRANSITION_MS);
+            status.remove();
+            canvas.inert = false;
+            canvas.focus();
+            return;
+          }
+          next.classList.add("incoming", "active");
+          await wait(TRANSITION_MS);
+          current.classList.remove("active");
+          next.classList.remove("incoming");
+          [current, next] = [next, current];
+          await paint();
+        }
+      }
+
+      showArtwork().catch(window.blackclawStartupFailed);
+      window.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+          if (missing.length) throw new Error(missing.join("\n"));
+          const engine = new Engine($GODOT_CONFIG);
+          await engine.startGame({
+            focusCanvas: false,
+            onProgress(current, total) {
+              if (current !== lastBytes) {
+                lastBytes = current;
+                lastProgressAt = performance.now();
+              }
+              if (total > 0 && !browserReady) progress.value = current / total;
+            },
+          });
+        } catch (failure) {
+          window.blackclawStartupFailed(failure);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

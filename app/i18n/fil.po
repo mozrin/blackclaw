@@ -645,3 +645,12 @@ msgstr "Buksan ang data source"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Iba pang mapagkukunan ng data ng Census"
+
+msgid "STARTUP_LOADING"
+msgstr "Naglo-load ng Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Hindi makapagsimula si Blackclaw. Subukan muli."
+
+msgid "STARTUP_RETRY"
+msgstr "Subukan muli"

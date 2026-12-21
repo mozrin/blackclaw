@@ -645,3 +645,12 @@ msgstr "데이터 소스 열기"
 
 msgid "OTHER_NAMESPACE"
 msgstr "기타 인구 조사 데이터 소스"
+
+msgid "STARTUP_LOADING"
+msgstr "검은발톱 로딩"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw를 시작할 수 없습니다. 다시 시도해 보세요."
+
+msgid "STARTUP_RETRY"
+msgstr "다시 시도하세요"

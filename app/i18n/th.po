@@ -645,3 +645,12 @@ msgstr "เปิดแหล่งข้อมูล"
 
 msgid "OTHER_NAMESPACE"
 msgstr "แหล่งข้อมูลการสำรวจสำมะโนประชากรอื่นๆ"
+
+msgid "STARTUP_LOADING"
+msgstr "กำลังโหลด Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "แบล็คคลอว์ไม่สามารถเริ่มต้นได้ ลองอีกครั้ง"
+
+msgid "STARTUP_RETRY"
+msgstr "ลองอีกครั้ง"
