@@ -645,3 +645,12 @@ msgstr "fuente de datos abierta"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Otra fuente de datos del censo"
+
+msgid "STARTUP_LOADING"
+msgstr "Cargando Garra Negra"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw no pudo empezar. Intentar otra vez."
+
+msgid "STARTUP_RETRY"
+msgstr "Intentar otra vez"

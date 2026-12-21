@@ -645,3 +645,12 @@ msgstr "Открытый источник данных"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Другой источник данных переписи населения"
+
+msgid "STARTUP_LOADING"
+msgstr "Загрузка Черного когтя"
+
+msgid "STARTUP_FAILURE"
+msgstr "Черный Коготь не мог начать. Попробуйте еще раз."
+
+msgid "STARTUP_RETRY"
+msgstr "Попробуйте еще раз"

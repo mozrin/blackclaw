@@ -456,3 +456,12 @@ msgstr "Tu'ash shu-pal"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Shu-pal vath t'Census"
+
+msgid "STARTUP_LOADING"
+msgstr "Palikau Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Ri-palikau Blackclaw. Palikau va'ashiv."
+
+msgid "STARTUP_RETRY"
+msgstr "Palikau va'ashiv"

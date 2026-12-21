@@ -122,7 +122,16 @@ func _ready() -> void:
 	_update_layout()
 	resized.connect(_update_layout)
 	%Version.text = "Blackclaw v%s" % ProjectSettings.get_setting("application/config/version")
+	if OS.has_feature("web"):
+		_announce_startup_ready.call_deferred()
 	_start_debug_smoke()
+
+
+func _announce_startup_ready() -> void:
+	await RenderingServer.frame_post_draw
+	var window := JavaScriptBridge.get_interface("window")
+	if window.blackclawStartupReady != null:
+		window.blackclawStartupReady()
 
 
 func _setup_languages() -> void:

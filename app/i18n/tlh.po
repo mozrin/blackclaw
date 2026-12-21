@@ -645,3 +645,12 @@ msgstr "De' Hal yIpoSmoH"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Census De' Hal latlh"
+
+msgid "STARTUP_LOADING"
+msgstr "Blackclaw taghlu'taH"
+
+msgid "STARTUP_FAILURE"
+msgstr "taghbe' Blackclaw. yInIDqa'."
+
+msgid "STARTUP_RETRY"
+msgstr "yInIDqa'"

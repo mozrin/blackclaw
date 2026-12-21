@@ -645,3 +645,12 @@ msgstr "Source de données ouverte"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Autre source de données du recensement"
+
+msgid "STARTUP_LOADING"
+msgstr "Chargement de Griffe Noire"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw ne pouvait pas démarrer. Essayer à nouveau."
+
+msgid "STARTUP_RETRY"
+msgstr "Essayer à nouveau"

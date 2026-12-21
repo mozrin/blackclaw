@@ -441,3 +441,12 @@ msgstr "Á panta i celu"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Enta celu Census"
+
+msgid "STARTUP_LOADING"
+msgstr "Yesta Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw úyesta. Á yesta ata."
+
+msgid "STARTUP_RETRY"
+msgstr "Á yesta ata"

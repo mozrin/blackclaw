@@ -645,3 +645,12 @@ msgstr "Nguồn dữ liệu mở"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Nguồn dữ liệu điều tra dân số khác"
+
+msgid "STARTUP_LOADING"
+msgstr "Đang tải Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw không thể bắt đầu. Hãy thử lại."
+
+msgid "STARTUP_RETRY"
+msgstr "Thử lại"

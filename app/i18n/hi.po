@@ -645,3 +645,12 @@ msgstr "डेटा स्रोत खोलें"
 
 msgid "OTHER_NAMESPACE"
 msgstr "अन्य जनगणना डेटा स्रोत"
+
+msgid "STARTUP_LOADING"
+msgstr "ब्लैकक्लॉ लोड हो रहा है"
+
+msgid "STARTUP_FAILURE"
+msgstr "ब्लैकक्लॉ प्रारंभ नहीं हो सका. पुनः प्रयास करें।"
+
+msgid "STARTUP_RETRY"
+msgstr "पुनः प्रयास करें"

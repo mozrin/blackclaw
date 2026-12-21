@@ -645,3 +645,12 @@ msgstr "ဒေတာအရင်းအမြစ်ကိုဖွင့်ပါ
 
 msgid "OTHER_NAMESPACE"
 msgstr "အခြားသန်းခေါင်စာရင်းအချက်အလက်အရင်းအမြစ်"
+
+msgid "STARTUP_LOADING"
+msgstr "Blackclaw ကို တင်နေပါတယ်။"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw မစတင်နိုင်ခဲ့ပါ။ ထပ်ကြိုးစားပါ။"
+
+msgid "STARTUP_RETRY"
+msgstr "ထပ်စမ်းကြည့်ပါ။"

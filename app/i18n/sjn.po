@@ -435,3 +435,12 @@ msgstr "Ledio i eithel"
 
 msgid "OTHER_NAMESPACE"
 msgstr "Eithel egel Census"
+
+msgid "STARTUP_LOADING"
+msgstr "Tolo Blackclaw"
+
+msgid "STARTUP_FAILURE"
+msgstr "Blackclaw ú-dôl. Tolo ad."
+
+msgid "STARTUP_RETRY"
+msgstr "Tolo ad"
