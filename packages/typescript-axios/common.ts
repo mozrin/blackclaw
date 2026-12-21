@@ -123,8 +123,9 @@ export const createRequestFunction = function (axiosArgs: RequestArgs, globalAxi
     return <T = unknown, R = AxiosResponse<T>>(
         axios: AxiosInstance = globalAxios,
         basePath: string = BASE_PATH,
-    ): ReturnType<typeof axios.request<T, R>> => {
+    ): Promise<R> => {
         const axiosRequestArgs = {...axiosArgs.options, url: (axios.defaults.baseURL ? '' : configuration?.basePath ?? basePath) + axiosArgs.url};
-        return axios.request<T, R>(axiosRequestArgs);
+        // The wrapper supplies R explicitly, outside Axios's private default-response type.
+        return axios.request<T, R>(axiosRequestArgs) as Promise<R>;
     };
 }

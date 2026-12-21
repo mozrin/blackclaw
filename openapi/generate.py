@@ -145,13 +145,23 @@ def fix_wire_serialization(staging: Path) -> None:
     typescript = staging / "typescript-axios/package.json"
     replace_generated_code(typescript, '"axios": "^1.15.2"', '"axios": "^1.20.0"', 1)
     replace_generated_code(
+        typescript, '"typescript": "^4.0 || ^5.0"', '"typescript": "^4.1.6 || ^5.0"', 1,
+    )
+    replace_generated_code(
         typescript.with_name("common.ts"),
         "return <T = unknown, R = AxiosResponse<T>>"
         "(axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {",
         "return <T = unknown, R = AxiosResponse<T>>(\n"
         "        axios: AxiosInstance = globalAxios,\n"
         "        basePath: string = BASE_PATH,\n"
-        "    ): ReturnType<typeof axios.request<T, R>> => {",
+        "    ): Promise<R> => {",
+        1,
+    )
+    replace_generated_code(
+        typescript.with_name("common.ts"),
+        "        return axios.request<T, R>(axiosRequestArgs);",
+        "        // The wrapper supplies R explicitly, outside Axios's private default-response type.\n"
+        "        return axios.request<T, R>(axiosRequestArgs) as Promise<R>;",
         1,
     )
     python_package = staging / "python"
