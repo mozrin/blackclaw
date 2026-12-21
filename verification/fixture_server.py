@@ -26,7 +26,7 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
             self.send_document(200, "image/png", IMAGE)
             return
         if parts and parts[0].startswith("s:"):
-            if parts[0] not in ("s:example", "s:BlackclawFixture"):
+            if parts[0] not in ("s:example", "s:blackclawfixture"):
                 self.send_fixture("http_error", 404)
                 return
             parts = parts[1:]

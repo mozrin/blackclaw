@@ -28,8 +28,8 @@ static func _exercise(browser: Control) -> String:
 	if not browser.get_node("%ServicePage").visible or not browser._collection_requests.is_empty():
 		return "a service choice is required before discovery"
 	var service_field := browser.get_node("%Service") as LineEdit
-	if service_field.virtual_keyboard_type != LineEdit.KEYBOARD_TYPE_PASSWORD:
-		return "service ID uses masked mobile keyboard entry"
+	if service_field.secret or service_field.virtual_keyboard_type != LineEdit.KEYBOARD_TYPE_DEFAULT:
+		return "service ID uses visible text entry"
 	if OS.has_feature("web") and DisplayServer.is_touchscreen_available() \
 			and not DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
 		return "the Web preset enables the mobile keyboard"
@@ -37,19 +37,22 @@ static func _exercise(browser: Control) -> String:
 	browser.get_node("%UsePersonalService").pressed.emit()
 	if not browser.get_node("%ServiceFeedback").visible or browser._service_chosen:
 		return "invalid service ID remains on setup"
-	service_field.text = "s:BlackclawFixture"
+	service_field.text = "S:BlackclawFixture"
+	service_field.text_changed.emit(service_field.text)
+	if service_field.text != "s:blackclawfixture":
+		return "service ID is lowercase while editing"
 	browser.get_node("%RememberService").button_pressed = true
 	browser.get_node("%UsePersonalService").pressed.emit()
-	if browser._service_id() != "BlackclawFixture" or browser.ServiceAccess.remembered_id() != "BlackclawFixture":
+	if browser._service_id() != "blackclawfixture" or browser.ServiceAccess.remembered_id() != "blackclawfixture":
 		return "remembered service ID"
-	var personal_key := ["ps2:v2", "BlackclawFixture"]
+	var personal_key := ["ps2:v2", "blackclawfixture"]
 	var service_deadline := Time.get_ticks_msec() + 9000
 	while not browser._collection_cache.has(personal_key) and Time.get_ticks_msec() < service_deadline:
 		await tree.process_frame
 	if not browser._collection_cache.has(personal_key):
 		return "discovery uses the chosen service ID"
 	var personal: Dictionary = await browser._census.lookup("ps2:v2", "item", "80")
-	if not personal.ok or not personal.request_url.contains("s:[service-id]") or personal.request_url.contains("BlackclawFixture"):
+	if not personal.ok or not personal.request_url.contains("s:[service-id]") or personal.request_url.contains("blackclawfixture"):
 		return "personal service ID is redacted"
 	browser.get_node("%AdvancedToggle").pressed.emit()
 	browser.get_node("%OpenService").pressed.emit()

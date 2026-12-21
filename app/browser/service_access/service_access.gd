@@ -7,11 +7,11 @@ const NATIVE_PATH := "user://census_access.cfg"
 
 
 static func personal_id(input: String) -> String:
-	var value := input.strip_edges().trim_prefix("s:")
-	if value.is_empty() or value.to_lower() == "example":
+	var value := input.strip_edges().to_lower().trim_prefix("s:")
+	if value.is_empty() or value == "example":
 		return ""
 	for character: String in value:
-		if not "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".contains(character):
+		if not "abcdefghijklmnopqrstuvwxyz0123456789".contains(character):
 			return ""
 	return value
 
@@ -50,6 +50,23 @@ static func remember(value: String) -> bool:
 	if not value.is_empty():
 		config.set_value("census", "service_id", value)
 	return config.save(NATIVE_PATH) == OK
+
+
+static func configure_web_keyboard(editing_service: bool) -> void:
+	if not OS.has_feature("web"):
+		return
+	var document := JavaScriptBridge.get_interface("document")
+	var canvas: JavaScriptObject = document.querySelector("canvas")
+	var input: JavaScriptObject = canvas.parentElement.querySelector("input")
+	if input == null:
+		return
+	if editing_service:
+		input.setAttribute("autocapitalize", "none")
+		input.setAttribute("autocorrect", "off")
+		input.setAttribute("spellcheck", "false")
+	else:
+		for attribute: String in ["autocapitalize", "autocorrect", "spellcheck"]:
+			input.removeAttribute(attribute)
 
 
 static func open_signup() -> void:

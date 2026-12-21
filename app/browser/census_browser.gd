@@ -173,6 +173,7 @@ func _setup_controls() -> void:
 	%ServiceSignup.pressed.connect(ServiceAccess.open_signup)
 	%UsePersonalService.pressed.connect(_use_personal_service)
 	%ContinueWithoutService.pressed.connect(func() -> void: _choose_service("", false))
+	_service.text_changed.connect(_lowercase_service_entry)
 	_service.text_submitted.connect(func(_text: String) -> void: _use_personal_service())
 	%OpenResults.pressed.connect(func() -> void: _open_results())
 	%AdvancedToggle.pressed.connect(_open_advanced)
@@ -362,6 +363,9 @@ func _update_back_icon() -> void:
 func _go_home() -> void:
 	if not _service_chosen:
 		return
+	if _page == Page.SERVICE:
+		_service.clear()
+		ServiceAccess.configure_web_keyboard(false)
 	_dismiss_keyboard()
 	if _stream_open:
 		_stream.stop()
@@ -901,6 +905,7 @@ func _restore_service() -> void:
 	var saved := ServiceAccess.remembered_id()
 	if saved.is_empty():
 		_page = Page.SERVICE
+		ServiceAccess.configure_web_keyboard(true)
 		return
 	_active_service = saved
 	_remember_service = true
@@ -916,8 +921,18 @@ func _open_service() -> void:
 	%RememberService.button_pressed = _remember_service
 	%ServiceFeedback.hide()
 	_page = Page.SERVICE
+	ServiceAccess.configure_web_keyboard(true)
 	_update_page_visibility()
 	_scroll_to(0, %Back)
+
+
+func _lowercase_service_entry(text: String) -> void:
+	var lowercase := text.to_lower()
+	if text == lowercase:
+		return
+	var caret := _service.caret_column
+	_service.text = lowercase
+	_service.caret_column = caret
 
 
 func _use_personal_service() -> void:
@@ -948,6 +963,7 @@ func _choose_service(value: String, remember: bool) -> void:
 func _close_service() -> void:
 	_dismiss_keyboard()
 	_service.clear()
+	ServiceAccess.configure_web_keyboard(false)
 	_page = _service_origin
 	_update_page_visibility()
 	_scroll_to(_service_scroll, %OpenService if _page == Page.ADVANCED else %Home)
