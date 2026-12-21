@@ -1,0 +1,181 @@
+:root {
+    color-scheme: light dark;
+    --background: light-dark(#fcf8ef, #171b20);
+    --foreground: light-dark(#161d25, #f8f2e8);
+    --muted: light-dark(#46505b, #bbc3c9);
+    --border: light-dark(#bdb6aa, #616971);
+    --accent: light-dark(#914600, #ffbc59);
+    --button: light-dark(#161d25, #f8f2e8);
+    --button-text: light-dark(#fcf8ef, #161d25);
+    font-family: system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+}
+
+a {
+    color: inherit;
+}
+
+:where(a, button, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.shell {
+    width: min(calc(100% - 2rem), 70rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    border-block-end: 1px solid var(--border);
+}
+
+.header-content,
+.preferences,
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .625rem;
+}
+
+.header-content {
+    justify-content: space-between;
+    padding-block: .625rem;
+}
+
+.brand,
+.languages summary,
+.theme-toggle,
+.project-links a {
+    min-block-size: 2.75rem;
+    align-content: center;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.languages {
+    position: relative;
+}
+
+.languages summary,
+.theme-toggle,
+.project-links a {
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    cursor: pointer;
+}
+
+.languages summary,
+.languages a {
+    padding: .625rem .75rem;
+}
+
+.languages ul {
+    position: absolute;
+    z-index: 1;
+    inset-inline-end: 0;
+    min-inline-size: 9rem;
+    margin: .375rem 0 0;
+    padding: .25rem;
+    list-style: none;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+}
+
+.languages a {
+    display: block;
+    min-block-size: 2.75rem;
+    text-decoration: none;
+}
+
+.languages a[aria-current] {
+    font-weight: 750;
+}
+
+.theme-toggle {
+    min-inline-size: 2.75rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.hero {
+    display: grid;
+    gap: clamp(1.5rem, 6vw, 5rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 9vw, 7rem);
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 4.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.hero p {
+    max-inline-size: 40ch;
+    margin-block: 1.25rem 1.5rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.project-links a {
+    padding: .625rem 1rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.primary-link {
+    background: var(--button);
+    color: var(--button-text);
+}
+
+:where(.brand, .languages a, .languages summary, .theme-toggle, .secondary-link):hover {
+    color: var(--accent);
+}
+
+.primary-link:hover {
+    text-decoration: underline;
+}
+
+.hero-mark {
+    inline-size: min(100%, 21rem);
+    aspect-ratio: 1;
+    border-radius: 1.25rem;
+    background: #f8f0e2 url("../../../../assets/logo.png") center / cover;
+}
+
+@media (min-width: 46rem) {
+    .hero {
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    .hero-mark {
+        justify-self: end;
+    }
+}
