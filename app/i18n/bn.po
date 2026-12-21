@@ -555,3 +555,30 @@ msgstr "নির্ধারিত ম্যাজিক অনলাইন ট
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "পক্ষের খেলোয়াড়রা খেলায় যোগ দিতে পারে।"
+
+msgid "SERVICE_SIGNUP"
+msgstr "একটি নতুন ট্যাবে একটি পরিষেবা আইডি পান৷"
+
+msgid "SERVICE_REMEMBER"
+msgstr "এই ডিভাইসে মনে রাখবেন"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "আমার পরিষেবা আইডি ব্যবহার করুন"
+
+msgid "SERVICE_INVALID"
+msgstr "অক্ষর এবং সংখ্যা ব্যবহার করে আপনার ব্যক্তিগত পরিষেবা আইডি লিখুন।"
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "এই ডিভাইসটি পরিবর্তনটি সংরক্ষণ করতে পারেনি৷ আপনার ব্রাউজার বা ডিভাইস সেটিংস চেক করুন, অথবা আইডি মনে না রেখে চেষ্টা করুন।"
+
+msgid "SERVICE_INTRO"
+msgstr "আরও নির্ভরযোগ্য অ্যাক্সেসের জন্য আপনার নিজস্ব ডেব্রেক সেন্সাস পরিষেবা আইডি লিখুন।"
+
+msgid "SERVICE_THROTTLE"
+msgstr "ডেব্রেক ধীর হয়ে যেতে পারে বা কোনো পরিষেবা আইডি নেই এমন অনুরোধগুলি ব্লক করতে পারে।"
+
+msgid "SERVICE_CONTINUE"
+msgstr "ঠিক আছে, আইডি ছাড়া চালিয়ে যান"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "প্ল্যানেটসাইড লাইভ ইভেন্টগুলির একটি ব্যক্তিগত পরিষেবা আইডি প্রয়োজন। উন্নত বিকল্পে আপনার যোগ করুন."

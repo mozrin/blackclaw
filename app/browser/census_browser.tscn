@@ -507,19 +507,11 @@ layout_mode = 2
 theme_override_constants/separation = 6
 unique_name_in_owner = true
 
-[node name="ServiceLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
-layout_mode = 2
-text = "SERVICE_ID"
-theme_type_variation = &"FieldLabel"
-autowrap_mode = 3
-
-[node name="Service" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+[node name="OpenService" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
-placeholder_text = "example"
-text_direction = 1
-secret = true
+text = "SERVICE_ID"
 
 [node name="ProjectionLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 unique_name_in_owner = true
@@ -676,6 +668,74 @@ unique_name_in_owner = true
 theme_override_constants/separation = 4
 script = ExtResource("8")
 scroll = NodePath("../../../..")
+
+[node name="ServicePage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 10
+
+[node name="ServiceTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+text = "SERVICE_ID"
+theme_type_variation = &"SectionTitle"
+autowrap_mode = 3
+
+[node name="ServiceIntro" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+text = "SERVICE_INTRO"
+autowrap_mode = 3
+
+[node name="ServiceSignup" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "SERVICE_SIGNUP"
+custom_minimum_size = Vector2(0, 48)
+
+[node name="ServiceLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+text = "SERVICE_ID"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="Service" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text_direction = 1
+secret = true
+
+[node name="RememberService" type="CheckButton" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "SERVICE_REMEMBER"
+custom_minimum_size = Vector2(0, 48)
+
+[node name="UsePersonalService" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "SERVICE_USE_PERSONAL"
+custom_minimum_size = Vector2(0, 48)
+theme_type_variation = &"PrimaryAction"
+
+[node name="ServiceFeedback" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_type_variation = &"StatusText"
+
+[node name="ServiceThrottle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+text = "SERVICE_THROTTLE"
+autowrap_mode = 3
+theme_type_variation = &"SecondaryText"
+
+[node name="ContinueWithoutService" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/ServicePage"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "SERVICE_CONTINUE"
+custom_minimum_size = Vector2(0, 48)
 
 [node name="FooterBar" type="PanelContainer" parent="SafeArea/Screen"]
 layout_mode = 2

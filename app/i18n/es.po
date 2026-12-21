@@ -555,3 +555,30 @@ msgstr "Torneos Magic Online programados y detalles de sus eventos."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Los bandos a los que los jugadores pueden unirse en el juego."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Obtener un ID de servicio en una nueva pestaña"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Recuerda en este dispositivo"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Usar mi ID de servicio"
+
+msgid "SERVICE_INVALID"
+msgstr "Ingrese su ID de servicio personal usando letras y números."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Este dispositivo no pudo guardar el cambio. Comprueba la configuración de tu navegador o dispositivo, o prueba sin recordar el ID."
+
+msgid "SERVICE_INTRO"
+msgstr "Ingrese su propio ID de servicio del Censo Daybreak para un acceso más confiable."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak puede ralentizar o bloquear solicitudes que no tienen ID de servicio."
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK, continúa sin ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Los eventos en vivo de PlanetSide requieren una identificación de servicio personal. Añade el tuyo en Opciones avanzadas."

@@ -554,3 +554,30 @@ msgstr "Scheduled Magic Online tournaments and their event details."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "The sides players can join in the game."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Get a service ID in a new tab"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Remember on this device"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Use my service ID"
+
+msgid "SERVICE_INVALID"
+msgstr "Enter your personal service ID using letters and numbers."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "This device could not save the change. Check your browser or device settings, or try without remembering the ID."
+
+msgid "SERVICE_INTRO"
+msgstr "Enter your own Daybreak Census service ID for more reliable access."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak may slow down or block requests that have no service ID."
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK, continue without an ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "PlanetSide live events require a personal service ID. Add yours in Advanced options."

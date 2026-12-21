@@ -555,3 +555,30 @@ msgstr "Tournois Magic Online programmés et détails de leurs événements."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Les côtés que les joueurs peuvent rejoindre dans le jeu."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Obtenez un identifiant de service dans un nouvel onglet"
+
+msgid "SERVICE_REMEMBER"
+msgstr "N'oubliez pas sur cet appareil"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Utiliser mon identifiant de service"
+
+msgid "SERVICE_INVALID"
+msgstr "Saisissez votre identifiant de service personnel à l'aide de lettres et de chiffres."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Cet appareil n'a pas pu enregistrer la modification. Vérifiez les paramètres de votre navigateur ou de votre appareil, ou essayez sans vous souvenir de l'identifiant."
+
+msgid "SERVICE_INTRO"
+msgstr "Entrez votre propre identifiant de service Daybreak Census pour un accès plus fiable."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak peut ralentir ou bloquer les demandes qui n'ont pas d'ID de service."
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK, continue without an ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Les événements en direct PlanetSide nécessitent un identifiant de service personnel. Add yours in Advanced options."

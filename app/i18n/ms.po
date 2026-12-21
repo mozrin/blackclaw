@@ -555,3 +555,30 @@ msgstr "Kejohanan Magic Online yang dijadualkan dan butiran acaranya."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Pemain sisi boleh menyertai permainan."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Dapatkan ID perkhidmatan dalam tab baharu"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Ingat pada peranti ini"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Gunakan ID perkhidmatan saya"
+
+msgid "SERVICE_INVALID"
+msgstr "Masukkan ID perkhidmatan peribadi anda menggunakan huruf dan nombor."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Peranti ini tidak dapat menyimpan perubahan. Semak tetapan penyemak imbas atau peranti anda, atau cuba tanpa mengingat ID."
+
+msgid "SERVICE_INTRO"
+msgstr "Masukkan ID perkhidmatan Banci Daybreak anda sendiri untuk akses yang lebih dipercayai."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Fajar mungkin perlahan atau menyekat permintaan yang tidak mempunyai ID perkhidmatan."
+
+msgid "SERVICE_CONTINUE"
+msgstr "OK, teruskan tanpa ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Acara langsung PlanetSide memerlukan ID perkhidmatan peribadi. Tambahkan pilihan anda dalam pilihan Lanjutan."

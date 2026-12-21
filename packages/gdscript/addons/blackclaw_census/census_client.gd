@@ -171,6 +171,10 @@ func _read_xml(route: String, segments: Array[String], filters: Array) -> Dictio
 func _request(route: String, segments: Array[String], filters: Array) -> Dictionary:
 	if not is_inside_tree():
 		return {"ok": false, "kind": "request", "message": "Add the Census client to the scene tree."}
+	# An empty service ID explicitly selects the public route without a service prefix.
+	if route.begins_with("/s:%s/") and segments[0].is_empty():
+		route = route.trim_prefix("/s:%s")
+		segments = segments.slice(1)
 	var encoded_segments: Array[String] = []
 	for segment in segments:
 		if segment.is_empty() or segment in [".", ".."]:

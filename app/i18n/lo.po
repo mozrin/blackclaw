@@ -555,3 +555,30 @@ msgstr "ຕາຕະລາງການແຂ່ງຂັນ Magic Online ແລ�
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "ຜູ້ນທັງສອງສາມາດເຂົ້າຮ່ວມໃນເກມ."
+
+msgid "SERVICE_SIGNUP"
+msgstr "ເອົາ ID ການບໍລິການໃນແຖບໃຫມ່"
+
+msgid "SERVICE_REMEMBER"
+msgstr "ຈື່ໄວ້ໃນອຸປະກອນນີ້"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "ໃຊ້ ID ການບໍລິການຂອງຂ້ອຍ"
+
+msgid "SERVICE_INVALID"
+msgstr "ໃສ່ລະຫັດບໍລິການສ່ວນຕົວຂອງທ່ານໂດຍໃຊ້ຕົວອັກສອນ ແລະຕົວເລກ."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "ອຸປະກອນນີ້ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງໄດ້. ກວດເບິ່ງການຕັ້ງຄ່າຂອງຕົວທ່ອງເວັບ ຫຼືອຸປະກອນຂອງທ່ານ, ຫຼືພະຍາຍາມໂດຍບໍ່ຈື່ ID."
+
+msgid "SERVICE_INTRO"
+msgstr "ໃສ່ ID ການບໍລິການສໍາມະໂນຄົວ Daybreak ຂອງທ່ານເອງເພື່ອເຂົ້າເຖິງທີ່ເຊື່ອຖືໄດ້ຫຼາຍຂຶ້ນ."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Daybreak ອາດຈະຊ້າລົງ ຫຼືບລັອກການຮ້ອງຂໍທີ່ບໍ່ມີ ID ການບໍລິການ."
+
+msgid "SERVICE_CONTINUE"
+msgstr "ຕົກລົງ, ສືບຕໍ່ໂດຍບໍ່ມີ ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "ເຫດການສົດຂອງ PlanetSide ຕ້ອງການ ID ບໍລິການສ່ວນຕົວ. ເພີ່ມຂອງທ່ານໃນຕົວເລືອກຂັ້ນສູງ."

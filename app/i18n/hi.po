@@ -555,3 +555,30 @@ msgstr "शेड्यूल किए गए मैजिक ऑनलाइ�
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "पक्ष के खिलाड़ी खेल में शामिल हो सकते हैं।"
+
+msgid "SERVICE_SIGNUP"
+msgstr "एक नए टैब में सेवा आईडी प्राप्त करें"
+
+msgid "SERVICE_REMEMBER"
+msgstr "इस डिवाइस पर याद रखें"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "मेरी सेवा आईडी का उपयोग करें"
+
+msgid "SERVICE_INVALID"
+msgstr "अक्षरों और संख्याओं का उपयोग करके अपनी व्यक्तिगत सेवा आईडी दर्ज करें।"
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "यह उपकरण परिवर्तन सहेज नहीं सका. अपने ब्राउज़र या डिवाइस की सेटिंग जांचें, या आईडी याद रखे बिना प्रयास करें।"
+
+msgid "SERVICE_INTRO"
+msgstr "अधिक विश्वसनीय पहुंच के लिए अपनी स्वयं की डेब्रेक जनगणना सेवा आईडी दर्ज करें।"
+
+msgid "SERVICE_THROTTLE"
+msgstr "भोर का समय उन अनुरोधों को धीमा या अवरुद्ध कर सकता है जिनमें कोई सेवा आईडी नहीं है।"
+
+msgid "SERVICE_CONTINUE"
+msgstr "ठीक है, बिना आईडी के जारी रखें"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "प्लैनेटसाइड लाइव इवेंट के लिए एक व्यक्तिगत सेवा आईडी की आवश्यकता होती है। उन्नत विकल्पों में अपना जोड़ें."

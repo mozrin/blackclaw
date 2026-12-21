@@ -21,6 +21,37 @@ static func _exercise(browser: Control) -> String:
 	var collection := browser.get_node("%Collection") as LineEdit
 	var results: VBoxContainer = browser.get_node("%Results")
 	browser._apply_locale(0)
+	if not browser.get_node("%ServicePage").visible:
+		return "first-use service ID choice"
+	browser.get_node("%Home").pressed.emit()
+	await tree.process_frame
+	if not browser.get_node("%ServicePage").visible or not browser._collection_requests.is_empty():
+		return "a service choice is required before discovery"
+	var service_field := browser.get_node("%Service") as LineEdit
+	service_field.text = "bad/ID"
+	browser.get_node("%UsePersonalService").pressed.emit()
+	if not browser.get_node("%ServiceFeedback").visible or browser._service_chosen:
+		return "invalid service ID remains on setup"
+	service_field.text = "s:BlackclawFixture"
+	browser.get_node("%RememberService").button_pressed = true
+	browser.get_node("%UsePersonalService").pressed.emit()
+	if browser._service_id() != "BlackclawFixture" or browser.ServiceAccess.remembered_id() != "BlackclawFixture":
+		return "remembered service ID"
+	var personal_key := ["ps2:v2", "BlackclawFixture"]
+	var service_deadline := Time.get_ticks_msec() + 9000
+	while not browser._collection_cache.has(personal_key) and Time.get_ticks_msec() < service_deadline:
+		await tree.process_frame
+	if not browser._collection_cache.has(personal_key):
+		return "discovery uses the chosen service ID"
+	var personal: Dictionary = await browser._census.lookup("ps2:v2", "item", "80")
+	if not personal.ok or not personal.request_url.contains("s:[service-id]") or personal.request_url.contains("BlackclawFixture"):
+		return "personal service ID is redacted"
+	browser.get_node("%AdvancedToggle").pressed.emit()
+	browser.get_node("%OpenService").pressed.emit()
+	browser.get_node("%ContinueWithoutService").pressed.emit()
+	browser.get_node("%Back").pressed.emit()
+	if not browser._service_id().is_empty() or not browser.ServiceAccess.remembered_id().is_empty():
+		return "continuing without an ID clears the stored personal ID"
 	var source_picker := browser.get_node("%Presets") as OptionButton
 	var collection_button := browser.get_node("%Collections") as Button
 	var collections := browser.get_node("%CollectionPicker") as VBoxContainer
@@ -89,8 +120,8 @@ static func _exercise(browser: Control) -> String:
 	if rows[0].joined.sources.size() != 2:
 		return "joined data lost"
 	var address: String = browser.get_node("%Request").text
-	if not address.contains("s:[service-id]") or not address.contains("name=A%2BB%20%26%20C"):
-		return "redacted effective query encoding"
+	if address.contains("/s:") or not address.contains("name=A%2BB%20%26%20C"):
+		return "effective query without a service ID"
 	browser.get_node("%OpenRequest").pressed.emit()
 	if not browser.get_node("%RequestPage").visible or browser.get_node("%ResultPanel").visible:
 		return "search details page"
@@ -162,6 +193,11 @@ static func _exercise(browser: Control) -> String:
 
 	if not browser._fixture_stream_endpoint.is_empty():
 		_select(browser, browser.EVENTS)
+		browser.get_node("%AdvancedToggle").pressed.emit()
+		browser.get_node("%OpenService").pressed.emit()
+		service_field.text = "BlackclawFixture"
+		browser.get_node("%UsePersonalService").pressed.emit()
+		browser.get_node("%Back").pressed.emit()
 		namespace_field.text = "ps2:v2"
 		browser.get_node("%EventCharacters").text = "9007199254740997"
 		query.pressed.emit()

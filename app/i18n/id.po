@@ -555,3 +555,30 @@ msgstr "Turnamen Magic Online terjadwal dan detail acaranya."
 
 msgid "COLLECTION_INFO_FACTION"
 msgstr "Para pemain sampingan dapat bergabung dalam permainan."
+
+msgid "SERVICE_SIGNUP"
+msgstr "Dapatkan ID layanan di tab baru"
+
+msgid "SERVICE_REMEMBER"
+msgstr "Ingat di perangkat ini"
+
+msgid "SERVICE_USE_PERSONAL"
+msgstr "Gunakan ID layanan saya"
+
+msgid "SERVICE_INVALID"
+msgstr "Masukkan ID layanan pribadi Anda menggunakan huruf dan angka."
+
+msgid "SERVICE_STORAGE_ERROR"
+msgstr "Perangkat ini tidak dapat menyimpan kembaliannya. Periksa pengaturan browser atau perangkat Anda, atau coba tanpa mengingat ID."
+
+msgid "SERVICE_INTRO"
+msgstr "Masukkan ID layanan Sensus Fajar Anda sendiri untuk akses yang lebih andal."
+
+msgid "SERVICE_THROTTLE"
+msgstr "Fajar mungkin memperlambat atau memblokir permintaan yang tidak memiliki ID layanan."
+
+msgid "SERVICE_CONTINUE"
+msgstr "Oke, lanjutkan tanpa ID"
+
+msgid "SERVICE_EVENTS_NEED_ID"
+msgstr "Siaran langsung PlanetSide memerlukan ID layanan pribadi. Tambahkan milik Anda di Opsi lanjutan."

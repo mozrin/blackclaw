@@ -25,11 +25,13 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
         if parts == ["files", "ps2", "images", "static", "5391.png"]:
             self.send_document(200, "image/png", IMAGE)
             return
-        if parts[:1] != ["s:example"]:
-            self.send_fixture("http_error", 404)
-            return
+        if parts and parts[0].startswith("s:"):
+            if parts[0] not in ("s:example", "s:BlackclawFixture"):
+                self.send_fixture("http_error", 404)
+                return
+            parts = parts[1:]
 
-        path = parts[1:]
+        path = parts
         if path and path[0] in ("json", "xml"):
             wire_format, *path = path
         else:
