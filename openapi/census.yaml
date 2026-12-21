@@ -396,7 +396,7 @@ components:
       description: |
         An XML document from Census. Collection names determine record element
         names. Census can report an error with HTTP 200 and an error root
-      element, for example <error>No data found.</error>.
+        element, for example <error>No data found.</error>.
       content:
         application/xml:
           schema:

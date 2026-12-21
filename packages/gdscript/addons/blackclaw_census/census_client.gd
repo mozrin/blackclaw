@@ -3,12 +3,12 @@ extends Node
 
 const Codec := preload("census_json.gd")
 const Routes := preload("census_routes.gd")
-const EQ2 := "@CENSUS_NAMESPACE_EQ2@"
-const PS2_PC := "@CENSUS_NAMESPACE_PS2_PC@"
-const PS2_PLAYSTATION_US := "@CENSUS_NAMESPACE_PS2_PLAYSTATION_US@"
-const PS2_PLAYSTATION_EU := "@CENSUS_NAMESPACE_PS2_PLAYSTATION_EU@"
-const DCUO := "@CENSUS_NAMESPACE_DCUO@"
-const MTGO := "@CENSUS_NAMESPACE_MTGO@"
+const EQ2 := "eq2"
+const PS2_PC := "ps2:v2"
+const PS2_PLAYSTATION_US := "ps2ps4us:v2"
+const PS2_PLAYSTATION_EU := "ps2ps4eu:v2"
+const DCUO := "dcuo:v1"
+const MTGO := "mtgo:v1"
 
 
 class Character extends RefCounted:
