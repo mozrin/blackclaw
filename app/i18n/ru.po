@@ -654,3 +654,15 @@ msgstr "Черный Коготь не мог начать. Попробуйте
 
 msgid "STARTUP_RETRY"
 msgstr "Попробуйте еще раз"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Последний убийца"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Убийца не указан."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Связанный персонаж недоступен."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Не удалось загрузить связанного персонажа из Census."

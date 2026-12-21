@@ -654,3 +654,15 @@ msgstr "ブラッククローを起動できませんでした。もう一度や
 
 msgid "STARTUP_RETRY"
 msgstr "もう一度やり直してください"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "前回の撃破者"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "撃破者の記録がありません。"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "関連キャラクターの情報を取得できません。"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census から関連キャラクターを読み込めませんでした。"

@@ -654,3 +654,15 @@ msgstr "Blackclaw မစတင်နိုင်ခဲ့ပါ။ ထပ်က�
 
 msgid "STARTUP_RETRY"
 msgstr "ထပ်စမ်းကြည့်ပါ။"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "နောက်ဆုံး သတ်ခဲ့သူ"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "သတ်ခဲ့သူကို မှတ်တမ်းတင်ထားခြင်း မရှိပါ။"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "ဆက်စပ်ဇာတ်ကောင်ကို မရနိုင်ပါ။"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census မှ ဆက်စပ်ဇာတ်ကောင်ကို ရယူ၍ မရပါ။"

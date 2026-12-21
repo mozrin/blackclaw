@@ -654,3 +654,15 @@ msgstr "黑爪无法启动。再试一次。"
 
 msgid "STARTUP_RETRY"
 msgstr "再试一次"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "上次击杀者"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "未记录击杀者。"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "关联角色不可用。"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "无法从 Census 加载关联角色。"

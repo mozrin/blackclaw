@@ -654,3 +654,15 @@ msgstr "Hindi makapagsimula si Blackclaw. Subukan muli."
 
 msgid "STARTUP_RETRY"
 msgstr "Subukan muli"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Huling nakapatay"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Walang naitalang nakapatay."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Hindi makuha ang kaugnay na karakter."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Hindi ma-load ang kaugnay na karakter mula sa Census."

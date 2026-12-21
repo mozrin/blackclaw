@@ -654,3 +654,15 @@ msgstr "ব্ল্যাকক্লো শুরু করতে পারে
 
 msgid "STARTUP_RETRY"
 msgstr "আবার চেষ্টা করুন"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "শেষবার যিনি পরাজিত করেছেন"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "পরাজিতকারীর কোনো রেকর্ড নেই।"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "সংশ্লিষ্ট চরিত্রটি পাওয়া যাচ্ছে না।"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census থেকে সংশ্লিষ্ট চরিত্রটি লোড করা যায়নি।"

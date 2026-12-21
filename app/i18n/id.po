@@ -654,3 +654,15 @@ msgstr "Blackclaw tidak dapat memulai. Coba lagi."
 
 msgid "STARTUP_RETRY"
 msgstr "Coba lagi"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Pembunuh terakhir"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Tidak ada pembunuh yang tercatat."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Data karakter terkait tidak tersedia."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Karakter terkait tidak dapat dimuat dari Census."

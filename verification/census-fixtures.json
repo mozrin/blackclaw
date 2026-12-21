@@ -44,9 +44,39 @@
         "name": {"first": "Fixture"},
         "type": {"level": 125},
         "locationdata": {"world": "Example"},
+        "pvp": {"deaths": 0, "last_killer": 4294967295},
         "equipment": [{"id": 9007199254740997, "enchanted": null}]
       }
     ],
+    "returned": 1
+  },
+  "eq2_killer_source": {
+    "character_list": [{
+      "id": 2628522413618,
+      "dbid": 2428466,
+      "name": {"first": "PvP Fixture"},
+      "locationdata": {"worldid": 612},
+      "pvp": {"deaths": 1, "last_killer": 2428464}
+    }],
+    "returned": 1
+  },
+  "eq2_unavailable_killer_source": {
+    "character_list": [{
+      "id": 2628522413619,
+      "dbid": 2428467,
+      "name": {"first": "PvP Fixture"},
+      "locationdata": {"worldid": 612},
+      "pvp": {"deaths": 1, "last_killer": 2428465}
+    }],
+    "returned": 1
+  },
+  "eq2_killer": {
+    "character_list": [{
+      "id": 2628522413616,
+      "dbid": 2428464,
+      "name": {"first": "Killer Fixture"},
+      "locationdata": {"worldid": 612}
+    }],
     "returned": 1
   },
   "ps2_faction": {

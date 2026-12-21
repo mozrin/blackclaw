@@ -2,6 +2,7 @@ extends VBoxContainer
 ## One level of a response at a time, with a single page scroll and in-place navigation.
 
 signal changed(scroll_position: int, focus_index: int)
+signal reference_requested(reference: Dictionary, page: Dictionary)
 
 const BATCH_SIZE := 48
 const FIELD_LABELS := {
@@ -88,7 +89,15 @@ func focus_row(index: int) -> void:
 		_buttons[index].grab_focus()
 
 
-func _render(position := 0, focus_index := -1) -> void:
+func show_reference_result(page: Dictionary, document: Dictionary, message := "") -> void:
+	if _pages.is_empty() or not is_same(_pages.back(), page):
+		return
+	page.value = document
+	page.message = message
+	_render(0, -1, false)
+
+
+func _render(position := 0, focus_index := -1, notify := true) -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -97,6 +106,9 @@ func _render(position := 0, focus_index := -1) -> void:
 	_more = null
 	_shown = 0
 	var page: Dictionary = _pages.back()
+	var message: String = page.get("message", "")
+	if not message.is_empty():
+		add_child(_label(tr(message), "RecordHint"))
 	var value: Variant = page.value
 	if value is Dictionary:
 		for key: String in value:
@@ -109,21 +121,41 @@ func _render(position := 0, focus_index := -1) -> void:
 	_append_rows()
 	while focus_index >= _shown and _shown < _rows.size():
 		_append_rows()
-	changed.emit(position, focus_index)
+	if notify:
+		changed.emit(position, focus_index)
 
 
 func _describe(key: String, value: Variant, record_list: bool, root_field: bool) -> Dictionary:
 	if record_list:
 		return {"label": "MATCHING_RECORDS", "value": value, "help": ""}
+	if _eq2_character and key == "last_killer" and _pages.back().get("row", {}).get("key") == "pvp":
+		if not (value is Dictionary or value is Array):
+			return _last_killer_row(value)
 	var label_key: String = FIELD_LABELS.get(key, "")
 	var help_key: String = FIELD_HELP.get(key, "")
 	if key in EQ2_ONLY and not (_eq2_character and root_field):
 		label_key = "" if key != "id" else "FIELD_PUBLIC_ID"
 		help_key = ""
 	return {
-		"label": label_key, "raw_title": key.replace("_", " ").capitalize(),
+		"key": key, "label": label_key, "raw_title": key.replace("_", " ").capitalize(),
 		"value": value,
 		"help": tr("UNKNOWN_FIELD_HELP") % key if label_key.is_empty() else ("" if help_key.is_empty() else tr(help_key)),
+	}
+
+
+func _last_killer_row(value: Variant) -> Dictionary:
+	var character: Dictionary = _pages[_pages.size() - 2].value
+	var location: Variant = character.get("locationdata")
+	var world: Variant = location.get("worldid") if location is Dictionary else null
+	var database_id := "" if value == null else _value_text(value)
+	var unrecorded := database_id in ["", "-1", "0", "4294967295"]
+	return {
+		"label": "FIELD_LAST_KILLER", "value": value, "help": "",
+		"value_label": "STATUS_NO_LAST_KILLER" if unrecorded else "",
+		"reference": {
+			"database_id": database_id, "unrecorded": unrecorded,
+			"world_id": _value_text(world), "source_id": _value_text(character.get("id")),
+		},
 	}
 
 
@@ -160,14 +192,17 @@ func _show_more() -> void:
 func _add_row(row: Dictionary, index: int) -> void:
 	var value: Variant = row.value
 	var group := value is Dictionary or value is Array
-	var opens: bool = group and not value.is_empty()
+	var has_reference := row.has("reference")
+	var opens: bool = has_reference or (group and not value.is_empty())
 	var labels := VBoxContainer.new()
 	labels.add_theme_constant_override("separation", 3)
 	labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	labels.add_child(_label(_title(row), "RecordField"))
-	if not opens:
-		var detail := _label(_value_text(value), "RecordHint" if group else "RecordValue")
+	if not opens or has_reference:
+		var value_label: String = row.get("value_label", "")
+		var detail_text := _value_text(value) if value_label.is_empty() else tr(value_label)
+		var detail := _label(detail_text, "RecordHint" if group else "RecordValue")
 		detail.text_direction = Control.TEXT_DIRECTION_AUTO
 		labels.add_child(detail)
 	if not String(row.help).is_empty():
@@ -230,5 +265,12 @@ func _value_text(value: Variant) -> String:
 
 
 func _open(row: Dictionary, index: int) -> void:
-	_pages.append({"value": row.value, "row": row, "scroll": scroll.scroll_vertical, "index": index})
+	var page := {"value": row.value, "row": row, "scroll": scroll.scroll_vertical, "index": index}
+	var reference: Dictionary = row.get("reference", {})
+	if not reference.is_empty():
+		page.value = {}
+		page.message = "STATUS_NO_LAST_KILLER" if reference.unrecorded else "STATUS_QUERYING"
+	_pages.append(page)
 	_render()
+	if not reference.is_empty() and not reference.unrecorded:
+		reference_requested.emit(reference, page)

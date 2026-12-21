@@ -72,6 +72,8 @@ screens show the four cards in one row.
    plain-language labels for known fields and identify unfamiliar fields by
    their Census names. **Copy** copies the complete JSON or XML response.
    **Search details** shows the effective request with its service ID redacted.
+   On an EverQuest II character, open **Player-versus-player combat** →
+   **Last killer** to browse the linked character when it is available.
 4. **Show record image** loads an advertised public image. For a stand-alone
    image, choose **View a public Census image** and enter a path such as
    `/files/ps2/images/static/5391.png`. For PlanetSide events, enter a

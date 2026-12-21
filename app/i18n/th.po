@@ -654,3 +654,15 @@ msgstr "แบล็คคลอว์ไม่สามารถเริ่ม
 
 msgid "STARTUP_RETRY"
 msgstr "ลองอีกครั้ง"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "ผู้สังหารล่าสุด"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "ไม่มีบันทึกผู้สังหาร"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "ไม่พบข้อมูลตัวละครที่เชื่อมโยง"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "ไม่สามารถโหลดข้อมูลตัวละครที่เชื่อมโยงจาก Census ได้"

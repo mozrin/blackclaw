@@ -653,3 +653,15 @@ msgstr "Blackclaw could not start. Try again."
 
 msgid "STARTUP_RETRY"
 msgstr "Try again"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Last killer"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "No killer recorded."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "The linked character is unavailable."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Could not load the linked character from Census."

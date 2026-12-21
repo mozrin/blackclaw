@@ -113,6 +113,10 @@ static func _exercise(browser: Control) -> String:
 			return "guided lookup %d" % index
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
+		if index == 0:
+			var relationship_error := await _exercise_last_killer(browser, results, query)
+			if not relationship_error.is_empty():
+				return relationship_error
 		browser.get_node("%Home").pressed.emit()
 		if bar.visible or not browser.get_node("%HomePage").visible or not browser.get_node("%Home").is_visible_in_tree():
 			return "sticky Home navigation"
@@ -284,6 +288,45 @@ static func _exercise(browser: Control) -> String:
 			return "locale direction " + expected
 	languages.pressed.emit()
 	choices.get_child(0).pressed.emit()
+	return ""
+
+
+static func _exercise_last_killer(browser: Control, results: VBoxContainer, query: Button) -> String:
+	var tree := browser.get_tree()
+	var back: Button = browser.get_node("%Back")
+	var pvp_title := browser.tr("FIELD_PVP")
+	var killer_title := browser.tr("FIELD_LAST_KILLER")
+	if not _open_field(results, pvp_title) or not _open_field(results, killer_title):
+		return "unrecorded Last killer opens details"
+	if not _has_label(results, browser.tr("STATUS_NO_LAST_KILLER")):
+		return "unrecorded Last killer explains the empty reference"
+	back.pressed.emit()
+	await tree.process_frame
+	var focus := browser.get_viewport().gui_get_focus_owner()
+	if focus == null or not focus.accessibility_name.begins_with(killer_title + "."):
+		return "Last killer Back restores focus"
+
+	for source in ["last-killer-source", "last-killer-unavailable"]:
+		browser.get_node("%Home").pressed.emit()
+		_choose_game(browser, 0)
+		browser.get_node("%Identifier").text = source
+		query.pressed.emit()
+		if not await _idle(tree, query):
+			return "Last killer source query"
+		if not _open_field(results, pvp_title) or not _open_field(results, killer_title):
+			return "recorded Last killer opens details"
+		var end := Time.get_ticks_msec() + 6000
+		while results._pages.back().message == "STATUS_QUERYING" and Time.get_ticks_msec() < end:
+			await tree.process_frame
+		if source == "last-killer-source":
+			if not _open_field(results, browser.tr("FIELD_NAME")) or not _has_label(results, "Killer Fixture"):
+				return "Last killer opens the related character from the SDK"
+			back.pressed.emit()
+		elif not _has_label(results, browser.tr("STATUS_LINKED_CHARACTER_UNAVAILABLE")):
+			return "Last killer explains an unavailable record"
+		back.pressed.emit()
+		if browser.get_node("%ResultTitle").text != pvp_title or not browser._response.has("pvp"):
+			return "Last killer Back preserves the source PvP data"
 	return ""
 
 

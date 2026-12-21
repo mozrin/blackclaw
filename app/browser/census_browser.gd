@@ -206,6 +206,7 @@ func _setup_controls() -> void:
 	%OpenRequest.pressed.connect(_open_request)
 	%PauseEvents.pressed.connect(_stream.stop)
 	_tree.changed.connect(_record_level_changed)
+	_tree.reference_requested.connect(_open_record_reference)
 	%ExampleID.pressed.connect(func() -> void:
 		if _selected_game >= 0:
 			_identifier.text = EXAMPLE_IDS[_selected_game]
@@ -572,6 +573,31 @@ func _record_level_changed(position: int, focus_index: int) -> void:
 	_update_result_title()
 	_update_page_visibility()
 	_scroll_to(position, %Back if _page == Page.DETAILS and focus_index == -1 else null, false, focus_index)
+
+
+func _open_record_reference(reference: Dictionary, page: Dictionary) -> void:
+	if not reference.database_id.is_valid_int() or not reference.world_id.is_valid_int() or not reference.source_id.is_valid_int():
+		_tree.show_reference_result(page, {}, "STATUS_LINKED_CHARACTER_UNAVAILABLE")
+		return
+	var database_id: int = reference.database_id.to_int()
+	var world_id: int = reference.world_id.to_int()
+	var source_id: int = reference.source_id.to_int()
+	# EQ2 public IDs encode the original world and the 32-bit database ID.
+	# A transfer can change the current world without changing the public ID.
+	if database_id <= 0 or database_id >= 0xffffffff or world_id <= 0 or source_id >> 32 != world_id:
+		_tree.show_reference_result(page, {}, "STATUS_LINKED_CHARACTER_UNAVAILABLE")
+		return
+	var character_id := str((world_id << 32) | database_id)
+	_census.service_id = _submitted.service_id
+	var result: Dictionary = await _census.character(CensusClient.EQ2, character_id)
+	if not result.ok:
+		_tree.show_reference_result(page, {}, "STATUS_LINKED_CHARACTER_FAILED")
+		return
+	var character := result.data as CensusClient.Character
+	if character == null or character.id != character_id:
+		_tree.show_reference_result(page, {}, "STATUS_LINKED_CHARACTER_UNAVAILABLE")
+		return
+	_tree.show_reference_result(page, character.raw)
 
 
 func _scroll_to(position: int, focus: Control = null, reveal_result := false, focus_index := -1) -> void:

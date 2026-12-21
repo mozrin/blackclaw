@@ -654,3 +654,15 @@ msgstr "Blackclaw를 시작할 수 없습니다. 다시 시도해 보세요."
 
 msgid "STARTUP_RETRY"
 msgstr "다시 시도하세요"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "마지막으로 처치한 캐릭터"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "처치한 캐릭터가 기록되지 않았습니다."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "연결된 캐릭터 정보를 사용할 수 없습니다."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census에서 연결된 캐릭터를 불러오지 못했습니다."

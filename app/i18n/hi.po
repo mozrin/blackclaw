@@ -654,3 +654,15 @@ msgstr "ब्लैकक्लॉ प्रारंभ नहीं हो �
 
 msgid "STARTUP_RETRY"
 msgstr "पुनः प्रयास करें"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "आखिरी बार हराने वाला"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "हराने वाले का कोई रिकॉर्ड नहीं है।"
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "संबंधित पात्र उपलब्ध नहीं है।"
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Census से संबंधित पात्र लोड नहीं हो सका।"

@@ -654,3 +654,15 @@ msgstr "Blackclaw không thể bắt đầu. Hãy thử lại."
 
 msgid "STARTUP_RETRY"
 msgstr "Thử lại"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Người hạ gục gần nhất"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Chưa ghi nhận người hạ gục."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Không có dữ liệu về nhân vật được liên kết."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Không thể tải nhân vật được liên kết từ Census."

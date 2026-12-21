@@ -654,3 +654,15 @@ msgstr "لا يمكن أن يبدأ Blackclaw. حاول ثانية."
 
 msgid "STARTUP_RETRY"
 msgstr "حاول ثانية"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "آخر من قتلك"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "لا يوجد قاتل مسجّل."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "الشخصية المرتبطة غير متاحة."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "تعذّر تحميل الشخصية المرتبطة من Census."

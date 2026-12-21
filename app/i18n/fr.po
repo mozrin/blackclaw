@@ -654,3 +654,15 @@ msgstr "Blackclaw ne pouvait pas démarrer. Essayer à nouveau."
 
 msgid "STARTUP_RETRY"
 msgstr "Essayer à nouveau"
+
+msgid "FIELD_LAST_KILLER"
+msgstr "Dernier adversaire fatal"
+
+msgid "STATUS_NO_LAST_KILLER"
+msgstr "Aucun adversaire fatal enregistré."
+
+msgid "STATUS_LINKED_CHARACTER_UNAVAILABLE"
+msgstr "Le personnage associé est indisponible."
+
+msgid "STATUS_LINKED_CHARACTER_FAILED"
+msgstr "Impossible de charger le personnage associé depuis Census."
