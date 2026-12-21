@@ -171,6 +171,9 @@ static func _exercise(browser: Control) -> String:
 		return "full-page record drilldown"
 	if not _has_label(results, "9007199254740993"):
 		return "exact ID on record details page"
+	var drilldown_error := _exercise_collection_drilldown(browser, results)
+	if not drilldown_error.is_empty():
+		return drilldown_error
 	if not _open_field(results, "Children") or not _open_field(results, "Entry 1"):
 		return "nested record drilldown"
 	if not _has_label(results, "9007199254740997"):
@@ -291,20 +294,43 @@ static func _exercise(browser: Control) -> String:
 	return ""
 
 
+static func _exercise_collection_drilldown(browser: Control, results: VBoxContainer) -> String:
+	var origin: String = results.current_title()
+	if not _open_field(results, "Empty Branch") or results.current_title() != origin:
+		return "empty descendants cannot open a detail page"
+	var focus := browser.get_viewport().gui_get_focus_owner()
+	if focus == null or focus.accessibility_name != "Empty Branch":
+		return "empty object highlights without offering details"
+	if not _open_field(results, "Mixed Branch") or results.current_title() != "Mixed Branch":
+		return "a collection containing data opens"
+	if not _open_field(results, "Entry 1") or results.current_title() != "Mixed Branch":
+		return "empty collection member stays on the collection page"
+	if not _open_field(results, "Entry 2") or not _open_field(results, "Values"):
+		return "nested data-bearing object and collection both open"
+	if not _has_label(results, "0") or not _has_label(results, browser.tr("NO")):
+		return "zero and false are preserved as data"
+	for level in 3:
+		browser.get_node("%Back").pressed.emit()
+	if results.current_title() != origin:
+		return "Back restores the originating record"
+	return ""
+
+
 static func _exercise_last_killer(browser: Control, results: VBoxContainer, query: Button) -> String:
 	var tree := browser.get_tree()
 	var back: Button = browser.get_node("%Back")
 	var pvp_title := browser.tr("FIELD_PVP")
 	var killer_title := browser.tr("FIELD_LAST_KILLER")
 	if not _open_field(results, pvp_title) or not _open_field(results, killer_title):
-		return "unrecorded Last killer opens details"
-	if not _has_label(results, browser.tr("STATUS_NO_LAST_KILLER")):
-		return "unrecorded Last killer explains the empty reference"
-	back.pressed.emit()
-	await tree.process_frame
+		return "unrecorded Last killer remains selectable"
+	if (
+		browser.get_node("%ResultTitle").text != pvp_title
+		or not _has_label(results, browser.tr("STATUS_NO_LAST_KILLER"))
+	):
+		return "unrecorded Last killer stays on the original page"
 	var focus := browser.get_viewport().gui_get_focus_owner()
-	if focus == null or not focus.accessibility_name.begins_with(killer_title + "."):
-		return "Last killer Back restores focus"
+	if focus == null or focus.accessibility_name != killer_title:
+		return "unrecorded Last killer highlights without offering details"
 
 	for source in ["last-killer-source", "last-killer-unavailable"]:
 		browser.get_node("%Home").pressed.emit()
@@ -314,19 +340,32 @@ static func _exercise_last_killer(browser: Control, results: VBoxContainer, quer
 		if not await _idle(tree, query):
 			return "Last killer source query"
 		if not _open_field(results, pvp_title) or not _open_field(results, killer_title):
-			return "recorded Last killer opens details"
+			return "recorded Last killer is selectable"
+		if browser.get_node("%ResultTitle").text != pvp_title:
+			return "Last killer waits for a record before navigating"
+		var origin: Dictionary = results._pages.back()
 		var end := Time.get_ticks_msec() + 6000
-		while results._pages.back().message == "STATUS_QUERYING" and Time.get_ticks_msec() < end:
+		while origin.reference_messages.values().has("STATUS_QUERYING") and Time.get_ticks_msec() < end:
 			await tree.process_frame
 		if source == "last-killer-source":
 			if not _open_field(results, browser.tr("FIELD_NAME")) or not _has_label(results, "Killer Fixture"):
 				return "Last killer opens the related character from the SDK"
 			back.pressed.emit()
-		elif not _has_label(results, browser.tr("STATUS_LINKED_CHARACTER_UNAVAILABLE")):
-			return "Last killer explains an unavailable record"
-		back.pressed.emit()
+			back.pressed.emit()
+			await tree.process_frame
+			focus = browser.get_viewport().gui_get_focus_owner()
+			if focus == null or not focus.accessibility_name.begins_with(killer_title + "."):
+				return "Last killer Back restores focus"
+		else:
+			if not _has_label(results, browser.tr("STATUS_LINKED_CHARACTER_UNAVAILABLE")):
+				return "Last killer explains an unavailable record inline"
+			if not _open_field(results, killer_title):
+				return "unavailable Last killer remains selectable"
+			focus = browser.get_viewport().gui_get_focus_owner()
+			if focus == null or focus.accessibility_name != killer_title:
+				return "unavailable Last killer highlights without offering details"
 		if browser.get_node("%ResultTitle").text != pvp_title or not browser._response.has("pvp"):
-			return "Last killer Back preserves the source PvP data"
+			return "Last killer preserves the source PvP data"
 	return ""
 
 
@@ -395,7 +434,9 @@ static func _find_choice(parent: Node, title: String) -> Button:
 static func _open_field(results: VBoxContainer, title: String) -> bool:
 	for row: Node in results.get_children():
 		for child: Node in row.get_children():
-			if child is Button and child.accessibility_name.begins_with(title + "."):
+			if child is Button and (
+				child.accessibility_name == title or child.accessibility_name.begins_with(title + ".")
+			):
 				child.pressed.emit()
 				return true
 	return false

@@ -30,6 +30,8 @@
         "id": 9007199254740993,
         "optional": null,
         "children": [{"id": 9007199254740997, "name": "Nested"}],
+        "empty_branch": {"values": [{}, [], {"missing": null, "blank": " "}]},
+        "mixed_branch": [{}, {"values": [0, false]}],
         "joined": {"sources": ["one", "two"]}
       }
     ],
