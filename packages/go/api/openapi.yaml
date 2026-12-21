@@ -676,7 +676,8 @@ paths:
                 type: string
           description: |
             An XML document from Census. Collection names determine record element
-            names. The document can also report a Census error.
+            names. Census can report an error with HTTP 200 and an error root
+            element, for example <error>No data found.</error>.
         default:
           description: HTTP error from Daybreak Census or its network infrastructure.
             The body can vary.
@@ -757,7 +758,8 @@ paths:
                 type: string
           description: |
             An XML document from Census. Collection names determine record element
-            names. The document can also report a Census error.
+            names. Census can report an error with HTTP 200 and an error root
+            element, for example <error>No data found.</error>.
         default:
           description: HTTP error from Daybreak Census or its network infrastructure.
             The body can vary.
@@ -839,7 +841,8 @@ paths:
                 type: string
           description: |
             An XML document from Census. Collection names determine record element
-            names. The document can also report a Census error.
+            names. Census can report an error with HTTP 200 and an error root
+            element, for example <error>No data found.</error>.
         default:
           description: HTTP error from Daybreak Census or its network infrastructure.
             The body can vary.
@@ -1039,7 +1042,8 @@ components:
             type: string
       description: |
         An XML document from Census. Collection names determine record element
-        names. The document can also report a Census error.
+        names. Census can report an error with HTTP 200 and an error root
+        element, for example <error>No data found.</error>.
     HttpError:
       description: HTTP error from Daybreak Census or its network infrastructure.
         The body can vary.
