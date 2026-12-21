@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from public_wire import fix_public_wire, fix_xml_wire, replace_generated_code
+from native_targets import generate_native
 
 IMAGE = "openapitools/openapi-generator-cli:v7.22.0"
 DART_IMAGE = "dart:3.14.4"
@@ -212,20 +213,23 @@ def main() -> None:
         )
         shutil.rmtree(staging / "dart-dio/.dart_tool")
 
-        for generator, title in GENERATORS.items():
+        native_targets = generate_native(command, staging, openapi / "sdk")
+        for generator, title in {**GENERATORS, **native_targets}.items():
             sdk = staging / generator
             overlay = openapi / "sdk" / generator
             if overlay.is_dir():
                 shutil.copytree(overlay, sdk, dirs_exist_ok=True)
-            (sdk / "README.md").write_text(
-                f"# Blackclaw for {title}\n\n"
-                "Generated client for the public Daybreak Census API.\n\n"
-                "- [Installation and usage](https://github.com/mozrin/blackclaw/wiki/Quickstart)\n"
-                f"- [Runnable example](../../examples/{generator}/)\n"
-                f"- [SDK reference](https://github.com/mozrin/blackclaw/wiki/SDK-{generator})\n"
-                "- [OpenAPI contract](../../openapi/census.yaml)\n",
-                encoding="utf-8",
-            )
+            readme = sdk / "README.md"
+            if not readme.exists() or generator in GENERATORS:
+                readme.write_text(
+                    f"# Blackclaw for {title}\n\n"
+                    "Generated client for the public Daybreak Census API.\n\n"
+                    "- [Installation and usage](https://github.com/mozrin/blackclaw/wiki/Quickstart)\n"
+                    f"- [Runnable example](../../examples/{generator}/)\n"
+                    f"- [SDK reference](https://github.com/mozrin/blackclaw/wiki/SDK-{generator})\n"
+                    "- [OpenAPI contract](../../openapi/census.yaml)\n",
+                    encoding="utf-8",
+                )
             prepare_package(sdk)
             destination = packages / generator
             if destination.exists():

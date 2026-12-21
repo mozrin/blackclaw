@@ -27,6 +27,7 @@ def fix_public_wire(staging: Path) -> None:
         dart_api, "      method: r'GET',", "      method: r'GET',\n      responseType: ResponseType.plain,",
         4,
     )
+    replace_generated_code(dart_api, "await _dio.request<Object>(", "await _dio.request<String>(", 4)
     dart_index = staging / "dart-dio/lib/blackclaw_census.dart"
     dart_index.write_text(
         dart_index.read_text(encoding="utf-8") + "\nexport 'src/read/census_client.dart';\n",
@@ -35,7 +36,7 @@ def fix_public_wire(staging: Path) -> None:
     replace_generated_code(
         dart_api,
         "deserialize<Map<String, Object>, Object>(rawData, 'Map<String, Object>', growable: true)",
-        "Map<String, Object?>.from(decodeJson(rawData as String) as Map)",
+        "Map<String, Object?>.from(decodeJson(rawData) as Map)",
         4,
     )
     replace_generated_code(dart_api, "Map<String, Object>", "Map<String, Object?>", 16)

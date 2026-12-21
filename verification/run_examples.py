@@ -12,6 +12,10 @@ from fixture_server import CensusFixtureHandler
 
 ROOT = Path(__file__).resolve().parent.parent
 COPY_WORKSPACE = "mkdir /tmp/fixture && cp -r /work/packages /work/examples /tmp/fixture"
+NATIVE_DEPS = (
+    "apt-get update -qq && apt-get install -y -qq build-essential cmake pkg-config libcurl4-openssl-dev libjansson-dev"
+)
+DOTNET_IMAGE = "mcr.microsoft.com/dotnet/sdk:10.0-noble"
 EXAMPLES = {
     "dart": ("dart:3.14.4", f"{COPY_WORKSPACE} && cd /tmp/fixture/examples/dart-dio && dart pub get && dart run main.dart"),
     "go": ("golang:1.27.3", "cd /work/verification/go && go test ./... && cd /work/examples/go && go run ."),
@@ -28,6 +32,25 @@ EXAMPLES = {
         "node:24-alpine",
         f"{COPY_WORKSPACE} && cd /tmp/fixture/packages/typescript-axios && npm install --ignore-scripts && "
         "npm run build && cd /tmp/fixture/examples/typescript-axios && node main.ts",
+    ),
+    "c": (
+        "debian:bookworm-slim",
+        f"{NATIVE_DEPS} && cmake -S /work/examples/c -B /tmp/build && cmake --build /tmp/build && "
+        "cmake --install /tmp/build/blackclaw --prefix /tmp/install && /tmp/build/blackclaw-c-example",
+    ),
+    "cpp": (
+        "debian:bookworm-slim",
+        f"{NATIVE_DEPS} && cmake -S /work/examples/cpp -B /tmp/build && cmake --build /tmp/build && "
+        "cmake --install /tmp/build/blackclaw --prefix /tmp/install && /tmp/build/blackclaw-cpp-example",
+    ),
+    "csharp": (
+        DOTNET_IMAGE,
+        f"{COPY_WORKSPACE} && cd /tmp/fixture && dotnet pack -o /tmp/dist packages/csharp/Blackclaw.Census.csproj && "
+        "dotnet run --project examples/csharp/Example.csproj",
+    ),
+    "vbnet": (
+        DOTNET_IMAGE,
+        f"{COPY_WORKSPACE} && cd /tmp/fixture && dotnet run --project examples/vbnet/Example.vbproj",
     ),
 }
 

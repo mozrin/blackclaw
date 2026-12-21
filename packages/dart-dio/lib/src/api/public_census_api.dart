@@ -63,7 +63,7 @@ class PublicCensusApi {
       ...?query,
     };
 
-    final _response = await _dio.request<Object>(
+    final _response = await _dio.request<String>(
       _path,
       options: _options,
       queryParameters: _queryParameters,
@@ -76,7 +76,7 @@ class PublicCensusApi {
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -139,7 +139,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(ra
       validateStatus: validateStatus,
     );
 
-    final _response = await _dio.request<Object>(
+    final _response = await _dio.request<String>(
       _path,
       options: _options,
       cancelToken: cancelToken,
@@ -151,7 +151,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(ra
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -224,7 +224,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(ra
       ...?query,
     };
 
-    final _response = await _dio.request<Object>(
+    final _response = await _dio.request<String>(
       _path,
       options: _options,
       queryParameters: _queryParameters,
@@ -237,7 +237,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(ra
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -308,7 +308,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(ra
       ...?query,
     };
 
-    final _response = await _dio.request<Object>(
+    final _response = await _dio.request<String>(
       _path,
       options: _options,
       queryParameters: _queryParameters,
@@ -321,7 +321,7 @@ _responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(ra
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData as String) as Map);
+_responseData = rawData == null ? null : Map<String, Object?>.from(decodeJson(rawData) as Map);
 
     } catch (error, stackTrace) {
       throw DioException(
