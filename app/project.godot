@@ -11,8 +11,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]
 
-window/size/viewport_width=400
-window/size/viewport_height=680
+window/size/viewport_width=360
+window/size/viewport_height=700
 window/size/window_width_override=1180
 window/size/window_height_override=780
 window/stretch/mode="canvas_items"
@@ -21,7 +21,7 @@ window/handheld/orientation=6
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://i18n/en.po", "res://i18n/th.po", "res://i18n/ar.po")
+locale/translations=PackedStringArray("res://i18n/en.po", "res://i18n/th.po", "res://i18n/vi.po", "res://i18n/id.po", "res://i18n/ms.po", "res://i18n/fil.po", "res://i18n/my.po", "res://i18n/km.po", "res://i18n/lo.po", "res://i18n/zh_CN.po", "res://i18n/ja.po", "res://i18n/ko.po", "res://i18n/hi.po", "res://i18n/bn.po", "res://i18n/ar.po", "res://i18n/es.po", "res://i18n/pt_BR.po", "res://i18n/fr.po", "res://i18n/de.po", "res://i18n/ru.po")
 locale/fallback="en"
 
 [rendering]

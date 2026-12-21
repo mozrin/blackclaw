@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Изучите перепись"
+
+msgid "QUERY_HEADING"
+msgstr "Создание запроса"
+
+msgid "SERVICE_ID"
+msgstr "Идентификатор услуги"
+
+msgid "NAMESPACE"
+msgstr "Источник игровых данных"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Выберите пространство имен"
+
+msgid "DISCOVER"
+msgstr "Найти коллекции"
+
+msgid "COLLECTION"
+msgstr "Коллекция"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Обнаруженные коллекции"
+
+msgid "FILTERS"
+msgstr "Фильтры и параметры переписи"
+
+msgid "FILTER_HINT"
+msgstr "Введите одну пару поле=значение в каждой строке."
+
+msgid "RUN_QUERY"
+msgstr "Поиск"
+
+msgid "RESULTS"
+msgstr "Результаты"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Предыдущий"
+
+msgid "NEXT"
+msgstr "Далее"
+
+msgid "COPY_JSON"
+msgstr "Копировать JSON"
+
+msgid "FIELD"
+msgstr "Поле"
+
+msgid "VALUE"
+msgstr "Значение"
+
+msgid "ARRAY"
+msgstr "Массив"
+
+msgid "OBJECT"
+msgstr "Объект"
+
+msgid "LANGUAGE"
+msgstr "Язык"
+
+msgid "STATUS_IDLE"
+msgstr "Запустите запрос, чтобы проверить его ответ."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Знакомство с коллекциями…"
+
+msgid "STATUS_QUERYING"
+msgstr "Ждем переписи населения…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Найдено коллекций: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Возвращенные записи: %d · Смещение: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Введите пространство имен для обнаружения коллекций."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Введите пространство имен и коллекцию."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Проверьте фильтр на линии %d. Используйте поле=значение и оставьте нумерацию страниц для элементов управления страницы."
+
+msgid "STATUS_HTTP"
+msgstr "Перепись вернула HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "Перепись отклонила запрос. Проверьте идентификатор службы и запрос."
+
+msgid "STATUS_INVALID"
+msgstr "Перепись дала неожиданный документ."
+
+msgid "STATUS_NETWORK"
+msgstr "Не удалось связаться с переписью. Проверьте соединение и повторите попытку."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Результат отправлен в буфер обмена."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Находите персонажей, предметы и игровые записи."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Найти персонажа"
+
+msgid "GUIDE_ITEM"
+msgstr "Найти предмет"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Найти турнир"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Пользовательское пространство имен"
+
+msgid "OPERATION"
+msgstr "Что получить"
+
+msgid "OP_QUERY"
+msgstr "Просмотреть записи"
+
+msgid "OP_LOOKUP"
+msgstr "Найти по ID"
+
+msgid "OP_COUNT"
+msgstr "Подсчитать совпадения"
+
+msgid "OP_XML_QUERY"
+msgstr "Запрос в формате XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Найти запись в формате XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Считать как XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Откройте для себя коллекции в формате XML"
+
+msgid "OP_IMAGE"
+msgstr "Посмотреть общедоступное изображение переписи населения"
+
+msgid "OP_EVENTS"
+msgstr "Следите за событиями PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Идентификатор записи"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Попробуйте пример записи"
+
+msgid "ASSET_PATH"
+msgstr "Путь к общедоступному изображению"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Идентификаторы персонажей"
+
+msgid "EVENT_WORLDS"
+msgstr "Идентификаторы мира"
+
+msgid "EVENT_NAMES"
+msgstr "Названия событий"
+
+msgid "EVENT_HINT"
+msgstr "Введите хотя бы один персонаж или идентификатор мира. Разделяйте несколько значений запятыми."
+
+msgid "ADVANCED"
+msgstr "Расширенные параметры"
+
+msgid "PROJECTION"
+msgstr "Поля для отображения"
+
+msgid "SORT"
+msgstr "Сортировать по"
+
+msgid "JOIN"
+msgstr "Присоединяйтесь"
+
+msgid "RESOLVE"
+msgstr "Решить"
+
+msgid "PAGE_SIZE"
+msgstr "Записей на странице"
+
+msgid "DISCOVER_SHORT"
+msgstr "Коллекции"
+
+msgid "COPY_RESULT"
+msgstr "Копировать"
+
+msgid "LOAD_IMAGE"
+msgstr "Загрузить изображение"
+
+msgid "LOOKUP_RECORD"
+msgstr "Найти запись"
+
+msgid "START_EVENTS"
+msgstr "Начать трансляцию"
+
+msgid "STOP_EVENTS"
+msgstr "Остановить трансляцию"
+
+msgid "STATUS_NEED_ID"
+msgstr "Введите идентификатор записи или попробуйте пример."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Введите путь к общедоступному изображению из записи переписи населения."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Введите положительное количество записей на странице."
+
+msgid "STATUS_EMPTY"
+msgstr "Нет соответствующих записей. Попробуйте другой идентификатор или настройте фильтры."
+
+msgid "STATUS_RECORD"
+msgstr "Запись найдена."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Ответ получен. Откройте поля ниже, чтобы проверить его."
+
+msgid "STATUS_COUNT"
+msgstr "Соответствующие записи: %s"
+
+msgid "STATUS_XML"
+msgstr "XML-ответ получен."
+
+msgid "STATUS_IMAGE"
+msgstr "Общедоступное изображение загружено. Копия включает его адрес."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Это изображение не может быть отображено. Попробуйте путь PNG, JPEG или WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Census не поддерживает эту операцию для сбора данных."
+
+msgid "STATUS_REQUEST"
+msgstr "Проверьте выбранную операцию и ее поля."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Выберите платформу PlanetSide 2 для потоковой передачи событий."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Введите хотя бы один персонаж или идентификатор мира."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Подключение к PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Подписался. Ожидание события…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Остановка потока…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Трансляция событий закрыта."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "Прямой эфир · Получены сообщения %d"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Уровень или звание %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Показать изображение записи"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Запись изображения загружена. Полная запись все еще доступна."
+
+msgid "HOME"
+msgstr "Главная"
+
+msgid "SEARCH_TITLE"
+msgstr "Найдите игровые данные"
+
+msgid "BACK"
+msgstr "Назад"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Вернуться к поиску"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Вернуться к результатам"
+
+msgid "DONE"
+msgstr "Готово"
+
+msgid "SEARCH_DETAILS"
+msgstr "Детали поиска"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Уровень или звание %s"
+
+msgid "LIST_ENTRY"
+msgstr "Запись %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Соответствующие записи"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Об этом ответе"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Поле переписи: %s. Описание отсутствует."
+
+msgid "MORE_FIELDS"
+msgstr "Показать больше"
+
+msgid "NOTHING_LISTED"
+msgstr "Ничего не указано"
+
+msgid "VIEW_DETAILS"
+msgstr "Посмотреть детали"
+
+msgid "NO_VALUE"
+msgstr "Значение не указано"
+
+msgid "EMPTY_TEXT"
+msgstr "Пустой"
+
+msgid "YES"
+msgstr "Да"
+
+msgid "NO"
+msgstr "Нет"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "Идентификатор базы данных персонажей"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II изначально использовал этот номер вместе с идентификатором сервера для идентификации персонажа. Используйте общедоступный идентификатор персонажа для поиска здесь."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Вторичные ремесленные навыки"
+
+msgid "FIELD_TRADES"
+msgstr "Ремесленные навыки"
+
+msgid "FIELD_STATS"
+msgstr "Атрибуты персонажа"
+
+msgid "FIELD_STATISTICS"
+msgstr "Итоги и рекорды игрового процесса"
+
+msgid "FIELD_PVP"
+msgstr "Бой между игроками"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Альтернативные достижения"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Заказаны альтернативные достижения"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Оборудование"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Внешний вид оборудования"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Текущее крепление"
+
+msgid "FIELD_MOUNTS"
+msgstr "Маунты"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Текущий знакомый"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Знакомые"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Крепление используется для внешнего вида"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Знакомый используется для внешнего вида"
+
+msgid "FIELD_LOCATION"
+msgstr "Информация о сервере"
+
+msgid "FIELD_SERVER_ID"
+msgstr "Идентификатор сервера"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Время сыграно"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Общее время игры в секундах."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Временная метка переписи населения"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Последнее обновление"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Время, зафиксированное переписью населения, в секундах с 1 января 1970 г. по всемирному координированному времени."
+
+msgid "FIELD_PROFILE"
+msgstr "Профиль персонажа"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Сопротивление урону"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Фамилия"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Имя"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Имя, используемое для поиска без учета регистра"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Отображаемое имя"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Идентификатор персонажа"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Идентификатор предмета"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Публичный идентификатор"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Используйте этот номер для поиска персонажа в переписи населения."
+
+msgid "FIELD_GUILD_ID"
+msgstr "Идентификатор гильдии"
+
+msgid "FIELD_LEVEL"
+msgstr "Уровень"
+
+msgid "FIELD_NAME"
+msgstr "Имя"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Опыт"
+
+msgid "FIELD_SKILLS"
+msgstr "Навыки"
+
+msgid "FIELD_GUILD"
+msgstr "Гильдия"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Достижения"
+
+msgid "FIELD_QUESTS"
+msgstr "Квесты"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Описание"
+
+msgid "FIELD_SPELLS"
+msgstr "Заклинания"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Подземелья"
+
+msgid "FIELD_SERVER"
+msgstr "Сервер"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Публичная видимость"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "Значение 1 означает, что сведения о персонаже общедоступны."
+
+msgid "FIELD_VERSION"
+msgstr "Запись версии"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Собственные наемники"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Биография"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Коллекции"
+
+msgid "FIELD_ASCENSION"
+msgstr "Классы вознесения"
+
+msgid "FIELD_HOUSES"
+msgstr "Жилье"
+
+msgid "FIELD_FACTIONS"
+msgstr "Фракции"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Языки"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Информация об аккаунте"
+
+msgid "FIELD_ARENA"
+msgstr "Результаты арены"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Записать контрольную сумму"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Число, которое помогает обнаружить изменения в записи."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Количество матчей"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Другой…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Другая…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Выберите коллекцию"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Выбрать %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Персонажи"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Предметы"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Турниры"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Не удалось загрузить коллекции. Повторите попытку или введите название."
+
+msgid "COLLECTION_INFO"
+msgstr "Об этой коллекции"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Название переписи: %s. Если вы введете его в разделе «Другое», используйте именно это имя."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Публичные профили игроков, включая имена и прогресс, если игра их разделяет."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Предметы, доступные в игре, с такими подробностями, как имя, описание и категория, если они доступны."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Запланированные турниры Magic Online и подробности их проведения."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Игроки сторон могут присоединиться к игре."

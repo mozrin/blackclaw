@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "探索人口普查"
+
+msgid "QUERY_HEADING"
+msgstr "构建查询"
+
+msgid "SERVICE_ID"
+msgstr "服务编号"
+
+msgid "NAMESPACE"
+msgstr "游戏数据来源"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "选择一个命名空间"
+
+msgid "DISCOVER"
+msgstr "查找收藏"
+
+msgid "COLLECTION"
+msgstr "收藏"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "发现的收藏品"
+
+msgid "FILTERS"
+msgstr "过滤器和普查选项"
+
+msgid "FILTER_HINT"
+msgstr "每行输入一个字段=值对。"
+
+msgid "RUN_QUERY"
+msgstr "搜索"
+
+msgid "RESULTS"
+msgstr "结果"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "上一页"
+
+msgid "NEXT"
+msgstr "下一步"
+
+msgid "COPY_JSON"
+msgstr "复制 JSON"
+
+msgid "FIELD"
+msgstr "领域"
+
+msgid "VALUE"
+msgstr "价值"
+
+msgid "ARRAY"
+msgstr "数组"
+
+msgid "OBJECT"
+msgstr "对象"
+
+msgid "LANGUAGE"
+msgstr "语言"
+
+msgid "STATUS_IDLE"
+msgstr "运行查询以检查其响应。"
+
+msgid "STATUS_DISCOVERING"
+msgstr "发现收藏……"
+
+msgid "STATUS_QUERYING"
+msgstr "等待人口普查..."
+
+msgid "STATUS_COLLECTIONS"
+msgstr "找到的藏品：%d"
+
+msgid "STATUS_RETURNED"
+msgstr "返回的记录：%d · 偏移量：%d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "输入命名空间以发现集合。"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "输入命名空间和集合。"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "检查 %d 线上的过滤器。使用 field=value 并将分页留给页面控件。"
+
+msgid "STATUS_HTTP"
+msgstr "人口普查返回 HTTP %d。"
+
+msgid "STATUS_CENSUS"
+msgstr "人口普查局拒绝了这一请求。检查服务ID并查询。"
+
+msgid "STATUS_INVALID"
+msgstr "人口普查返回了一份意外的文件。"
+
+msgid "STATUS_NETWORK"
+msgstr "无法到达人口普查。检查连接并重试。"
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "结果发送到剪贴板。"
+
+msgid "HERO_DESCRIPTION"
+msgstr "查找角色、物品和游戏记录。"
+
+msgid "GUIDE_CHARACTER"
+msgstr "寻找一个角色"
+
+msgid "GUIDE_ITEM"
+msgstr "查找商品"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "查找锦标赛"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "自定义命名空间"
+
+msgid "OPERATION"
+msgstr "检索什么"
+
+msgid "OP_QUERY"
+msgstr "浏览记录"
+
+msgid "OP_LOOKUP"
+msgstr "按 ID 查找"
+
+msgid "OP_COUNT"
+msgstr "统计匹配数"
+
+msgid "OP_XML_QUERY"
+msgstr "以 XML 形式查询"
+
+msgid "OP_XML_LOOKUP"
+msgstr "查找 XML 格式的记录"
+
+msgid "OP_XML_COUNT"
+msgstr "计为 XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "发现 XML 形式的集合"
+
+msgid "OP_IMAGE"
+msgstr "查看公共人口普查图像"
+
+msgid "OP_EVENTS"
+msgstr "观看 PlanetSide 活动"
+
+msgid "RECORD_ID"
+msgstr "记录ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "尝试一个示例记录"
+
+msgid "ASSET_PATH"
+msgstr "公共图片路径"
+
+msgid "EVENT_CHARACTERS"
+msgstr "角色 ID"
+
+msgid "EVENT_WORLDS"
+msgstr "世界 ID"
+
+msgid "EVENT_NAMES"
+msgstr "活动名称"
+
+msgid "EVENT_HINT"
+msgstr "输入至少一个角色或世界 ID。用逗号分隔多个值。"
+
+msgid "ADVANCED"
+msgstr "高级选项"
+
+msgid "PROJECTION"
+msgstr "要显示的字段"
+
+msgid "SORT"
+msgstr "排序依据"
+
+msgid "JOIN"
+msgstr "加入"
+
+msgid "RESOLVE"
+msgstr "解决"
+
+msgid "PAGE_SIZE"
+msgstr "每页记录数"
+
+msgid "DISCOVER_SHORT"
+msgstr "收藏"
+
+msgid "COPY_RESULT"
+msgstr "复制"
+
+msgid "LOAD_IMAGE"
+msgstr "加载图片"
+
+msgid "LOOKUP_RECORD"
+msgstr "查找记录"
+
+msgid "START_EVENTS"
+msgstr "开始直播"
+
+msgid "STOP_EVENTS"
+msgstr "停止串流"
+
+msgid "STATUS_NEED_ID"
+msgstr "输入记录 ID 或尝试示例。"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "输入人口普查记录中的公共图像路径。"
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "每页输入正数记录。"
+
+msgid "STATUS_EMPTY"
+msgstr "没有匹配记录。尝试其他 ID 或调整您的过滤器。"
+
+msgid "STATUS_RECORD"
+msgstr "找到记录。"
+
+msgid "STATUS_DOCUMENT"
+msgstr "收到回复。打开下面的字段进行检查。"
+
+msgid "STATUS_COUNT"
+msgstr "匹配记录：%s"
+
+msgid "STATUS_XML"
+msgstr "收到 XML 响应。"
+
+msgid "STATUS_IMAGE"
+msgstr "公共图像已加载。副本包括其地址。"
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "无法显示该图像。尝试使用 PNG、JPEG 或 WebP 路径。"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Census 不支持集合的此操作。"
+
+msgid "STATUS_REQUEST"
+msgstr "检查所选操作及其字段。"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "选择用于事件流的 PlanetSide 2 平台。"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "输入至少一个角色或世界 ID。"
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "正在连接到 PlanetSide..."
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "已订阅。等待活动..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "停止流..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "事件流已关闭。"
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "直播·收到%d消息"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · 级别或等级 %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "显示记录图像"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "记录加载的图像。完整的记录仍然可用。"
+
+msgid "HOME"
+msgstr "首页"
+
+msgid "SEARCH_TITLE"
+msgstr "查找游戏数据"
+
+msgid "BACK"
+msgstr "返回"
+
+msgid "BACK_TO_SEARCH"
+msgstr "返回搜索"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "返回结果"
+
+msgid "DONE"
+msgstr "完成"
+
+msgid "SEARCH_DETAILS"
+msgstr "搜索详情"
+
+msgid "CHARACTER_LEVEL"
+msgstr "级别或等级 %s"
+
+msgid "LIST_ENTRY"
+msgstr "条目 %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "匹配记录"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "关于此回应"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "人口普查字段：%s。没有可用的描述。"
+
+msgid "MORE_FIELDS"
+msgstr "显示更多"
+
+msgid "NOTHING_LISTED"
+msgstr "没有列出任何内容"
+
+msgid "VIEW_DETAILS"
+msgstr "查看详情"
+
+msgid "NO_VALUE"
+msgstr "没有提供任何值"
+
+msgid "EMPTY_TEXT"
+msgstr "空白"
+
+msgid "YES"
+msgstr "是的"
+
+msgid "NO"
+msgstr "否"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "角色数据库ID"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "《无尽的任务 II》最初使用这个数字和服务器 ID 来识别角色。在此处使用公共角色 ID 进行查找。"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "二次制作技能"
+
+msgid "FIELD_TRADES"
+msgstr "制作技巧"
+
+msgid "FIELD_STATS"
+msgstr "人物属性"
+
+msgid "FIELD_STATISTICS"
+msgstr "游戏总数和记录"
+
+msgid "FIELD_PVP"
+msgstr "玩家对玩家的战斗"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "替代进步"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "有序替代进展"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "设备"
+
+msgid "FIELD_APPEARANCE"
+msgstr "外观设备"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "当前安装"
+
+msgid "FIELD_MOUNTS"
+msgstr "坐骑"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "目前熟悉的"
+
+msgid "FIELD_FAMILIARS"
+msgstr "熟人"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "用于外观的安装座"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "熟悉用于外观"
+
+msgid "FIELD_LOCATION"
+msgstr "服务器信息"
+
+msgid "FIELD_SERVER_ID"
+msgstr "服务器ID"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "播放时间"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "总播放时间（以秒为单位）。"
+
+msgid "FIELD_TIMESTAMP"
+msgstr "人口普查时间戳"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "最后更新"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "人口普查记录的时间，自 1970 年 1 月 1 日（UTC）以来的秒数。"
+
+msgid "FIELD_PROFILE"
+msgstr "人物简介"
+
+msgid "FIELD_RESISTANCES"
+msgstr "抗损伤能力"
+
+msgid "FIELD_LAST_NAME"
+msgstr "姓氏"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "名字"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "用于不区分大小写搜索的名称"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "显示名称"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "角色ID"
+
+msgid "FIELD_ITEM_ID"
+msgstr "商品编号"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "公共ID"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "使用此数字在人口普查中查找字符。"
+
+msgid "FIELD_GUILD_ID"
+msgstr "公会ID"
+
+msgid "FIELD_LEVEL"
+msgstr "等级"
+
+msgid "FIELD_NAME"
+msgstr "名称"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "经验"
+
+msgid "FIELD_SKILLS"
+msgstr "技能"
+
+msgid "FIELD_GUILD"
+msgstr "公会"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "成就"
+
+msgid "FIELD_QUESTS"
+msgstr "任务"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "描述"
+
+msgid "FIELD_SPELLS"
+msgstr "法术"
+
+msgid "FIELD_DUNGEONS"
+msgstr "地下城"
+
+msgid "FIELD_SERVER"
+msgstr "服务器"
+
+msgid "FIELD_VISIBILITY"
+msgstr "公众知名度"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "值为 1 表示角色的详细信息是公开的。"
+
+msgid "FIELD_VERSION"
+msgstr "录音版本"
+
+msgid "FIELD_MERCENARIES"
+msgstr "拥有雇佣兵"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "传记"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "收藏"
+
+msgid "FIELD_ASCENSION"
+msgstr "提升课程"
+
+msgid "FIELD_HOUSES"
+msgstr "住房"
+
+msgid "FIELD_FACTIONS"
+msgstr "派系"
+
+msgid "FIELD_LANGUAGES"
+msgstr "语言"
+
+msgid "FIELD_ACCOUNT"
+msgstr "账户信息"
+
+msgid "FIELD_ARENA"
+msgstr "竞技场结果"
+
+msgid "FIELD_CHECKSUM"
+msgstr "记录校验和"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "有助于检测记录更改的数字。"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "比赛次数"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "其他…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "其他…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "选择数据集"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "选择 %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "角色"
+
+msgid "COLLECTION_ITEMS"
+msgstr "物品"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "赛事"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "无法加载数据集。请重试，或输入数据集名称。"
+
+msgid "COLLECTION_INFO"
+msgstr "关于这个系列"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "人口普查名称：%s。如果您在“其他”下输入该名称，请使用该确切名称。"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "公开玩家档案，包括游戏分享的姓名和进度。"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "游戏中可用的物品，包括名称、描述和类别（如果可用）等详细信息。"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "已安排的万智牌在线锦标赛及其赛事详情。"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "双方玩家都可以加入游戏。"

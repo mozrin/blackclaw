@@ -1,71 +1,123 @@
 extends RefCounted
-## Creates the shared visual styles used by the Census browser.
+## Creates a high-contrast interface theme using the selected game's accent.
 
-const SURFACE := Color("#131f2b")
-const INPUT := Color("#0e1822")
-const OUTLINE := Color("#344a59")
-const TEXT := Color("#edf4f8")
-const MUTED := Color("#adc0cb")
-const ACCENT := Color("#78e3bd")
-const FOCUS := Color("#b2f5dc")
+const INK := Color("#0c1220")
+const SURFACE := Color("#141e30")
+const INPUT := Color("#0d1727")
+const OUTLINE := Color("#35435b")
+const TEXT := Color("#f1f5fd")
+const MUTED := Color("#bac7da")
 const THAI := preload("res://fonts/noto_sans_thai.ttf")
 const ARABIC := preload("res://fonts/noto_sans_arabic.ttf")
 
 
-static func create() -> Theme:
+static func create(accent: Color) -> Theme:
 	var result := Theme.new()
 	var font := FontVariation.new()
 	font.base_font = ThemeDB.fallback_font
+	font.spacing_top = -6
+	font.spacing_bottom = -5
 	font.fallbacks.assign([THAI, ARABIC])
+	font.fallbacks.append(preload("res://fonts/noto_sans_bengali.ttf"))
+	font.fallbacks.append(preload("res://fonts/noto_sans_devanagari.ttf"))
+	font.fallbacks.append(preload("res://fonts/noto_sans_khmer.ttf"))
+	font.fallbacks.append(preload("res://fonts/noto_sans_lao.ttf"))
+	font.fallbacks.append(preload("res://fonts/noto_sans_myanmar.ttf"))
+	font.fallbacks.append(preload("res://fonts/noto_sans_cjk.otf"))
 	result.default_font = font
 	result.default_font_size = 16
 	result.set_color("font_color", "Label", TEXT)
-	for kind: String in ["Button", "OptionButton"]:
-		result.set_font_size("font_size", kind, 16)
+	var focus := _box(Color.TRANSPARENT, accent.lightened(0.22), 0)
+	focus.set_border_width_all(2)
+	for kind: String in ["Button", "OptionButton", "MenuButton"]:
 		result.set_color("font_color", kind, TEXT)
 		result.set_color("font_hover_color", kind, TEXT)
-		result.set_color("font_disabled_color", kind, Color("#93a5b2"))
-		result.set_stylebox("normal", kind, _box(Color("#203443"), OUTLINE))
-		result.set_stylebox("hover", kind, _box(Color("#294b5a"), ACCENT))
-		result.set_stylebox("pressed", kind, _box(Color("#325768"), ACCENT))
+		result.set_color("font_disabled_color", kind, Color("#92a0b7"))
+		result.set_stylebox("normal", kind, _box(Color("#23324a"), OUTLINE))
+		result.set_stylebox("hover", kind, _box(Color("#2a3a55"), accent))
+		result.set_stylebox("pressed", kind, _box(Color("#354561"), accent))
 		result.set_stylebox("disabled", kind, _box(SURFACE, OUTLINE))
-		result.set_stylebox("focus", kind, _outline())
+		result.set_stylebox("focus", kind, focus)
 	for kind: String in ["LineEdit", "TextEdit"]:
 		result.set_color("font_color", kind, TEXT)
 		result.set_color("font_placeholder_color", kind, MUTED)
-		result.set_color("caret_color", kind, ACCENT)
+		result.set_color("caret_color", kind, accent)
 		result.set_stylebox("normal", kind, _box(INPUT, OUTLINE))
-		result.set_stylebox("focus", kind, _outline())
-	result.set_stylebox("panel", "PanelContainer", _box(SURFACE, OUTLINE, 16))
-	result.set_color("font_color", "Tree", TEXT)
-	result.set_color("guide_color", "Tree", OUTLINE)
-	result.set_stylebox("panel", "Tree", _box(INPUT, OUTLINE))
-	result.set_stylebox("focus", "Tree", _outline())
+		result.set_stylebox("read_only", kind, _box(INPUT, OUTLINE))
+		result.set_stylebox("focus", kind, focus)
+	result.set_stylebox("panel", "PanelContainer", _box(SURFACE, OUTLINE, 15, 14))
+	result.set_stylebox("panel", "PopupMenu", _box(SURFACE, OUTLINE, 5))
+	result.set_stylebox("hover", "PopupMenu", _box(Color("#2a3a55"), accent))
+	result.set_color("font_color", "PopupMenu", TEXT)
+	result.set_constant("v_separation", "PopupMenu", 12)
+
 	result.set_type_variation("PrimaryAction", "Button")
-	result.set_color("font_color", "PrimaryAction", Color("#102820"))
-	result.set_color("font_hover_color", "PrimaryAction", Color("#102820"))
-	result.set_color("font_pressed_color", "PrimaryAction", Color("#102820"))
-	result.set_stylebox("normal", "PrimaryAction", _box(ACCENT, ACCENT))
-	result.set_stylebox("hover", "PrimaryAction", _box(FOCUS, FOCUS))
-	result.set_stylebox("pressed", "PrimaryAction", _box(Color("#60cba5"), ACCENT))
-	result.set_type_variation("SecondaryText", "Label")
-	result.set_color("font_color", "SecondaryText", MUTED)
-	result.set_font_size("font_size", "SecondaryText", 14)
+	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		result.set_color(state, "PrimaryAction", INK)
+	result.set_stylebox("normal", "PrimaryAction", _box(accent, accent))
+	result.set_stylebox("hover", "PrimaryAction", _box(accent.lightened(0.15), accent))
+	result.set_stylebox("pressed", "PrimaryAction", _box(accent.darkened(0.08), accent))
+	result.set_type_variation("GameCard", "Button")
+	result.set_stylebox("normal", "GameCard", _box(INK, OUTLINE, 0))
+	result.set_stylebox("hover", "GameCard", _box(INK, accent.lightened(0.25), 0))
+	var selected := _box(INK, accent, 0)
+	selected.set_border_width_all(2)
+	result.set_stylebox("pressed", "GameCard", selected)
+	result.set_stylebox("focus", "GameCard", focus)
+	result.set_type_variation("TopBar", "PanelContainer")
+	result.set_stylebox("panel", "TopBar", _box(INK, OUTLINE, 4, 0))
+	result.set_type_variation("FooterBar", "PanelContainer")
+	var footer := _box(INK, OUTLINE, 3, 0)
+	footer.set_content_margin(SIDE_LEFT, 10)
+	footer.set_content_margin(SIDE_RIGHT, 10)
+	result.set_stylebox("panel", "FooterBar", footer)
+	_label(result, "FooterText", 11, MUTED)
+	result.set_type_variation("StatusPanel", "PanelContainer")
+	result.set_stylebox("panel", "StatusPanel", _box(Color("#192941"), OUTLINE, 9))
+	result.set_type_variation("FullResult", "PanelContainer")
+	result.set_stylebox("panel", "FullResult", StyleBoxEmpty.new())
+	result.set_type_variation("RecordLink", "Button")
+	result.set_stylebox("normal", "RecordLink", StyleBoxEmpty.new())
+	result.set_stylebox("hover", "RecordLink", _box(Color(accent, 0.09), accent, 0, 3))
+	result.set_stylebox("pressed", "RecordLink", _box(Color(accent, 0.16), accent, 0, 3))
+	result.set_type_variation("RecordLinkPanel", "PanelContainer")
+	result.set_stylebox("panel", "RecordLinkPanel", _record_row(Color("#192a40"), OUTLINE))
+	result.set_type_variation("RecordValuePanel", "PanelContainer")
+	result.set_stylebox("panel", "RecordValuePanel", _record_row(Color("#101b2b"), OUTLINE))
+	_label(result, "RecordField", 17, TEXT)
+	_label(result, "RecordValue", 17, accent.lightened(0.2))
+	_label(result, "RecordHint", 14, MUTED)
+	_label(result, "RecordArrow", 22, accent)
+	_label(result, "BrandText", 23, TEXT)
+	_label(result, "DisplayTitle", 38, TEXT)
+	_label(result, "HeroText", 15, TEXT)
+	_label(result, "SectionTitle", 23, TEXT)
+	_label(result, "FieldLabel", 14, MUTED)
+	_label(result, "AccentText", 16, accent)
+	_label(result, "StatusText", 15, TEXT)
+	_label(result, "RequestText", 13, MUTED)
+	_label(result, "SecondaryText", 14, MUTED)
 	return result
 
 
-static func _box(background: Color, edge: Color, padding: int = 10) -> StyleBoxFlat:
+static func _label(theme: Theme, style: String, size: int, color: Color) -> void:
+	theme.set_type_variation(style, "Label")
+	theme.set_font_size("font_size", style, size)
+	theme.set_color("font_color", style, color)
+
+
+static func _box(background: Color, edge: Color, padding: int = 10, radius: int = 8) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.bg_color = background
 	box.border_color = edge
 	box.set_border_width_all(1)
-	box.set_corner_radius_all(8)
+	box.set_corner_radius_all(radius)
 	for side: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		box.set_content_margin(side, padding)
 	return box
 
-
-static func _outline() -> StyleBoxFlat:
-	var box := _box(Color.TRANSPARENT, FOCUS, 0)
-	box.set_border_width_all(2)
-	return box
+static func _record_row(background: Color, edge: Color) -> StyleBoxFlat:
+	var style := _box(background, edge, 10, 3)
+	style.set_border_width_all(0)
+	style.border_width_bottom = 1
+	return style

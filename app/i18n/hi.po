@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "जनगणना का अन्वेषण करें"
+
+msgid "QUERY_HEADING"
+msgstr "एक क्वेरी बनाएं"
+
+msgid "SERVICE_ID"
+msgstr "सेवा आईडी"
+
+msgid "NAMESPACE"
+msgstr "गेम डेटा का स्रोत"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "एक नामस्थान चुनें"
+
+msgid "DISCOVER"
+msgstr "संग्रह खोजें"
+
+msgid "COLLECTION"
+msgstr "संग्रह"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "खोजे गए संग्रह"
+
+msgid "FILTERS"
+msgstr "फ़िल्टर और जनगणना विकल्प"
+
+msgid "FILTER_HINT"
+msgstr "प्रति पंक्ति एक फ़ील्ड=मान युग्म दर्ज करें।"
+
+msgid "RUN_QUERY"
+msgstr "खोजें"
+
+msgid "RESULTS"
+msgstr "परिणाम"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "पिछला"
+
+msgid "NEXT"
+msgstr "अगला"
+
+msgid "COPY_JSON"
+msgstr "JSON कॉपी करें"
+
+msgid "FIELD"
+msgstr "मैदान"
+
+msgid "VALUE"
+msgstr "मूल्य"
+
+msgid "ARRAY"
+msgstr "सारणी"
+
+msgid "OBJECT"
+msgstr "वस्तु"
+
+msgid "LANGUAGE"
+msgstr "भाषा"
+
+msgid "STATUS_IDLE"
+msgstr "इसकी प्रतिक्रिया का निरीक्षण करने के लिए एक क्वेरी चलाएँ।"
+
+msgid "STATUS_DISCOVERING"
+msgstr "संग्रह खोजा जा रहा है..."
+
+msgid "STATUS_QUERYING"
+msgstr "जनगणना की प्रतीक्षा में..."
+
+msgid "STATUS_COLLECTIONS"
+msgstr "संग्रह मिले: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "रिकॉर्ड लौटाए गए: %d · ऑफसेट: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "संग्रह खोजने के लिए एक नामस्थान दर्ज करें।"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "एक नामस्थान और संग्रह दर्ज करें."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "लाइन %d पर फ़िल्टर की जाँच करें। फ़ील्ड=वैल्यू का उपयोग करें और पेजिनेशन को पृष्ठ नियंत्रणों पर छोड़ दें।"
+
+msgid "STATUS_HTTP"
+msgstr "जनगणना ने HTTP %d लौटाया।"
+
+msgid "STATUS_CENSUS"
+msgstr "जनगणना ने अनुरोध अस्वीकार कर दिया। सेवा आईडी और क्वेरी जांचें."
+
+msgid "STATUS_INVALID"
+msgstr "जनगणना ने एक अप्रत्याशित दस्तावेज़ लौटाया।"
+
+msgid "STATUS_NETWORK"
+msgstr "जनगणना तक नहीं पहुंच सके. कनेक्शन की जाँच करें और पुनः प्रयास करें।"
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "परिणाम क्लिपबोर्ड पर भेजा गया."
+
+msgid "HERO_DESCRIPTION"
+msgstr "पात्र, आइटम और गेम रिकॉर्ड ढूंढें।"
+
+msgid "GUIDE_CHARACTER"
+msgstr "एक पात्र खोजें"
+
+msgid "GUIDE_ITEM"
+msgstr "एक वस्तु खोजें"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "एक टूर्नामेंट खोजें"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "कस्टम नेमस्पेस"
+
+msgid "OPERATION"
+msgstr "क्या पुनर्प्राप्त करना है"
+
+msgid "OP_QUERY"
+msgstr "रिकॉर्ड देखें"
+
+msgid "OP_LOOKUP"
+msgstr "ID से ढूँढें"
+
+msgid "OP_COUNT"
+msgstr "मिलते रिकॉर्ड गिनें"
+
+msgid "OP_XML_QUERY"
+msgstr "XML के रूप में क्वेरी करें"
+
+msgid "OP_XML_LOOKUP"
+msgstr "XML के रूप में एक रिकॉर्ड ढूंढें"
+
+msgid "OP_XML_COUNT"
+msgstr "XML के रूप में गणना करें"
+
+msgid "OP_XML_DISCOVER"
+msgstr "XML के रूप में संग्रह खोजें"
+
+msgid "OP_IMAGE"
+msgstr "सार्वजनिक जनगणना छवि देखें"
+
+msgid "OP_EVENTS"
+msgstr "प्लैनेटसाइड इवेंट देखें"
+
+msgid "RECORD_ID"
+msgstr "रिकॉर्ड आईडी"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "एक उदाहरण रिकॉर्ड आज़माएँ"
+
+msgid "ASSET_PATH"
+msgstr "सार्वजनिक छवि पथ"
+
+msgid "EVENT_CHARACTERS"
+msgstr "चरित्र पहचान पत्र"
+
+msgid "EVENT_WORLDS"
+msgstr "विश्व आईडी"
+
+msgid "EVENT_NAMES"
+msgstr "घटना के नाम"
+
+msgid "EVENT_HINT"
+msgstr "कम से कम एक वर्ण या विश्व आईडी दर्ज करें. एकाधिक मानों को अल्पविराम से अलग करें."
+
+msgid "ADVANCED"
+msgstr "उन्नत विकल्प"
+
+msgid "PROJECTION"
+msgstr "दिखाने के लिए फ़ील्ड"
+
+msgid "SORT"
+msgstr "क्रमबद्ध करें"
+
+msgid "JOIN"
+msgstr "सम्मिलित हों"
+
+msgid "RESOLVE"
+msgstr "समाधान करें"
+
+msgid "PAGE_SIZE"
+msgstr "प्रति पृष्ठ रिकार्ड"
+
+msgid "DISCOVER_SHORT"
+msgstr "संग्रह"
+
+msgid "COPY_RESULT"
+msgstr "प्रतिलिपि"
+
+msgid "LOAD_IMAGE"
+msgstr "छवि लोड करें"
+
+msgid "LOOKUP_RECORD"
+msgstr "रिकॉर्ड खोजें"
+
+msgid "START_EVENTS"
+msgstr "स्ट्रीम प्रारंभ करें"
+
+msgid "STOP_EVENTS"
+msgstr "स्ट्रीम बंद करो"
+
+msgid "STATUS_NEED_ID"
+msgstr "एक रिकॉर्ड आईडी दर्ज करें या उदाहरण आज़माएँ।"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "जनगणना रिकॉर्ड से सार्वजनिक छवि पथ दर्ज करें।"
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "प्रति पृष्ठ रिकॉर्ड्स की सकारात्मक संख्या दर्ज करें।"
+
+msgid "STATUS_EMPTY"
+msgstr "कोई मेल खाता रिकॉर्ड नहीं. कोई अन्य आईडी आज़माएं या अपने फ़िल्टर समायोजित करें।"
+
+msgid "STATUS_RECORD"
+msgstr "रिकॉर्ड मिला."
+
+msgid "STATUS_DOCUMENT"
+msgstr "प्रतिक्रिया प्राप्त हुई. इसका निरीक्षण करने के लिए नीचे दिए गए फ़ील्ड खोलें।"
+
+msgid "STATUS_COUNT"
+msgstr "मिलान रिकॉर्ड: %s"
+
+msgid "STATUS_XML"
+msgstr "XML प्रतिक्रिया प्राप्त हुई."
+
+msgid "STATUS_IMAGE"
+msgstr "सार्वजनिक छवि लोड की गई. प्रतिलिपि में इसका पता शामिल है।"
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "यह छवि प्रदर्शित नहीं की जा सकी. PNG, JPEG, या WebP पथ आज़माएँ।"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "जनगणना संग्रह के लिए इस ऑपरेशन का समर्थन नहीं करती."
+
+msgid "STATUS_REQUEST"
+msgstr "चयनित ऑपरेशन और उसके फ़ील्ड की जाँच करें।"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "इवेंट स्ट्रीम के लिए प्लैनेटसाइड 2 प्लेटफ़ॉर्म चुनें।"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "कम से कम एक वर्ण या विश्व आईडी दर्ज करें."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "प्लैनेटसाइड से कनेक्ट हो रहा है…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "सदस्यता ली. किसी इवेंट की प्रतीक्षा में..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "धारा को रोकना..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "इवेंट स्ट्रीम बंद हो गई."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "लाइव · %d संदेश प्राप्त हुए"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · स्तर या रैंक %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "रिकॉर्ड छवि दिखाएँ"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "रिकॉर्ड छवि लोड की गई. पूरा रिकॉर्ड अभी भी उपलब्ध है."
+
+msgid "HOME"
+msgstr "घर"
+
+msgid "SEARCH_TITLE"
+msgstr "गेम डेटा ढूंढें"
+
+msgid "BACK"
+msgstr "वापस"
+
+msgid "BACK_TO_SEARCH"
+msgstr "खोज पर वापस जाएँ"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "परिणामों पर लौटें"
+
+msgid "DONE"
+msgstr "हो गया"
+
+msgid "SEARCH_DETAILS"
+msgstr "विवरण खोजें"
+
+msgid "CHARACTER_LEVEL"
+msgstr "स्तर या रैंक %s"
+
+msgid "LIST_ENTRY"
+msgstr "प्रवेश %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "अभिलेखों का मिलान"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "इस प्रतिक्रिया के बारे में"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "जनगणना क्षेत्र: %s. कोई विवरण उपलब्ध नहीं है."
+
+msgid "MORE_FIELDS"
+msgstr "और दिखाएँ"
+
+msgid "NOTHING_LISTED"
+msgstr "कुछ भी सूचीबद्ध नहीं"
+
+msgid "VIEW_DETAILS"
+msgstr "विवरण देखें"
+
+msgid "NO_VALUE"
+msgstr "कोई मूल्य प्रदान नहीं किया गया"
+
+msgid "EMPTY_TEXT"
+msgstr "रिक्त"
+
+msgid "YES"
+msgstr "हाँ"
+
+msgid "NO"
+msgstr "नहीं"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "कैरेक्टर डेटाबेस आईडी"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "एवरक्वेस्ट II ने मूल रूप से एक चरित्र की पहचान करने के लिए सर्वर आईडी के साथ इस नंबर का उपयोग किया था। यहां लुकअप के लिए सार्वजनिक चरित्र आईडी का उपयोग करें।"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "माध्यमिक शिल्प कौशल"
+
+msgid "FIELD_TRADES"
+msgstr "शिल्प कौशल"
+
+msgid "FIELD_STATS"
+msgstr "चरित्र गुण"
+
+msgid "FIELD_STATISTICS"
+msgstr "गेमप्ले के कुल योग और रिकॉर्ड"
+
+msgid "FIELD_PVP"
+msgstr "खिलाड़ी-बनाम-खिलाड़ी मुकाबला"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "वैकल्पिक प्रगति"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "वैकल्पिक प्रगति का आदेश दिया"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "उपकरण"
+
+msgid "FIELD_APPEARANCE"
+msgstr "दिखावटउपकरण"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "वर्तमान माउंट"
+
+msgid "FIELD_MOUNTS"
+msgstr "माउंट"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "वर्तमान परिचित"
+
+msgid "FIELD_FAMILIARS"
+msgstr "परिचित"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "दिखावे के लिए माउंट का उपयोग किया जाता है"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "दिखावे के लिए परिचित का प्रयोग किया जाता है"
+
+msgid "FIELD_LOCATION"
+msgstr "सर्वर जानकारी"
+
+msgid "FIELD_SERVER_ID"
+msgstr "सर्वर आईडी"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "समय खेला"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "खेला गया कुल समय, सेकंड में."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "जनगणना टाइमस्टैम्प"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "आखिरी अपडेट"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "जनगणना द्वारा दर्ज किया गया समय, 1 जनवरी 1970 यूटीसी के बाद से सेकंड में।"
+
+msgid "FIELD_PROFILE"
+msgstr "चरित्र प्रोफ़ाइल"
+
+msgid "FIELD_RESISTANCES"
+msgstr "क्षति प्रतिरोध"
+
+msgid "FIELD_LAST_NAME"
+msgstr "अंतिम नाम"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "पहला नाम"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "केस-असंवेदनशील खोजों के लिए उपयोग किया जाने वाला नाम"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "प्रदर्शन नाम"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "चरित्र पहचान"
+
+msgid "FIELD_ITEM_ID"
+msgstr "आइटम आईडी"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "सार्वजनिक आईडी"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "जनगणना में चरित्र को देखने के लिए इस संख्या का उपयोग करें।"
+
+msgid "FIELD_GUILD_ID"
+msgstr "गिल्ड आईडी"
+
+msgid "FIELD_LEVEL"
+msgstr "स्तर"
+
+msgid "FIELD_NAME"
+msgstr "नाम"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "अनुभव"
+
+msgid "FIELD_SKILLS"
+msgstr "कौशल"
+
+msgid "FIELD_GUILD"
+msgstr "गिल्ड"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "उपलब्धियाँ"
+
+msgid "FIELD_QUESTS"
+msgstr "खोज"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "विवरण"
+
+msgid "FIELD_SPELLS"
+msgstr "मंत्र"
+
+msgid "FIELD_DUNGEONS"
+msgstr "कालकोठरी"
+
+msgid "FIELD_SERVER"
+msgstr "सर्वर"
+
+msgid "FIELD_VISIBILITY"
+msgstr "सार्वजनिक दृश्यता"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "1 के मान का मतलब है कि चरित्र का विवरण सार्वजनिक है।"
+
+msgid "FIELD_VERSION"
+msgstr "रिकार्ड संस्करण"
+
+msgid "FIELD_MERCENARIES"
+msgstr "स्वामित्व वाले भाड़े के सैनिक"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "जीवनी"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "संग्रह"
+
+msgid "FIELD_ASCENSION"
+msgstr "आरोहण कक्षाएं"
+
+msgid "FIELD_HOUSES"
+msgstr "आवास"
+
+msgid "FIELD_FACTIONS"
+msgstr "गुट"
+
+msgid "FIELD_LANGUAGES"
+msgstr "भाषाएँ"
+
+msgid "FIELD_ACCOUNT"
+msgstr "खाते की जानकारी"
+
+msgid "FIELD_ARENA"
+msgstr "अखाड़ा परिणाम"
+
+msgid "FIELD_CHECKSUM"
+msgstr "चेकसम रिकॉर्ड करें"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "एक संख्या जो रिकॉर्ड में परिवर्तनों का पता लगाने में मदद करती है।"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "मैचों की संख्या"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "अन्य…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "अन्य…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "डेटा संग्रह चुनें"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "%s चुनें"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "पात्र"
+
+msgid "COLLECTION_ITEMS"
+msgstr "आइटम"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "टूर्नामेंट"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "संग्रह लोड नहीं हो सके। दोबारा कोशिश करें या संग्रह का नाम दर्ज करें।"
+
+msgid "COLLECTION_INFO"
+msgstr "इस संग्रह के बारे में"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "जनगणना का नाम: %s. यदि आप इसे अन्य के अंतर्गत दर्ज करते हैं, तो इसी सटीक नाम का उपयोग करें।"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "सार्वजनिक खिलाड़ी प्रोफ़ाइल, जिसमें नाम और प्रगति शामिल है जहां खेल उन्हें साझा करता है।"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "खेल में उपलब्ध आइटम, उपलब्ध होने पर नाम, विवरण और श्रेणी जैसे विवरण के साथ।"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "शेड्यूल किए गए मैजिक ऑनलाइन टूर्नामेंट और उनके इवेंट विवरण।"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "पक्ष के खिलाड़ी खेल में शामिल हो सकते हैं।"

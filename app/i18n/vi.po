@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Khám phá điều tra dân số"
+
+msgid "QUERY_HEADING"
+msgstr "Xây dựng một truy vấn"
+
+msgid "SERVICE_ID"
+msgstr "ID dịch vụ"
+
+msgid "NAMESPACE"
+msgstr "Nguồn dữ liệu trò chơi"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Chọn một không gian tên"
+
+msgid "DISCOVER"
+msgstr "Tìm bộ sưu tập"
+
+msgid "COLLECTION"
+msgstr "Bộ sưu tập"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Bộ sưu tập được khám phá"
+
+msgid "FILTERS"
+msgstr "Tùy chọn bộ lọc và điều tra dân số"
+
+msgid "FILTER_HINT"
+msgstr "Nhập một cặp trường=giá trị trên mỗi dòng."
+
+msgid "RUN_QUERY"
+msgstr "Tìm kiếm"
+
+msgid "RESULTS"
+msgstr "Kết quả"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "trước đó"
+
+msgid "NEXT"
+msgstr "Tiếp theo"
+
+msgid "COPY_JSON"
+msgstr "Sao chép JSON"
+
+msgid "FIELD"
+msgstr "trường"
+
+msgid "VALUE"
+msgstr "Giá trị"
+
+msgid "ARRAY"
+msgstr "Mảng"
+
+msgid "OBJECT"
+msgstr "Đối tượng"
+
+msgid "LANGUAGE"
+msgstr "Ngôn ngữ"
+
+msgid "STATUS_IDLE"
+msgstr "Chạy một truy vấn để kiểm tra phản hồi của nó."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Đang khám phá bộ sưu tập…"
+
+msgid "STATUS_QUERYING"
+msgstr "Đang chờ điều tra dân số…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Bộ sưu tập được tìm thấy: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Bản ghi được trả về: %d · Offset: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Nhập một không gian tên để khám phá các bộ sưu tập."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Nhập một không gian tên và bộ sưu tập."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Kiểm tra bộ lọc trên dòng %d. Sử dụng field=value và để lại việc phân trang cho các điều khiển trang."
+
+msgid "STATUS_HTTP"
+msgstr "Điều tra dân số trả về HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "Điều tra dân số đã từ chối yêu cầu. Kiểm tra ID dịch vụ và truy vấn."
+
+msgid "STATUS_INVALID"
+msgstr "Điều tra dân số trả về một tài liệu bất ngờ."
+
+msgid "STATUS_NETWORK"
+msgstr "Không thể đạt được điều tra dân số. Hãy kiểm tra kết nối và thử lại."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Kết quả được gửi vào clipboard."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Tìm nhân vật, vật phẩm và hồ sơ trò chơi."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Tìm một nhân vật"
+
+msgid "GUIDE_ITEM"
+msgstr "Tìm một mục"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Tìm một giải đấu"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Không gian tên tùy chỉnh"
+
+msgid "OPERATION"
+msgstr "Những gì cần lấy lại"
+
+msgid "OP_QUERY"
+msgstr "Duyệt dữ liệu"
+
+msgid "OP_LOOKUP"
+msgstr "Tìm theo ID"
+
+msgid "OP_COUNT"
+msgstr "Đếm kết quả"
+
+msgid "OP_XML_QUERY"
+msgstr "Truy vấn dưới dạng XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Tìm bản ghi dưới dạng XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Tính dưới dạng XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Khám phá các bộ sưu tập dưới dạng XML"
+
+msgid "OP_IMAGE"
+msgstr "Xem hình ảnh điều tra dân số công cộng"
+
+msgid "OP_EVENTS"
+msgstr "Xem các sự kiện PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "ID hồ sơ"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Hãy thử một bản ghi ví dụ"
+
+msgid "ASSET_PATH"
+msgstr "Đường dẫn hình ảnh công khai"
+
+msgid "EVENT_CHARACTERS"
+msgstr "ID nhân vật"
+
+msgid "EVENT_WORLDS"
+msgstr "ID thế giới"
+
+msgid "EVENT_NAMES"
+msgstr "Tên sự kiện"
+
+msgid "EVENT_HINT"
+msgstr "Nhập ít nhất một ký tự hoặc ID thế giới. Phân tách nhiều giá trị bằng dấu phẩy."
+
+msgid "ADVANCED"
+msgstr "Tùy chọn nâng cao"
+
+msgid "PROJECTION"
+msgstr "Các trường để hiển thị"
+
+msgid "SORT"
+msgstr "Sắp xếp theo"
+
+msgid "JOIN"
+msgstr "Tham gia"
+
+msgid "RESOLVE"
+msgstr "giải quyết"
+
+msgid "PAGE_SIZE"
+msgstr "Bản ghi trên mỗi trang"
+
+msgid "DISCOVER_SHORT"
+msgstr "Bộ sưu tập"
+
+msgid "COPY_RESULT"
+msgstr "Sao chép"
+
+msgid "LOAD_IMAGE"
+msgstr "Tải hình ảnh"
+
+msgid "LOOKUP_RECORD"
+msgstr "Tìm bản ghi"
+
+msgid "START_EVENTS"
+msgstr "Bắt đầu luồng"
+
+msgid "STOP_EVENTS"
+msgstr "Dừng luồng"
+
+msgid "STATUS_NEED_ID"
+msgstr "Nhập ID bản ghi hoặc thử ví dụ."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Nhập đường dẫn hình ảnh công khai từ bản ghi Điều tra dân số."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Nhập số lượng bản ghi dương trên mỗi trang."
+
+msgid "STATUS_EMPTY"
+msgstr "Không có hồ sơ phù hợp. Hãy thử một ID khác hoặc điều chỉnh bộ lọc của bạn."
+
+msgid "STATUS_RECORD"
+msgstr "Đã tìm thấy bản ghi."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Đã nhận được phản hồi. Mở các trường bên dưới để kiểm tra nó."
+
+msgid "STATUS_COUNT"
+msgstr "Bản ghi phù hợp: %s"
+
+msgid "STATUS_XML"
+msgstr "Đã nhận được phản hồi XML."
+
+msgid "STATUS_IMAGE"
+msgstr "Đã tải hình ảnh công khai. Bản sao bao gồm địa chỉ của nó."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Hình ảnh này không thể được hiển thị. Hãy thử đường dẫn PNG, JPEG hoặc WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Điều tra dân số không hỗ trợ hoạt động này cho bộ sưu tập."
+
+msgid "STATUS_REQUEST"
+msgstr "Kiểm tra thao tác đã chọn và các trường của nó."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Chọn nền tảng PlanetSide 2 cho các luồng sự kiện."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Nhập ít nhất một ký tự hoặc ID thế giới."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Đang kết nối với PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Đã đăng ký. Đang chờ một sự kiện…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Đang dừng luồng…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Luồng sự kiện đã đóng."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "Trực tiếp · Đã nhận được tin nhắn %d"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Cấp hoặc xếp hạng %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Hiển thị hình ảnh ghi lại"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Ghi lại hình ảnh được tải. Hồ sơ đầy đủ vẫn còn có sẵn."
+
+msgid "HOME"
+msgstr "Trang chủ"
+
+msgid "SEARCH_TITLE"
+msgstr "Tìm dữ liệu trò chơi"
+
+msgid "BACK"
+msgstr "Quay lại"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Quay lại tìm kiếm"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Quay lại kết quả"
+
+msgid "DONE"
+msgstr "Xong"
+
+msgid "SEARCH_DETAILS"
+msgstr "Tìm kiếm chi tiết"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Cấp độ hoặc cấp bậc %s"
+
+msgid "LIST_ENTRY"
+msgstr "Mục nhập %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Bản ghi phù hợp"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Về phản hồi này"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Trường điều tra dân số: %s. Không có mô tả có sẵn."
+
+msgid "MORE_FIELDS"
+msgstr "Hiển thị thêm"
+
+msgid "NOTHING_LISTED"
+msgstr "Không có gì được liệt kê"
+
+msgid "VIEW_DETAILS"
+msgstr "Xem chi tiết"
+
+msgid "NO_VALUE"
+msgstr "Không có giá trị được cung cấp"
+
+msgid "EMPTY_TEXT"
+msgstr "trống"
+
+msgid "YES"
+msgstr "Có"
+
+msgid "NO"
+msgstr "Không"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID cơ sở dữ liệu ký tự"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II ban đầu sử dụng số này cùng với ID máy chủ để xác định một ký tự. Sử dụng ID ký tự công khai để tra cứu tại đây."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Kỹ năng chế tạo thứ cấp"
+
+msgid "FIELD_TRADES"
+msgstr "Kỹ năng chế tạo"
+
+msgid "FIELD_STATS"
+msgstr "Thuộc tính nhân vật"
+
+msgid "FIELD_STATISTICS"
+msgstr "Tổng số và kỷ lục trò chơi"
+
+msgid "FIELD_PVP"
+msgstr "Trận chiến giữa người chơi với người chơi"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Những tiến bộ thay thế"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Đặt hàng các tiến bộ thay thế"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Thiết bị"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Thiết bị ngoại hình"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Gắn kết hiện tại"
+
+msgid "FIELD_MOUNTS"
+msgstr "Gắn kết"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Hiện tại quen thuộc"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Người quen"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Mount được sử dụng cho sự xuất hiện"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Quen thuộc được sử dụng cho sự xuất hiện"
+
+msgid "FIELD_LOCATION"
+msgstr "Thông tin máy chủ"
+
+msgid "FIELD_SERVER_ID"
+msgstr "Mã máy chủ"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Thời gian chơi"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Tổng thời gian đã chơi, tính bằng giây."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Dấu thời gian điều tra dân số"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Cập nhật lần cuối"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Thời gian được điều tra dân số ghi lại, tính bằng giây kể từ ngày 1 tháng 1 năm 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Hồ sơ nhân vật"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Khả năng chống sát thương"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Họ"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Tên"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Tên được sử dụng cho tìm kiếm không phân biệt chữ hoa chữ thường"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Tên hiển thị"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "ID ký tự"
+
+msgid "FIELD_ITEM_ID"
+msgstr "Mã mặt hàng"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "ID công khai"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Sử dụng số này để tra cứu ký tự trong Điều tra dân số."
+
+msgid "FIELD_GUILD_ID"
+msgstr "ID bang hội"
+
+msgid "FIELD_LEVEL"
+msgstr "Cấp độ"
+
+msgid "FIELD_NAME"
+msgstr "Tên"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Kinh nghiệm"
+
+msgid "FIELD_SKILLS"
+msgstr "Kỹ năng"
+
+msgid "FIELD_GUILD"
+msgstr "bang hội"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Thành tựu"
+
+msgid "FIELD_QUESTS"
+msgstr "Nhiệm vụ"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Mô tả"
+
+msgid "FIELD_SPELLS"
+msgstr "Phép thuật"
+
+msgid "FIELD_DUNGEONS"
+msgstr "ngục tối"
+
+msgid "FIELD_SERVER"
+msgstr "Máy chủ"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Khả năng hiển thị công khai"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "Giá trị 1 nghĩa là thông tin chi tiết của nhân vật được công khai."
+
+msgid "FIELD_VERSION"
+msgstr "Phiên bản ghi âm"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Lính đánh thuê thuộc sở hữu"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Tiểu sử"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Bộ sưu tập"
+
+msgid "FIELD_ASCENSION"
+msgstr "Lớp thăng thiên"
+
+msgid "FIELD_HOUSES"
+msgstr "Nhà ở"
+
+msgid "FIELD_FACTIONS"
+msgstr "Phe phái"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Ngôn ngữ"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Thông tin tài khoản"
+
+msgid "FIELD_ARENA"
+msgstr "Kết quả đấu trường"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Ghi lại tổng kiểm tra"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Một số giúp phát hiện những thay đổi đối với bản ghi."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Số trận đấu"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Khác…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Khác…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Chọn bộ dữ liệu"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Chọn %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Nhân vật"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Vật phẩm"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Giải đấu"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Không tải được danh sách. Thử lại hoặc nhập tên bộ dữ liệu."
+
+msgid "COLLECTION_INFO"
+msgstr "Về bộ sưu tập này"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Tên điều tra dân số: %s. Nếu bạn nhập nó trong phần Khác, hãy sử dụng tên chính xác này."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Hồ sơ người chơi công khai, bao gồm tên và tiến trình mà trò chơi chia sẻ chúng."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Các vật phẩm có sẵn trong trò chơi với các chi tiết như tên, mô tả và danh mục nếu có."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Các giải đấu Magic Online theo lịch trình và chi tiết sự kiện của chúng."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Các bên người chơi có thể tham gia vào trò chơi."

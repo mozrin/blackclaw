@@ -1,10 +1,20 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://browser/census_browser.gd" id="1"]
 [ext_resource type="Script" path="res://browser/response_tree/response_tree.gd" id="2"]
-[ext_resource type="Texture2D" path="res://addons/blackclaw_census/blackclaw_logo.png" id="3"]
+[ext_resource type="Texture2D" path="res://browser/browser_theme/home.png" id="3"]
+[ext_resource type="Texture2D" path="res://browser/browser_theme/languages.png" id="6"]
+[ext_resource type="Script" path="res://browser/game_gallery/game_gallery.gd" id="4"]
+
+[ext_resource type="Script" path="res://browser/browser_safe_area/browser_safe_area.gd" id="5"]
+[ext_resource type="Texture2D" path="res://browser/browser_theme/back.png" id="7"]
+
+[ext_resource type="Script" path="res://browser/collection_picker/collection_picker.gd" id="8"]
+
+[ext_resource type="Texture2D" path="res://browser/browser_theme/chevron_down.png" id="9"]
 
 [node name="CensusBrowser" type="Control"]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -17,210 +27,673 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.039, 0.064, 0.091, 1)
-
-[node name="Viewport" type="ScrollContainer" parent="."]
+grow_horizontal = 2
+grow_vertical = 2
 unique_name_in_owner = true
+mouse_filter = 2
+color = Color(0.035, 0.047, 0.08, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." node_paths=PackedStringArray("scroll")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+unique_name_in_owner = true
+script = ExtResource("5")
+scroll = NodePath("Screen/Viewport")
+
+[node name="Screen" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="SafeArea/Screen"]
+layout_mode = 2
+theme_type_variation = &"TopBar"
+
+[node name="Header" type="HBoxContainer" parent="SafeArea/Screen/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Back" type="Button" parent="SafeArea/Screen/TopBar/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(48, 48)
+icon = ExtResource("7")
+icon_alignment = 1
+mouse_default_cursor_shape = 2
+
+[node name="Home" type="Button" parent="SafeArea/Screen/TopBar/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+icon = ExtResource("3")
+icon_alignment = 1
+mouse_default_cursor_shape = 2
+
+[node name="Brand" type="Label" parent="SafeArea/Screen/TopBar/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+text = "Blackclaw"
+size_flags_horizontal = 3
+theme_type_variation = &"BrandText"
+text_overrun_behavior = 3
+
+[node name="Languages" type="MenuButton" parent="SafeArea/Screen/TopBar/Header"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+icon = ExtResource("6")
+icon_alignment = 1
+mouse_default_cursor_shape = 2
+
+[node name="Viewport" type="ScrollContainer" parent="SafeArea/Screen"]
+layout_mode = 2
+unique_name_in_owner = true
+size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Margin" type="MarginContainer" parent="Viewport"]
+[node name="PageMargin" type="MarginContainer" parent="SafeArea/Screen/Viewport"]
 layout_mode = 2
+unique_name_in_owner = true
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_bottom = 26
 
-[node name="Page" type="VBoxContainer" parent="Viewport/Margin"]
+[node name="Page" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Header" type="HBoxContainer" parent="Viewport/Margin/Page"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Mark" type="TextureRect" parent="Viewport/Margin/Page/Header"]
-custom_minimum_size = Vector2(43, 43)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("3")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Brand" type="Label" parent="Viewport/Margin/Page/Header"]
-layout_mode = 2
-text = "Blackclaw"
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 26
-
-[node name="Languages" type="OptionButton" parent="Viewport/Margin/Page/Header"]
+[node name="Hero" type="Control" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
 layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 44)
+custom_minimum_size = Vector2(0, 142)
+clip_contents = true
 
-[node name="Title" type="Label" parent="Viewport/Margin/Page"]
+[node name="HeroArt" type="TextureRect" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HeroShade" type="TextureRect" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+unique_name_in_owner = true
+mouse_filter = 2
+expand_mode = 1
+
+[node name="HeroPadding" type="MarginContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HeroText" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero/HeroPadding"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+mouse_filter = 2
+
+[node name="HeroTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Hero/HeroPadding/HeroText"]
 layout_mode = 2
 text = "BROWSER_TITLE"
-theme_override_font_sizes/font_size = 28
+unique_name_in_owner = true
+theme_type_variation = &"DisplayTitle"
 autowrap_mode = 3
 
-[node name="Body" type="BoxContainer" parent="Viewport/Margin/Page"]
+[node name="Games" type="GridContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
 layout_mode = 2
 unique_name_in_owner = true
-theme_override_constants/separation = 14
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+script = ExtResource("4")
 
-[node name="QueryPanel" type="PanelContainer" parent="Viewport/Margin/Page/Body"]
+[node name="Body" type="BoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+theme_override_constants/separation = 12
+unique_name_in_owner = true
+
+[node name="QueryPanel" type="PanelContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body"]
 layout_mode = 2
 unique_name_in_owner = true
 size_flags_vertical = 0
 
-[node name="Form" type="VBoxContainer" parent="Viewport/Margin/Page/Body/QueryPanel"]
+[node name="Form" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="QueryHeading" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "SEARCH_TITLE"
+theme_type_variation = &"SectionTitle"
+autowrap_mode = 3
+
+[node name="OperationLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "OPERATION"
+theme_type_variation = &"FieldLabel"
+text_overrun_behavior = 3
+
+[node name="Operation" type="OptionButton" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+fit_to_longest_item = false
+
+[node name="IdentifierFields" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 6
+unique_name_in_owner = true
+
+[node name="IdLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/IdentifierFields"]
+layout_mode = 2
+text = "RECORD_ID"
+theme_type_variation = &"FieldLabel"
+text_overrun_behavior = 3
+
+[node name="Identifier" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/IdentifierFields"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = ""
+text_direction = 1
+
+[node name="ExampleID" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/IdentifierFields"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "USE_EXAMPLE_ID"
+clip_text = true
+
+[node name="AssetFields" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 6
+unique_name_in_owner = true
+
+[node name="AssetLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/AssetFields"]
+layout_mode = 2
+text = "ASSET_PATH"
+theme_type_variation = &"FieldLabel"
+text_overrun_behavior = 3
+
+[node name="AssetPath" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/AssetFields"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "/files/ps2/images/static/5391.png"
+text_direction = 1
+
+[node name="EventFields" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 6
+unique_name_in_owner = true
+
+[node name="CharacterLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+text = "EVENT_CHARACTERS"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="EventCharacters" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = ""
+text_direction = 1
+
+[node name="WorldLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+text = "EVENT_WORLDS"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="EventWorlds" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = ""
+text_direction = 1
+
+[node name="EventNamesLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+text = "EVENT_NAMES"
+theme_type_variation = &"FieldLabel"
+text_overrun_behavior = 3
+
+[node name="EventNames" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "PlayerLogin"
+text_direction = 1
+
+[node name="EventHint" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/EventFields"]
+layout_mode = 2
+text = "EVENT_HINT"
+theme_type_variation = &"SecondaryText"
+autowrap_mode = 3
+
+[node name="RunActions" type="HBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Query" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form/RunActions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "RUN_QUERY"
+clip_text = true
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryAction"
+
+[node name="SearchStatus" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+theme_type_variation = &"StatusText"
+
+[node name="OpenResults" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+text = "RETURN_TO_RESULTS"
+custom_minimum_size = Vector2(0, 48)
+
+[node name="ScopeLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+text = "NAMESPACE"
+theme_type_variation = &"FieldLabel"
+text_overrun_behavior = 3
+
+[node name="Presets" type="OptionButton" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+fit_to_longest_item = false
+
+[node name="Namespace" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "ps2:v2"
+text_direction = 1
+
+[node name="CollectionLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "COLLECTION"
+theme_type_variation = &"FieldLabel"
+text_overrun_behavior = 3
+
+[node name="Collections" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+clip_text = true
+alignment = 0
+icon = ExtResource("9")
+icon_alignment = 2
+mouse_default_cursor_shape = 2
+
+[node name="Collection" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "faction"
+text_direction = 1
+
+[node name="AdvancedToggle" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/QueryPanel/Form"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "ADVANCED"
+clip_text = true
+
+[node name="ResultPanel" type="PanelContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body"]
+layout_mode = 2
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="Result" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="FormHeader" type="HBoxContainer" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="ResultTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
 layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="QueryHeading" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form/FormHeader"]
-layout_mode = 2
-text = "QUERY_HEADING"
-theme_override_font_sizes/font_size = 20
-size_flags_horizontal = 3
+text = "RESULTS"
+unique_name_in_owner = true
+theme_type_variation = &"SectionTitle"
 autowrap_mode = 3
 
-[node name="Query" type="Button" parent="Viewport/Margin/Page/Body/QueryPanel/Form/FormHeader"]
+[node name="StatusPanel" type="PanelContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
 layout_mode = 2
 unique_name_in_owner = true
-theme_type_variation = "PrimaryAction"
-text = "RUN_QUERY"
-custom_minimum_size = Vector2(0, 46)
+theme_type_variation = &"StatusPanel"
 
-[node name="ServiceLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="Status" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result/StatusPanel"]
+layout_mode = 2
+text = "STATUS_IDLE"
+unique_name_in_owner = true
+theme_type_variation = &"StatusText"
+autowrap_mode = 3
+
+[node name="Summary" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+text = ""
+unique_name_in_owner = true
+visible = false
+theme_type_variation = &"AccentText"
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Previous" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "PREVIOUS"
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "NEXT"
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="Copy" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "COPY_RESULT"
+clip_text = true
+size_flags_horizontal = 3
+
+[node name="OpenRequest" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result/Actions"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+clip_text = true
+size_flags_horizontal = 3
+text = "SEARCH_DETAILS"
+custom_minimum_size = Vector2(0, 48)
+
+[node name="RecordImage" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+text = "VIEW_RECORD_IMAGE"
+
+[node name="ResultImage" type="TextureRect" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 260)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="PauseEvents" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+text = "STOP_EVENTS"
+custom_minimum_size = Vector2(0, 48)
+
+[node name="Results" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result" node_paths=PackedStringArray("scroll")]
+layout_mode = 2
+unique_name_in_owner = true
+script = ExtResource("2")
+scroll = NodePath("../../../../../..")
+theme_override_constants/separation = 5
+visible = false
+
+[node name="RawText" type="RichTextLabel" parent="SafeArea/Screen/Viewport/PageMargin/Page/Body/ResultPanel/Result"]
+layout_mode = 2
+unique_name_in_owner = true
+fit_content = true
+scroll_active = false
+selection_enabled = true
+autowrap_mode = 3
+text_direction = 1
+visible = false
+
+[node name="AdvancedPage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 14
+
+[node name="AdvancedTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage"]
+layout_mode = 2
+text = "ADVANCED"
+theme_type_variation = &"SectionTitle"
+autowrap_mode = 3
+
+[node name="Advanced" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage"]
+layout_mode = 2
+theme_override_constants/separation = 6
+unique_name_in_owner = true
+
+[node name="ServiceLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 text = "SERVICE_ID"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
 
-[node name="Service" type="LineEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="Service" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 placeholder_text = "example"
+text_direction = 1
 secret = true
-custom_minimum_size = Vector2(0, 44)
 
-[node name="NamespaceLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="ProjectionLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "NAMESPACE"
+text = "PROJECTION"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
 
-[node name="Presets" type="OptionButton" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="Projection" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
-fit_to_longest_item = false
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "name,level"
+text_direction = 1
 
-[node name="Namespace" type="LineEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="SortLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SORT"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="Sort" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "level:-1"
+text_direction = 1
 
-[node name="Discover" type="Button" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="JoinLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "JOIN"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="Join" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
-text = "DISCOVER"
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "parent^list:1"
+text_direction = 1
 
-[node name="CollectionLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="ResolveLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "COLLECTION"
+text = "RESOLVE"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
 
-[node name="Collections" type="OptionButton" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="Resolve" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
-fit_to_longest_item = false
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "parent"
+text_direction = 1
 
-[node name="Collection" type="LineEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="PageSizeLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAGE_SIZE"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
+
+[node name="PageSize" type="LineEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "12"
+text_direction = 1
 
-[node name="FiltersLabel" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="FiltersLabel" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "FILTERS"
+theme_type_variation = &"FieldLabel"
+autowrap_mode = 3
 
-[node name="Filters" type="TextEdit" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="Filters" type="TextEdit" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
 layout_mode = 2
 unique_name_in_owner = true
 placeholder_text = "faction_id=1"
 wrap_mode = 1
-custom_minimum_size = Vector2(0, 84)
+text_direction = 1
+scroll_fit_content_width = false
+custom_minimum_size = Vector2(0, 106)
 
-[node name="FiltersHint" type="Label" parent="Viewport/Margin/Page/Body/QueryPanel/Form"]
+[node name="FiltersHint" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage/Advanced"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "FILTER_HINT"
-theme_type_variation = "SecondaryText"
+theme_type_variation = &"SecondaryText"
 autowrap_mode = 3
 
-[node name="ResultPanel" type="PanelContainer" parent="Viewport/Margin/Page/Body"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Result" type="VBoxContainer" parent="Viewport/Margin/Page/Body/ResultPanel"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="ResultTitle" type="Label" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
+[node name="AdvancedDone" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/AdvancedPage"]
 layout_mode = 2
 unique_name_in_owner = true
-text = "RESULTS"
-theme_override_font_sizes/font_size = 20
+text = "DONE"
+custom_minimum_size = Vector2(0, 50)
+theme_type_variation = &"PrimaryAction"
+
+[node name="RequestPage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
+layout_mode = 2
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 14
+
+[node name="RequestTitle" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/RequestPage"]
+layout_mode = 2
+text = "SEARCH_DETAILS"
+autowrap_mode = 3
+theme_type_variation = &"SectionTitle"
+
+[node name="Request" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/RequestPage"]
+layout_mode = 2
+text = ""
+auto_translate_mode = 2
+unique_name_in_owner = true
+text_direction = 1
+
+theme_type_variation = &"RequestText"
 autowrap_mode = 3
 
-[node name="Status" type="Label" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
+
+[node name="CollectionPage" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page"]
 layout_mode = 2
 unique_name_in_owner = true
-text = "STATUS_IDLE"
-theme_type_variation = "SecondaryText"
+visible = false
+theme_override_constants/separation = 8
+
+[node name="CollectionHeading" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/CollectionPage"]
+layout_mode = 2
+unique_name_in_owner = true
+theme_type_variation = &"SectionTitle"
 autowrap_mode = 3
 
-[node name="Actions" type="HBoxContainer" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Previous" type="Button" parent="Viewport/Margin/Page/Body/ResultPanel/Result/Actions"]
+[node name="CollectionFeedback" type="Label" parent="SafeArea/Screen/Viewport/PageMargin/Page/CollectionPage"]
 layout_mode = 2
 unique_name_in_owner = true
-text = "PREVIOUS"
-custom_minimum_size = Vector2(0, 44)
+theme_type_variation = &"StatusText"
+autowrap_mode = 3
+visible = false
+
+[node name="CollectionRetry" type="Button" parent="SafeArea/Screen/Viewport/PageMargin/Page/CollectionPage"]
+layout_mode = 2
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "DISCOVER"
+visible = false
+
+[node name="CollectionPicker" type="VBoxContainer" parent="SafeArea/Screen/Viewport/PageMargin/Page/CollectionPage" node_paths=PackedStringArray("scroll")]
+layout_mode = 2
+unique_name_in_owner = true
+theme_override_constants/separation = 4
+script = ExtResource("8")
+scroll = NodePath("../../../..")
+
+[node name="FooterBar" type="PanelContainer" parent="SafeArea/Screen"]
+layout_mode = 2
+layout_direction = 2
+theme_type_variation = &"FooterBar"
+
+[node name="Footer" type="HBoxContainer" parent="SafeArea/Screen/FooterBar"]
+layout_mode = 2
+
+[node name="Version" type="Label" parent="SafeArea/Screen/FooterBar/Footer"]
+layout_mode = 2
+unique_name_in_owner = true
+auto_translate_mode = 2
+theme_type_variation = &"FooterText"
 size_flags_horizontal = 3
 
-[node name="Next" type="Button" parent="Viewport/Margin/Page/Body/ResultPanel/Result/Actions"]
+[node name="Copyright" type="Label" parent="SafeArea/Screen/FooterBar/Footer"]
 layout_mode = 2
-unique_name_in_owner = true
-text = "NEXT"
-custom_minimum_size = Vector2(0, 44)
-size_flags_horizontal = 3
-
-[node name="Copy" type="Button" parent="Viewport/Margin/Page/Body/ResultPanel/Result/Actions"]
-layout_mode = 2
-unique_name_in_owner = true
-text = "COPY_JSON"
-custom_minimum_size = Vector2(0, 44)
-size_flags_horizontal = 3
-
-[node name="Results" type="Tree" parent="Viewport/Margin/Page/Body/ResultPanel/Result"]
-layout_mode = 2
-unique_name_in_owner = true
-columns = 2
-hide_root = true
-custom_minimum_size = Vector2(0, 360)
-size_flags_vertical = 3
-script = ExtResource("2")
+auto_translate_mode = 2
+text = "© 2026 Mozrin"
+theme_type_variation = &"FooterText"

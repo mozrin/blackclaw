@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Jelajahi Sensus"
+
+msgid "QUERY_HEADING"
+msgstr "Buat kueri"
+
+msgid "SERVICE_ID"
+msgstr "ID Layanan"
+
+msgid "NAMESPACE"
+msgstr "Sumber data game"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Pilih ruang nama"
+
+msgid "DISCOVER"
+msgstr "Temukan koleksi"
+
+msgid "COLLECTION"
+msgstr "Koleksi"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Koleksi yang ditemukan"
+
+msgid "FILTERS"
+msgstr "Opsi Filter dan Sensus"
+
+msgid "FILTER_HINT"
+msgstr "Masukkan satu pasangan bidang=nilai per baris."
+
+msgid "RUN_QUERY"
+msgstr "Cari"
+
+msgid "RESULTS"
+msgstr "Hasil"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Sebelumnya"
+
+msgid "NEXT"
+msgstr "Selanjutnya"
+
+msgid "COPY_JSON"
+msgstr "Salin JSON"
+
+msgid "FIELD"
+msgstr "Bidang"
+
+msgid "VALUE"
+msgstr "Nilai"
+
+msgid "ARRAY"
+msgstr "Himpunan"
+
+msgid "OBJECT"
+msgstr "Objek"
+
+msgid "LANGUAGE"
+msgstr "Bahasa"
+
+msgid "STATUS_IDLE"
+msgstr "Jalankan kueri untuk memeriksa responsnya."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Menemukan koleksi…"
+
+msgid "STATUS_QUERYING"
+msgstr "Menunggu Sensus…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Koleksi ditemukan: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Catatan yang dikembalikan: %d · Offset: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Masukkan namespace untuk menemukan koleksi."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Masukkan namespace dan koleksi."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Periksa filter pada saluran %d. Gunakan field=value dan serahkan penomoran halaman ke kontrol halaman."
+
+msgid "STATUS_HTTP"
+msgstr "Sensus mengembalikan HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "Sensus menolak permintaan tersebut. Periksa ID layanan dan kueri."
+
+msgid "STATUS_INVALID"
+msgstr "Sensus mengembalikan dokumen yang tidak terduga."
+
+msgid "STATUS_NETWORK"
+msgstr "Tidak dapat mencapai Sensus. Periksa koneksi dan coba lagi."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Hasil dikirim ke clipboard."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Temukan karakter, item, dan catatan permainan."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Temukan karakter"
+
+msgid "GUIDE_ITEM"
+msgstr "Temukan sebuah barang"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Temukan turnamen"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Ruang nama khusus"
+
+msgid "OPERATION"
+msgstr "Apa yang harus diambil"
+
+msgid "OP_QUERY"
+msgstr "Jelajahi data"
+
+msgid "OP_LOOKUP"
+msgstr "Cari berdasarkan ID"
+
+msgid "OP_COUNT"
+msgstr "Hitung hasil"
+
+msgid "OP_XML_QUERY"
+msgstr "Kueri sebagai XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Temukan catatan sebagai XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Hitung sebagai XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Temukan koleksi sebagai XML"
+
+msgid "OP_IMAGE"
+msgstr "Lihat gambar Sensus publik"
+
+msgid "OP_EVENTS"
+msgstr "Tonton acara PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Rekam ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Coba contoh rekaman"
+
+msgid "ASSET_PATH"
+msgstr "Jalur gambar publik"
+
+msgid "EVENT_CHARACTERS"
+msgstr "ID Karakter"
+
+msgid "EVENT_WORLDS"
+msgstr "ID Dunia"
+
+msgid "EVENT_NAMES"
+msgstr "Nama acara"
+
+msgid "EVENT_HINT"
+msgstr "Masukkan setidaknya satu karakter atau ID dunia. Pisahkan beberapa nilai dengan koma."
+
+msgid "ADVANCED"
+msgstr "Opsi lanjutan"
+
+msgid "PROJECTION"
+msgstr "Bidang untuk ditampilkan"
+
+msgid "SORT"
+msgstr "Urutkan berdasarkan"
+
+msgid "JOIN"
+msgstr "Bergabunglah"
+
+msgid "RESOLVE"
+msgstr "Putuskan"
+
+msgid "PAGE_SIZE"
+msgstr "Catatan per halaman"
+
+msgid "DISCOVER_SHORT"
+msgstr "Koleksi"
+
+msgid "COPY_RESULT"
+msgstr "Salin"
+
+msgid "LOAD_IMAGE"
+msgstr "Muat gambar"
+
+msgid "LOOKUP_RECORD"
+msgstr "Temukan catatan"
+
+msgid "START_EVENTS"
+msgstr "Mulai streaming"
+
+msgid "STOP_EVENTS"
+msgstr "Hentikan streaming"
+
+msgid "STATUS_NEED_ID"
+msgstr "Masukkan ID rekaman atau coba contohnya."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Masukkan jalur gambar publik dari catatan Sensus."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Masukkan jumlah rekaman positif per halaman."
+
+msgid "STATUS_EMPTY"
+msgstr "Tidak ada catatan yang cocok. Coba ID lain atau sesuaikan filter Anda."
+
+msgid "STATUS_RECORD"
+msgstr "Catatan ditemukan."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Tanggapan diterima. Buka bidang di bawah untuk memeriksanya."
+
+msgid "STATUS_COUNT"
+msgstr "Catatan yang cocok: %s"
+
+msgid "STATUS_XML"
+msgstr "Respons XML diterima."
+
+msgid "STATUS_IMAGE"
+msgstr "Gambar publik dimuat. Salinan termasuk alamatnya."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Gambar ini tidak dapat ditampilkan. Coba jalur PNG, JPEG, atau WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Sensus tidak mendukung operasi pengumpulan ini."
+
+msgid "STATUS_REQUEST"
+msgstr "Periksa operasi yang dipilih dan bidangnya."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Pilih platform PlanetSide 2 untuk streaming acara."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Masukkan setidaknya satu karakter atau ID dunia."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Menghubungkan ke PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Berlangganan. Menunggu acara…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Menghentikan aliran…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Aliran acara ditutup."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "Langsung · Pesan %d diterima"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Level atau peringkat %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Tampilkan gambar rekaman"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Rekam gambar dimuat. Catatan lengkapnya masih tersedia."
+
+msgid "HOME"
+msgstr "Rumah"
+
+msgid "SEARCH_TITLE"
+msgstr "Temukan data permainan"
+
+msgid "BACK"
+msgstr "Kembali"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Kembali ke pencarian"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Kembali ke hasil"
+
+msgid "DONE"
+msgstr "Selesai"
+
+msgid "SEARCH_DETAILS"
+msgstr "Detail pencarian"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Level atau peringkat %s"
+
+msgid "LIST_ENTRY"
+msgstr "Masuk %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Catatan yang cocok"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Tentang tanggapan ini"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Bidang sensus: %s. Tidak ada deskripsi yang tersedia."
+
+msgid "MORE_FIELDS"
+msgstr "Tampilkan lebih banyak"
+
+msgid "NOTHING_LISTED"
+msgstr "Tidak ada yang terdaftar"
+
+msgid "VIEW_DETAILS"
+msgstr "Lihat detailnya"
+
+msgid "NO_VALUE"
+msgstr "Tidak ada nilai yang diberikan"
+
+msgid "EMPTY_TEXT"
+msgstr "Kosong"
+
+msgid "YES"
+msgstr "Ya"
+
+msgid "NO"
+msgstr "Tidak"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID basis data karakter"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II awalnya menggunakan nomor ini bersama dengan ID server untuk mengidentifikasi karakter. Gunakan ID karakter publik untuk pencarian di sini."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Keterampilan kerajinan sekunder"
+
+msgid "FIELD_TRADES"
+msgstr "Keterampilan kerajinan"
+
+msgid "FIELD_STATS"
+msgstr "Atribut karakter"
+
+msgid "FIELD_STATISTICS"
+msgstr "Total dan rekor gameplay"
+
+msgid "FIELD_PVP"
+msgstr "Pertarungan pemain lawan pemain"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Kemajuan alternatif"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Memerintahkan kemajuan alternatif"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Peralatan"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Peralatan penampilan"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Pemasangan saat ini"
+
+msgid "FIELD_MOUNTS"
+msgstr "Gunung"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Familiar saat ini"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Familiar"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Mount digunakan untuk penampilan"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Familiar digunakan untuk penampilan"
+
+msgid "FIELD_LOCATION"
+msgstr "Informasi server"
+
+msgid "FIELD_SERVER_ID"
+msgstr "ID server"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Waktu dimainkan"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Total waktu diputar, dalam hitungan detik."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Stempel waktu sensus"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Pembaruan terakhir"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Waktu yang dicatat oleh Sensus, dalam hitungan detik sejak 1 Januari 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Profil karakter"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Resistensi terhadap kerusakan"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Nama belakang"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Nama depan"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Nama yang digunakan untuk penelusuran yang tidak peka huruf besar-kecil"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Nama tampilan"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "ID Karakter"
+
+msgid "FIELD_ITEM_ID"
+msgstr "ID barang"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "ID Publik"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Gunakan nomor ini untuk mencari karakter dalam Sensus."
+
+msgid "FIELD_GUILD_ID"
+msgstr "ID Serikat"
+
+msgid "FIELD_LEVEL"
+msgstr "Tingkat"
+
+msgid "FIELD_NAME"
+msgstr "Nama"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Pengalaman"
+
+msgid "FIELD_SKILLS"
+msgstr "Keterampilan"
+
+msgid "FIELD_GUILD"
+msgstr "Persekutuan"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Prestasi"
+
+msgid "FIELD_QUESTS"
+msgstr "Pencarian"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Deskripsi"
+
+msgid "FIELD_SPELLS"
+msgstr "Mantra"
+
+msgid "FIELD_DUNGEONS"
+msgstr "ruang bawah tanah"
+
+msgid "FIELD_SERVER"
+msgstr "pelayan"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Visibilitas publik"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "Nilai 1 berarti detail karakter bersifat publik."
+
+msgid "FIELD_VERSION"
+msgstr "Versi rekaman"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Tentara bayaran yang dimiliki"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Biografi"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Koleksi"
+
+msgid "FIELD_ASCENSION"
+msgstr "Kelas kenaikan"
+
+msgid "FIELD_HOUSES"
+msgstr "Perumahan"
+
+msgid "FIELD_FACTIONS"
+msgstr "Fraksi"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Bahasa"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Informasi akun"
+
+msgid "FIELD_ARENA"
+msgstr "Hasil arena"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Rekam checksum"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Nomor yang membantu mendeteksi perubahan pada catatan."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Jumlah pertandingan"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Lainnya…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Lainnya…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Pilih koleksi"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Pilih %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Karakter"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Item"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Turnamen"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Koleksi tidak dapat dimuat. Coba lagi atau masukkan nama koleksi."
+
+msgid "COLLECTION_INFO"
+msgstr "Tentang koleksi ini"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Nama sensus: %s. Jika Anda memasukkannya di bawah Lainnya, gunakan nama persis ini."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Profil pemain publik, termasuk nama dan kemajuan tempat game membagikannya."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Item tersedia dalam game, dengan detail seperti nama, deskripsi, dan kategori jika tersedia."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Turnamen Magic Online terjadwal dan detail acaranya."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Para pemain sampingan dapat bergabung dalam permainan."

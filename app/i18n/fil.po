@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: fil\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "Galugarin ang Census"
+
+msgid "QUERY_HEADING"
+msgstr "Bumuo ng isang query"
+
+msgid "SERVICE_ID"
+msgstr "ID ng Serbisyo"
+
+msgid "NAMESPACE"
+msgstr "Pinagmulan ng data ng laro"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Pumili ng namespace"
+
+msgid "DISCOVER"
+msgstr "Maghanap ng mga koleksyon"
+
+msgid "COLLECTION"
+msgstr "Koleksyon"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "Mga natuklasang koleksyon"
+
+msgid "FILTERS"
+msgstr "Mga filter at pagpipilian sa Census"
+
+msgid "FILTER_HINT"
+msgstr "Maglagay ng isang field=value pair bawat linya."
+
+msgid "RUN_QUERY"
+msgstr "Maghanap"
+
+msgid "RESULTS"
+msgstr "Mga resulta"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "Nakaraang"
+
+msgid "NEXT"
+msgstr "Susunod"
+
+msgid "COPY_JSON"
+msgstr "Kopyahin ang JSON"
+
+msgid "FIELD"
+msgstr "Patlang"
+
+msgid "VALUE"
+msgstr "Halaga"
+
+msgid "ARRAY"
+msgstr "Array"
+
+msgid "OBJECT"
+msgstr "Bagay"
+
+msgid "LANGUAGE"
+msgstr "Wika"
+
+msgid "STATUS_IDLE"
+msgstr "Magpatakbo ng query para suriin ang tugon nito."
+
+msgid "STATUS_DISCOVERING"
+msgstr "Tumutuklas ng mga koleksyon…"
+
+msgid "STATUS_QUERYING"
+msgstr "Naghihintay ng Census…"
+
+msgid "STATUS_COLLECTIONS"
+msgstr "Nakita ang mga koleksyon: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "Ibinalik ang mga tala: %d · Offset: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "Maglagay ng namespace para tumuklas ng mga koleksyon."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "Maglagay ng namespace at koleksyon."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "Suriin ang filter sa linya %d. Gamitin ang field=value at iwanan ang pagination sa mga kontrol ng page."
+
+msgid "STATUS_HTTP"
+msgstr "Ibinalik ng census ang HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "Tinanggihan ng census ang kahilingan. Tingnan ang service ID at query."
+
+msgid "STATUS_INVALID"
+msgstr "Ibinalik ng census ang isang hindi inaasahang dokumento."
+
+msgid "STATUS_NETWORK"
+msgstr "Hindi maabot ang Census. Suriin ang koneksyon at subukang muli."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "Ipinadala ang resulta sa clipboard."
+
+msgid "HERO_DESCRIPTION"
+msgstr "Maghanap ng mga character, item, at record ng laro."
+
+msgid "GUIDE_CHARACTER"
+msgstr "Maghanap ng karakter"
+
+msgid "GUIDE_ITEM"
+msgstr "Maghanap ng item"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "Maghanap ng tournament"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "Custom na namespace"
+
+msgid "OPERATION"
+msgstr "Ano ang kukunin"
+
+msgid "OP_QUERY"
+msgstr "Mag-browse ng mga tala"
+
+msgid "OP_LOOKUP"
+msgstr "Maghanap gamit ang ID"
+
+msgid "OP_COUNT"
+msgstr "Bilangin ang mga resulta"
+
+msgid "OP_XML_QUERY"
+msgstr "Query bilang XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "Maghanap ng record bilang XML"
+
+msgid "OP_XML_COUNT"
+msgstr "Bilangin bilang XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "Tuklasin ang mga koleksyon bilang XML"
+
+msgid "OP_IMAGE"
+msgstr "Tingnan ang isang pampublikong Census na imahe"
+
+msgid "OP_EVENTS"
+msgstr "Panoorin ang mga kaganapan sa PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "Record ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "Subukan ang isang halimbawang tala"
+
+msgid "ASSET_PATH"
+msgstr "Public image path"
+
+msgid "EVENT_CHARACTERS"
+msgstr "Mga character ID"
+
+msgid "EVENT_WORLDS"
+msgstr "Mga World ID"
+
+msgid "EVENT_NAMES"
+msgstr "Mga pangalan ng kaganapan"
+
+msgid "EVENT_HINT"
+msgstr "Maglagay ng kahit isang character o world ID. Paghiwalayin ang maraming halaga gamit ang mga kuwit."
+
+msgid "ADVANCED"
+msgstr "Mga advanced na opsyon"
+
+msgid "PROJECTION"
+msgstr "Mga field na ipapakita"
+
+msgid "SORT"
+msgstr "Pagbukud-bukurin ayon sa"
+
+msgid "JOIN"
+msgstr "Sumali"
+
+msgid "RESOLVE"
+msgstr "Lutasin"
+
+msgid "PAGE_SIZE"
+msgstr "Mga tala sa bawat pahina"
+
+msgid "DISCOVER_SHORT"
+msgstr "Mga koleksyon"
+
+msgid "COPY_RESULT"
+msgstr "Kopyahin"
+
+msgid "LOAD_IMAGE"
+msgstr "Mag-load ng larawan"
+
+msgid "LOOKUP_RECORD"
+msgstr "Maghanap ng record"
+
+msgid "START_EVENTS"
+msgstr "Simulan ang stream"
+
+msgid "STOP_EVENTS"
+msgstr "Ihinto ang pag-stream"
+
+msgid "STATUS_NEED_ID"
+msgstr "Maglagay ng record ID o subukan ang halimbawa."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "Ipasok ang landas ng pampublikong larawan mula sa isang talaan ng Census."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "Maglagay ng positibong bilang ng mga tala sa bawat pahina."
+
+msgid "STATUS_EMPTY"
+msgstr "Walang katugmang mga tala. Subukan ang isa pang ID o ayusin ang iyong mga filter."
+
+msgid "STATUS_RECORD"
+msgstr "Nahanap ang record."
+
+msgid "STATUS_DOCUMENT"
+msgstr "Natanggap ang tugon. Buksan ang mga patlang sa ibaba upang siyasatin ito."
+
+msgid "STATUS_COUNT"
+msgstr "Mga katugmang tala: %s"
+
+msgid "STATUS_XML"
+msgstr "Natanggap ang tugon ng XML."
+
+msgid "STATUS_IMAGE"
+msgstr "Na-load ang pampublikong larawan. Kasama sa kopya ang address nito."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "Hindi maipakita ang larawang ito. Subukan ang isang PNG, JPEG, o WebP path."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "Hindi sinusuportahan ng census ang operasyong ito para sa koleksyon."
+
+msgid "STATUS_REQUEST"
+msgstr "Suriin ang napiling operasyon at ang mga patlang nito."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "Pumili ng isang PlanetSide 2 platform para sa mga stream ng kaganapan."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "Maglagay ng kahit isang character o world ID."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "Kumokonekta sa PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "Naka-subscribe. Naghihintay para sa isang kaganapan…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "Pinahinto ang stream..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "Isinara ang stream ng kaganapan."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "Live · %d na mga mensaheng natanggap"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · Antas o ranggo %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "Ipakita ang record na larawan"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "Na-load ang record na larawan. Available pa rin ang buong record."
+
+msgid "HOME"
+msgstr "Bahay"
+
+msgid "SEARCH_TITLE"
+msgstr "Maghanap ng data ng laro"
+
+msgid "BACK"
+msgstr "Bumalik"
+
+msgid "BACK_TO_SEARCH"
+msgstr "Bumalik sa paghahanap"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "Bumalik sa mga resulta"
+
+msgid "DONE"
+msgstr "Tapos na"
+
+msgid "SEARCH_DETAILS"
+msgstr "Maghanap ng mga detalye"
+
+msgid "CHARACTER_LEVEL"
+msgstr "Antas o ranggo %s"
+
+msgid "LIST_ENTRY"
+msgstr "Entry %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "Mga tugmang talaan"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "Tungkol sa tugon na ito"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "Field ng census: %s. Walang available na paglalarawan."
+
+msgid "MORE_FIELDS"
+msgstr "Magpakita ng higit pa"
+
+msgid "NOTHING_LISTED"
+msgstr "Walang nakalista"
+
+msgid "VIEW_DETAILS"
+msgstr "Tingnan ang mga detalye"
+
+msgid "NO_VALUE"
+msgstr "Walang ibinigay na halaga"
+
+msgid "EMPTY_TEXT"
+msgstr "Blanko"
+
+msgid "YES"
+msgstr "Oo"
+
+msgid "NO"
+msgstr "Hindi"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID ng database ng character"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "Orihinal na ginamit ng EverQuest II ang numerong ito kasama ang server ID upang makilala ang isang character. Gamitin ang pampublikong character ID para sa mga paghahanap dito."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "Pangalawang kasanayan sa paggawa"
+
+msgid "FIELD_TRADES"
+msgstr "Mga kasanayan sa paggawa"
+
+msgid "FIELD_STATS"
+msgstr "Mga katangian ng karakter"
+
+msgid "FIELD_STATISTICS"
+msgstr "Mga kabuuan at record ng gameplay"
+
+msgid "FIELD_PVP"
+msgstr "Labanan ng manlalaro laban sa manlalaro"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "Mga kahaliling pagsulong"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "Nag-order ng mga alternatibong pagsulong"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "Kagamitan"
+
+msgid "FIELD_APPEARANCE"
+msgstr "Kagamitan sa hitsura"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "Kasalukuyang mount"
+
+msgid "FIELD_MOUNTS"
+msgstr "Mga bundok"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "Kasalukuyang pamilyar"
+
+msgid "FIELD_FAMILIARS"
+msgstr "Pamilyar"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Mount ginagamit para sa hitsura"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "Pamilyar na ginagamit para sa hitsura"
+
+msgid "FIELD_LOCATION"
+msgstr "Impormasyon ng server"
+
+msgid "FIELD_SERVER_ID"
+msgstr "Server ID"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "Naglaro ang oras"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "Kabuuang oras na naglaro, sa mga segundo."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "Census timestamp"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "Huling update"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "Oras na naitala ng Census, sa mga segundo mula noong Enero 1, 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "Profile ng character"
+
+msgid "FIELD_RESISTANCES"
+msgstr "Panlaban sa pinsala"
+
+msgid "FIELD_LAST_NAME"
+msgstr "Apelyido"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "Pangalan"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "Pangalan na ginagamit para sa mga case-insensitive na paghahanap"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "Display name"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "Character ID"
+
+msgid "FIELD_ITEM_ID"
+msgstr "ID ng item"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "Pampublikong ID"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "Gamitin ang numerong ito upang hanapin ang karakter sa Census."
+
+msgid "FIELD_GUILD_ID"
+msgstr "Guild ID"
+
+msgid "FIELD_LEVEL"
+msgstr "Antas"
+
+msgid "FIELD_NAME"
+msgstr "Pangalan"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "Karanasan"
+
+msgid "FIELD_SKILLS"
+msgstr "Mga kasanayan"
+
+msgid "FIELD_GUILD"
+msgstr "Guild"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "Mga nagawa"
+
+msgid "FIELD_QUESTS"
+msgstr "Mga paghahanap"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "Paglalarawan"
+
+msgid "FIELD_SPELLS"
+msgstr "Mga spelling"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Mga piitan"
+
+msgid "FIELD_SERVER"
+msgstr "server"
+
+msgid "FIELD_VISIBILITY"
+msgstr "Pagpapakita ng publiko"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "Ang halaga ng 1 ay nangangahulugan na ang mga detalye ng character ay pampubliko."
+
+msgid "FIELD_VERSION"
+msgstr "I-record ang bersyon"
+
+msgid "FIELD_MERCENARIES"
+msgstr "Pagmamay-ari ng mga mersenaryo"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "Talambuhay"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "Mga koleksyon"
+
+msgid "FIELD_ASCENSION"
+msgstr "Mga klase sa pag-akyat"
+
+msgid "FIELD_HOUSES"
+msgstr "Pabahay"
+
+msgid "FIELD_FACTIONS"
+msgstr "Mga paksyon"
+
+msgid "FIELD_LANGUAGES"
+msgstr "Mga wika"
+
+msgid "FIELD_ACCOUNT"
+msgstr "Impormasyon ng account"
+
+msgid "FIELD_ARENA"
+msgstr "Mga resulta ng arena"
+
+msgid "FIELD_CHECKSUM"
+msgstr "Magtala ng checksum"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "Isang numero na tumutulong sa pagtukoy ng mga pagbabago sa talaan."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "Bilang ng mga tugma"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "Iba pa…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "Iba pa…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "Pumili ng koleksiyon"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "Piliin ang %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "Mga tauhan"
+
+msgid "COLLECTION_ITEMS"
+msgstr "Mga item"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "Mga torneo"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "Hindi ma-load ang mga koleksiyon. Subukan ulit o maglagay ng pangalan."
+
+msgid "COLLECTION_INFO"
+msgstr "Tungkol sa koleksyong ito"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "Pangalan ng census: %s. Kung ilalagay mo ito sa ilalim ng Iba pa, gamitin ang eksaktong pangalang ito."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "Mga profile ng pampublikong manlalaro, kabilang ang mga pangalan at pag-unlad kung saan ibinabahagi ng laro ang mga ito."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "Available ang mga item sa laro, na may mga detalye tulad ng pangalan, paglalarawan at kategorya kapag available."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "Naka-iskedyul na mga paligsahan sa Magic Online at mga detalye ng kanilang kaganapan."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "Ang mga side player ay maaaring sumali sa laro."

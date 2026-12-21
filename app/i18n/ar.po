@@ -1,19 +1,20 @@
+# Blackclaw UI. Initial machine-assisted translation.
 msgid ""
 msgstr ""
 "Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "BROWSER_TITLE"
-msgstr "متصفح بيانات Census"
+msgstr "استكشف Census"
 
 msgid "QUERY_HEADING"
-msgstr "استعلام المجموعة"
+msgstr "أنشئ استعلامًا"
 
 msgid "SERVICE_ID"
 msgstr "معرّف الخدمة"
 
 msgid "NAMESPACE"
-msgstr "نطاق الأسماء"
+msgstr "مصدر بيانات اللعبة"
 
 msgid "KNOWN_NAMESPACES"
 msgstr "اختر نطاق الأسماء"
@@ -103,4 +104,454 @@ msgid "STATUS_NETWORK"
 msgstr "تعذر الاتصال بـ Census. تحقق من الاتصال وحاول مجددًا."
 
 msgid "STATUS_COPY_REQUESTED"
-msgstr "أُرسل JSON إلى الحافظة."
+msgstr "تم إرسال النتيجة إلى الحافظة."
+
+msgid "HERO_DESCRIPTION"
+msgstr "اعثر على الشخصيات والعناصر والسجلات في بيانات الألعاب العامة."
+
+msgid "GUIDE_CHARACTER"
+msgstr "ابحث عن شخصية"
+
+msgid "GUIDE_ITEM"
+msgstr "ابحث عن عنصر"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "ابحث عن بطولة"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "نطاق أسماء مخصص"
+
+msgid "OPERATION"
+msgstr "ما تريد استرجاعه"
+
+msgid "OP_QUERY"
+msgstr "تصفح السجلات"
+
+msgid "OP_LOOKUP"
+msgstr "ابحث بالمعرف"
+
+msgid "OP_COUNT"
+msgstr "عد النتائج المطابقة"
+
+msgid "OP_XML_QUERY"
+msgstr "استعلم بصيغة XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "ابحث عن سجل بصيغة XML"
+
+msgid "OP_XML_COUNT"
+msgstr "احسب بصيغة XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "اكتشف المجموعات بصيغة XML"
+
+msgid "OP_IMAGE"
+msgstr "اعرض صورة عامة من Census"
+
+msgid "OP_EVENTS"
+msgstr "تابع أحداث PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "معرّف السجل"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "جرّب سجلًا نموذجيًا"
+
+msgid "ASSET_PATH"
+msgstr "مسار الصورة العامة"
+
+msgid "EVENT_CHARACTERS"
+msgstr "معرّفات الشخصيات"
+
+msgid "EVENT_WORLDS"
+msgstr "معرّفات العوالم"
+
+msgid "EVENT_NAMES"
+msgstr "أسماء الأحداث"
+
+msgid "EVENT_HINT"
+msgstr "أدخل معرّف شخصية أو عالم واحدًا على الأقل. افصل القيم بفواصل."
+
+msgid "ADVANCED"
+msgstr "خيارات متقدمة"
+
+msgid "PROJECTION"
+msgstr "الحقول المراد عرضها"
+
+msgid "SORT"
+msgstr "رتّب حسب"
+
+msgid "JOIN"
+msgstr "ربط بسجلات أخرى"
+
+msgid "RESOLVE"
+msgstr "حلّ المراجع"
+
+msgid "PAGE_SIZE"
+msgstr "السجلات في كل صفحة"
+
+msgid "DISCOVER_SHORT"
+msgstr "المجموعات"
+
+msgid "COPY_RESULT"
+msgstr "نسخ"
+
+msgid "LOAD_IMAGE"
+msgstr "حمّل الصورة"
+
+msgid "LOOKUP_RECORD"
+msgstr "ابحث عن السجل"
+
+msgid "START_EVENTS"
+msgstr "ابدأ البث"
+
+msgid "STOP_EVENTS"
+msgstr "أوقف البث"
+
+msgid "STATUS_NEED_ID"
+msgstr "أدخل معرّف سجل أو جرّب المثال."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "أدخل مسار الصورة العامة من سجل Census."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "أدخل عددًا موجبًا للسجلات في كل صفحة."
+
+msgid "STATUS_EMPTY"
+msgstr "لم تُعثر على سجلات مطابقة. جرّب معرّفًا آخر أو عدّل المرشحات."
+
+msgid "STATUS_RECORD"
+msgstr "تم العثور على السجل."
+
+msgid "STATUS_DOCUMENT"
+msgstr "تم استلام الرد. افتح الحقول أدناه لفحصه."
+
+msgid "STATUS_COUNT"
+msgstr "السجلات المطابقة: %s"
+
+msgid "STATUS_XML"
+msgstr "تم استلام رد XML."
+
+msgid "STATUS_IMAGE"
+msgstr "تم تحميل الصورة العامة. ينسخ زر النسخ عنوانها."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "تعذّر عرض هذه الصورة. جرّب مسار PNG أو JPEG أو WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "لا يدعم Census هذه العملية لهذه المجموعة."
+
+msgid "STATUS_REQUEST"
+msgstr "راجع العملية المحددة وحقولها."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "اختر منصة PlanetSide 2 لمتابعة بث الأحداث."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "أدخل معرّف شخصية أو عالم واحدًا على الأقل."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "جارٍ الاتصال بـ PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "تم الاشتراك. بانتظار حدث…"
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "جارٍ إيقاف البث…"
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "أُغلق بث الأحداث."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "مباشر · تم استلام %d رسالة"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · المستوى أو الرتبة %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "اعرض صورة السجل"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "تم تحميل صورة السجل. لا يزال السجل الكامل متاحًا."
+
+msgid "HOME"
+msgstr "الصفحة الرئيسية"
+
+msgid "SEARCH_TITLE"
+msgstr "البحث عن بيانات اللعبة"
+
+msgid "BACK"
+msgstr "العودة"
+
+msgid "BACK_TO_SEARCH"
+msgstr "العودة إلى البحث"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "العودة إلى النتائج"
+
+msgid "DONE"
+msgstr "تم"
+
+msgid "SEARCH_DETAILS"
+msgstr "تفاصيل البحث"
+
+msgid "CHARACTER_LEVEL"
+msgstr "المستوى أو الرتبة %s"
+
+msgid "LIST_ENTRY"
+msgstr "دخول %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "مطابقة السجلات"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "حول هذا الرد"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "مجال التعداد: %s. لا يوجد وصف متاح."
+
+msgid "MORE_FIELDS"
+msgstr "عرض المزيد"
+
+msgid "NOTHING_LISTED"
+msgstr "لا شيء مدرج"
+
+msgid "VIEW_DETAILS"
+msgstr "عرض التفاصيل"
+
+msgid "NO_VALUE"
+msgstr "لم يتم تقديم أي قيمة"
+
+msgid "EMPTY_TEXT"
+msgstr "فارغ"
+
+msgid "YES"
+msgstr "نعم"
+
+msgid "NO"
+msgstr "لا"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "معرف قاعدة بيانات الأحرف"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "استخدم EverQuest II هذا الرقم في الأصل مع معرف الخادم لتحديد الحرف. استخدم معرف الحرف العام لعمليات البحث هنا."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "مهارات الصياغة الثانوية"
+
+msgid "FIELD_TRADES"
+msgstr "مهارات الصياغة"
+
+msgid "FIELD_STATS"
+msgstr "سمات الشخصية"
+
+msgid "FIELD_STATISTICS"
+msgstr "إجمالي اللعب والسجلات"
+
+msgid "FIELD_PVP"
+msgstr "قتال لاعب ضد لاعب"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "التطورات البديلة"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "أمرت التقدم البديل"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "المعدات"
+
+msgid "FIELD_APPEARANCE"
+msgstr "معدات المظهر"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "جبل الحالي"
+
+msgid "FIELD_MOUNTS"
+msgstr "يتصاعد"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "مألوفة الحالية"
+
+msgid "FIELD_FAMILIARS"
+msgstr "مألوفة"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "جبل يستخدم للمظهر"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "مألوفة تستخدم للمظهر"
+
+msgid "FIELD_LOCATION"
+msgstr "معلومات الخادم"
+
+msgid "FIELD_SERVER_ID"
+msgstr "معرف الخادم"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "الوقت الذي لعبت فيه"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "إجمالي وقت اللعب، بالثواني."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "الطابع الزمني للتعداد"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "التحديث الأخير"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "الوقت المسجل بواسطة التعداد، بالثواني منذ 1 يناير 1970 بالتوقيت العالمي المنسق."
+
+msgid "FIELD_PROFILE"
+msgstr "الملف الشخصي للشخصية"
+
+msgid "FIELD_RESISTANCES"
+msgstr "مقاومات الضرر"
+
+msgid "FIELD_LAST_NAME"
+msgstr "الاسم الأخير"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "الاسم الأول"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "الاسم المستخدم لعمليات البحث غير الحساسة لحالة الأحرف"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "اسم العرض"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "معرف الحرف"
+
+msgid "FIELD_ITEM_ID"
+msgstr "معرف العنصر"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "معرف عام"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "استخدم هذا الرقم للبحث عن الحرف في التعداد."
+
+msgid "FIELD_GUILD_ID"
+msgstr "معرف النقابة"
+
+msgid "FIELD_LEVEL"
+msgstr "المستوى"
+
+msgid "FIELD_NAME"
+msgstr "الاسم"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "الخبرة"
+
+msgid "FIELD_SKILLS"
+msgstr "المهارات"
+
+msgid "FIELD_GUILD"
+msgstr "نقابة"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "الإنجازات"
+
+msgid "FIELD_QUESTS"
+msgstr "أسئلة"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "الوصف"
+
+msgid "FIELD_SPELLS"
+msgstr "نوبات"
+
+msgid "FIELD_DUNGEONS"
+msgstr "الزنزانات"
+
+msgid "FIELD_SERVER"
+msgstr "الخادم"
+
+msgid "FIELD_VISIBILITY"
+msgstr "الرؤية العامة"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "القيمة 1 تعني أن تفاصيل الشخصية عامة."
+
+msgid "FIELD_VERSION"
+msgstr "سجل الإصدار"
+
+msgid "FIELD_MERCENARIES"
+msgstr "المرتزقة المملوكة"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "سيرة ذاتية"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "المجموعات"
+
+msgid "FIELD_ASCENSION"
+msgstr "فصول الصعود"
+
+msgid "FIELD_HOUSES"
+msgstr "السكن"
+
+msgid "FIELD_FACTIONS"
+msgstr "الفصائل"
+
+msgid "FIELD_LANGUAGES"
+msgstr "اللغات"
+
+msgid "FIELD_ACCOUNT"
+msgstr "معلومات الحساب"
+
+msgid "FIELD_ARENA"
+msgstr "نتائج الساحة"
+
+msgid "FIELD_CHECKSUM"
+msgstr "سجل المجموع الاختباري"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "رقم يساعد في اكتشاف التغييرات في السجل."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "عدد المباريات"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "أخرى…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "أخرى…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "اختر مجموعة بيانات"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "اختر %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "الشخصيات"
+
+msgid "COLLECTION_ITEMS"
+msgstr "العناصر"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "البطولات"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "تعذر تحميل مجموعات البيانات. أعد المحاولة أو أدخل اسم المجموعة."
+
+msgid "COLLECTION_INFO"
+msgstr "حول هذه المجموعة"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "اسم التعداد: %s. إذا قمت بإدخاله ضمن أخرى، استخدم هذا الاسم الدقيق."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "الملفات الشخصية العامة للاعبين، بما في ذلك الأسماء والتقدم حيث تشاركها اللعبة."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "العناصر المتوفرة في اللعبة، مع تفاصيل مثل الاسم والوصف والفئة عند توفرها."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "دورات Magic Online المجدولة وتفاصيل أحداثها."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "يمكن للاعبين الجانبين الانضمام إلى اللعبة."

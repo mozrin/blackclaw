@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: my\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "သန်းခေါင်စာရင်းကိုလေ့လာပါ။"
+
+msgid "QUERY_HEADING"
+msgstr "မေးခွန်းတစ်ခုတည်ဆောက်ပါ။"
+
+msgid "SERVICE_ID"
+msgstr "ဝန်ဆောင်မှု ID"
+
+msgid "NAMESPACE"
+msgstr "ဂိမ်းဒေတာရင်းမြစ်"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "Namespace ကို ရွေးပါ။"
+
+msgid "DISCOVER"
+msgstr "စုစည်းမှုများကို ရှာပါ။"
+
+msgid "COLLECTION"
+msgstr "စုစည်းမှု"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "ရှာဖွေစုဆောင်းမှုများ"
+
+msgid "FILTERS"
+msgstr "စစ်ထုတ်မှုများနှင့် သန်းခေါင်စာရင်း ရွေးချယ်မှုများ"
+
+msgid "FILTER_HINT"
+msgstr "စာကြောင်းတစ်ကြောင်းလျှင် အကွက်တစ်ခု=တန်ဖိုးအတွဲကို ထည့်ပါ။"
+
+msgid "RUN_QUERY"
+msgstr "ရှာရန်"
+
+msgid "RESULTS"
+msgstr "ရလဒ်များ"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "အရင်"
+
+msgid "NEXT"
+msgstr "နောက်တစ်ခု"
+
+msgid "COPY_JSON"
+msgstr "JSON ကို ကူးယူပါ။"
+
+msgid "FIELD"
+msgstr "လယ်ကွင်း"
+
+msgid "VALUE"
+msgstr "တန်ဖိုး"
+
+msgid "ARRAY"
+msgstr "ခင်းကျင်းထားသည်။"
+
+msgid "OBJECT"
+msgstr "အရာဝတ္ထု"
+
+msgid "LANGUAGE"
+msgstr "ဘာသာစကား"
+
+msgid "STATUS_IDLE"
+msgstr "၎င်း၏ တုံ့ပြန်မှုကို စစ်ဆေးရန် စုံစမ်းမှုတစ်ခုကို လုပ်ဆောင်ပါ။"
+
+msgid "STATUS_DISCOVERING"
+msgstr "စုစည်းမှုများကို ရှာဖွေနေသည်..."
+
+msgid "STATUS_QUERYING"
+msgstr "သန်းခေါင်စာရင်းကို စောင့်နေသည်..."
+
+msgid "STATUS_COLLECTIONS"
+msgstr "စုစည်းမှုများကို တွေ့ရှိသည်- %d"
+
+msgid "STATUS_RETURNED"
+msgstr "မှတ်တမ်းများ- %d · အော့ဖ်ဆက်- %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "စုစည်းမှုများကို ရှာဖွေရန် namespace တစ်ခုထည့်ပါ။"
+
+msgid "STATUS_NEED_QUERY"
+msgstr "namespace နှင့် collection ကိုထည့်ပါ။"
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "%d လိုင်းပေါ်ရှိ filter ကိုစစ်ဆေးပါ။ field=value ကိုသုံး၍ စာမျက်နှာထိန်းချုပ်မှုများတွင် pagination ထားခဲ့ပါ။"
+
+msgid "STATUS_HTTP"
+msgstr "သန်းခေါင်စာရင်း HTTP %d ပြန်ပေးသည်။"
+
+msgid "STATUS_CENSUS"
+msgstr "သန်းခေါင်စာရင်း တောင်းခံမှုကို ငြင်းပယ်ခဲ့သည်။ ဝန်ဆောင်မှု ID ကိုစစ်ဆေးပြီး စုံစမ်းမေးမြန်းပါ။"
+
+msgid "STATUS_INVALID"
+msgstr "သန်းခေါင်စာရင်းက မမျှော်လင့်ထားတဲ့ စာရွက်စာတမ်းကို ပြန်ပေးတယ်။"
+
+msgid "STATUS_NETWORK"
+msgstr "သန်းခေါင်စာရင်း မရောက်နိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။"
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "ရလဒ်ကို ကလစ်ဘုတ်သို့ ပေးပို့ခဲ့သည်။"
+
+msgid "HERO_DESCRIPTION"
+msgstr "ဇာတ်ကောင်များ၊ ပစ္စည်းများနှင့် ဂိမ်းမှတ်တမ်းများကို ရှာပါ။"
+
+msgid "GUIDE_CHARACTER"
+msgstr "ဇာတ်ကောင်ရှာပါ။"
+
+msgid "GUIDE_ITEM"
+msgstr "ပစ္စည်းတစ်ခုရှာပါ။"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "ပြိုင်ပွဲတစ်ခုရှာပါ။"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "စိတ်ကြိုက် namespace"
+
+msgid "OPERATION"
+msgstr "ဘာပြန်ယူရမလဲ"
+
+msgid "OP_QUERY"
+msgstr "မှတ်တမ်းများ ရှာဖွေပါ"
+
+msgid "OP_LOOKUP"
+msgstr "ID ဖြင့် ရှာပါ"
+
+msgid "OP_COUNT"
+msgstr "ရလဒ်များ ရေတွက်ပါ"
+
+msgid "OP_XML_QUERY"
+msgstr "XML အဖြစ် စုံစမ်းမှု"
+
+msgid "OP_XML_LOOKUP"
+msgstr "XML အဖြစ် မှတ်တမ်းတစ်ခုကို ရှာပါ။"
+
+msgid "OP_XML_COUNT"
+msgstr "XML အဖြစ်ရေတွက်ပါ။"
+
+msgid "OP_XML_DISCOVER"
+msgstr "XML အဖြစ် စုစည်းမှုများကို ရှာဖွေပါ။"
+
+msgid "OP_IMAGE"
+msgstr "အများသူငှာ သန်းခေါင်စာရင်းပုံကို ကြည့်ပါ။"
+
+msgid "OP_EVENTS"
+msgstr "PlanetSide ပွဲများကို ကြည့်ရှုပါ။"
+
+msgid "RECORD_ID"
+msgstr "မှတ်တမ်း ID"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "နမူနာ မှတ်တမ်းတစ်ခုကို စမ်းကြည့်ပါ။"
+
+msgid "ASSET_PATH"
+msgstr "အများသူငှာ ပုံပြောမယ်။"
+
+msgid "EVENT_CHARACTERS"
+msgstr "ဇာတ်ကောင် ID များ"
+
+msgid "EVENT_WORLDS"
+msgstr "ကမ္ဘာ့ ID များ"
+
+msgid "EVENT_NAMES"
+msgstr "ပွဲအမည်များ"
+
+msgid "EVENT_HINT"
+msgstr "အနည်းဆုံး စာလုံးတစ်လုံး သို့မဟုတ် ကမ္ဘာ့ ID ကို ထည့်ပါ။ တန်ဖိုးများစွာကို ကော်မာများဖြင့် ပိုင်းခြားပါ။"
+
+msgid "ADVANCED"
+msgstr "အဆင့်မြင့် ရွေးချယ်မှုများ"
+
+msgid "PROJECTION"
+msgstr "ပြသရန် ကွက်လပ်များ"
+
+msgid "SORT"
+msgstr "အလိုက်စီပါ။"
+
+msgid "JOIN"
+msgstr "ပူးပေါင်းပါ။"
+
+msgid "RESOLVE"
+msgstr "ဖြေရှင်းပါ။"
+
+msgid "PAGE_SIZE"
+msgstr "စာမျက်နှာအလိုက် မှတ်တမ်းများ"
+
+msgid "DISCOVER_SHORT"
+msgstr "စုစည်းမှုများ"
+
+msgid "COPY_RESULT"
+msgstr "ကော်ပီ"
+
+msgid "LOAD_IMAGE"
+msgstr "ပုံတင်ပါ။"
+
+msgid "LOOKUP_RECORD"
+msgstr "မှတ်တမ်းကိုရှာပါ။"
+
+msgid "START_EVENTS"
+msgstr "ထုတ်လွှင့်မှုကို စတင်ပါ။"
+
+msgid "STOP_EVENTS"
+msgstr "စမ်းချောင်းကို ရပ်လိုက်ပါ။"
+
+msgid "STATUS_NEED_ID"
+msgstr "မှတ်တမ်း ID တစ်ခုထည့်ပါ သို့မဟုတ် နမူနာကို စမ်းကြည့်ပါ။"
+
+msgid "STATUS_ASSET_PATH"
+msgstr "သန်းခေါင်စာရင်း မှတ်တမ်းမှ အများသူငှာ ပုံလမ်းကြောင်းကို ထည့်သွင်းပါ။"
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "စာမျက်နှာတစ်ခုလျှင် အပြုသဘောဆောင်သော မှတ်တမ်းအရေအတွက်ကို ထည့်ပါ။"
+
+msgid "STATUS_EMPTY"
+msgstr "ကိုက်ညီသောမှတ်တမ်းများမရှိပါ။ အခြား ID ကိုစမ်းကြည့်ပါ သို့မဟုတ် သင်၏စစ်ထုတ်မှုများကို ချိန်ညှိပါ။"
+
+msgid "STATUS_RECORD"
+msgstr "မှတ်တမ်းတွေ့ရှိခဲ့သည်။"
+
+msgid "STATUS_DOCUMENT"
+msgstr "တုံ့ပြန်မှု ရရှိခဲ့သည်။ ၎င်းကိုစစ်ဆေးရန် အောက်ပါအကွက်များကိုဖွင့်ပါ။"
+
+msgid "STATUS_COUNT"
+msgstr "ကိုက်ညီသောမှတ်တမ်းများ- %s"
+
+msgid "STATUS_XML"
+msgstr "XML တုံ့ပြန်မှုကို လက်ခံရရှိခဲ့သည်။"
+
+msgid "STATUS_IMAGE"
+msgstr "အများသူငှာ ပုံတင်ထားသည်။ မိတ္တူတွင် ၎င်း၏လိပ်စာပါဝင်သည်။"
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "ဤပုံကို မပြသနိုင်ပါ။ PNG၊ JPEG သို့မဟုတ် WebP လမ်းကြောင်းကို စမ်းကြည့်ပါ။"
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "သန်းခေါင်စာရင်း ကောက်ယူခြင်းအတွက် ဤလုပ်ဆောင်ချက်ကို မပံ့ပိုးပါ။"
+
+msgid "STATUS_REQUEST"
+msgstr "ရွေးချယ်ထားသော လုပ်ဆောင်ချက်နှင့် ၎င်း၏ အကွက်များကို စစ်ဆေးပါ။"
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "ပွဲထုတ်လွှင့်မှုများအတွက် PlanetSide 2 ပလပ်ဖောင်းကို ရွေးချယ်ပါ။"
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "အနည်းဆုံး စာလုံးတစ်လုံး သို့မဟုတ် ကမ္ဘာ့ ID ကို ထည့်ပါ။"
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "PlanetSide သို့ ချိတ်ဆက်နေသည်…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "စာရင်းသွင်းထားသည်။ ပွဲတစ်ခုကို စောင့်နေသည်..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "စီးကြောင်းကို ရပ်နေသည်..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "ပွဲစီးကြောင်း ပိတ်ထားသည်။"
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "တိုက်ရိုက် · %d မက်ဆေ့ဂျ်များ လက်ခံရရှိခဲ့သည်။"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · အဆင့် သို့မဟုတ် အဆင့် %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "မှတ်တမ်းဓာတ်ပုံကိုပြသပါ။"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "မှတ်တမ်းပုံတင်ပြီးပါပြီ။ မှတ်တမ်းအပြည့်အစုံကို ရရှိနိုင်သေးသည်။"
+
+msgid "HOME"
+msgstr "အိမ်"
+
+msgid "SEARCH_TITLE"
+msgstr "ဂိမ်းဒေတာကိုရှာပါ။"
+
+msgid "BACK"
+msgstr "ကျော"
+
+msgid "BACK_TO_SEARCH"
+msgstr "ရှာဖွေရန် ပြန်သွားရန်"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "ရလဒ်များသို့ ပြန်သွားရန်"
+
+msgid "DONE"
+msgstr "ပြီးပြီ။"
+
+msgid "SEARCH_DETAILS"
+msgstr "အသေးစိတ်အချက်အလက်များကို ရှာဖွေပါ။"
+
+msgid "CHARACTER_LEVEL"
+msgstr "အဆင့် သို့မဟုတ် အဆင့် %s"
+
+msgid "LIST_ENTRY"
+msgstr "ဝင်ခွင့် %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "ကိုက်ညီသောမှတ်တမ်းများ"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "ဒီတုံ့ပြန်မှုအကြောင်း"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "သန်းခေါင်စာရင်းအကွက်- %s။ ဖော်ပြချက် မရရှိနိုင်ပါ။"
+
+msgid "MORE_FIELDS"
+msgstr "ပိုပြပါ။"
+
+msgid "NOTHING_LISTED"
+msgstr "စာရင်းမဝင်ပါ။"
+
+msgid "VIEW_DETAILS"
+msgstr "အသေးစိတ်ကြည့်ရှုပါ။"
+
+msgid "NO_VALUE"
+msgstr "တန်ဖိုးမပေးထားပါ။"
+
+msgid "EMPTY_TEXT"
+msgstr "ဗလာ"
+
+msgid "YES"
+msgstr "ဟုတ်ကဲ့"
+
+msgid "NO"
+msgstr "မရှိ"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "စာလုံးဒေတာဘေ့စ် ID"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "EverQuest II သည် မူလက ဤနံပါတ်ကို ဆာဗာ ID နှင့် အတူ ဇာတ်ကောင်တစ်ခုအား ဖော်ထုတ်ရန် အသုံးပြုခဲ့သည်။ ဤနေရာတွင် ရှာဖွေမှုများအတွက် အများသူငှာ ဇာတ်ကောင် ID ကို အသုံးပြုပါ။"
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "အလယ်တန်းလက်မှုပညာ"
+
+msgid "FIELD_TRADES"
+msgstr "လက်မှုစွမ်းရည်"
+
+msgid "FIELD_STATS"
+msgstr "စာရိတ္တဂုဏ်ရည်"
+
+msgid "FIELD_STATISTICS"
+msgstr "ဂိမ်းကစားခြင်း စုစုပေါင်းနှင့် မှတ်တမ်းများ"
+
+msgid "FIELD_PVP"
+msgstr "ကစားသူနှင့် ကစားသူ တိုက်ပွဲ"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "တလှည့်စီ တိုးတက်မှုများ"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "တလှည့်စီ တိုးခိုင်းတယ်။"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "ပေးရတယ်။"
+
+msgid "FIELD_APPEARANCE"
+msgstr "ပုံပန်းသဏ္ဍာန် ပေးရတယ်။"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "လက်ရှိ တောင်ပေါ်"
+
+msgid "FIELD_MOUNTS"
+msgstr "တောင်တွေ"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "လက်ရှိ ရင်းနှီးပြီးသား"
+
+msgid "FIELD_FAMILIARS"
+msgstr "ရင်းနှီးသူများ"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "ပုံပန်းသဏ္ဌာန်အတွက် အသုံးပြုသော တောင်"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "သဏ္ဌာန်အတွက်သုံးသည်။"
+
+msgid "FIELD_LOCATION"
+msgstr "ဆာဗာအချက်အလက်"
+
+msgid "FIELD_SERVER_ID"
+msgstr "ဆာဗာ ID"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "ကစားချိန်"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "စုစုပေါင်းကစားချိန်၊ စက္ကန့်။"
+
+msgid "FIELD_TIMESTAMP"
+msgstr "သန်းခေါင်စာရင်းအချိန်တံဆိပ်"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "နောက်ဆုံးအပ်ဒိတ်"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "၁၉၇၀ ခုနှစ် ဇန်နဝါရီ ၁ ရက် UTC ကတည်းက စက္ကန့်ပိုင်းအတွင်း သန်းခေါင်စာရင်းဖြင့် မှတ်တမ်းတင်ထားသော အချိန်။"
+
+msgid "FIELD_PROFILE"
+msgstr "ဇာတ်ကောင်နော်။"
+
+msgid "FIELD_RESISTANCES"
+msgstr "ပျက်စီးမှုခုခံမှု"
+
+msgid "FIELD_LAST_NAME"
+msgstr "နောက်ဆုံးနာမည်"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "ပထမအမည်"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "စာလုံးအသေးမပါသော ရှာဖွေမှုများအတွက် အသုံးပြုသော အမည်"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "ပြသအမည်"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "ဇာတ်ကောင် ID"
+
+msgid "FIELD_ITEM_ID"
+msgstr "ပစ္စည်း ID"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "အများသူငှာ ID"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "သန်းခေါင်စာရင်းရှိ အက္ခရာကို ရှာဖွေရန် ဤနံပါတ်ကို အသုံးပြုပါ။"
+
+msgid "FIELD_GUILD_ID"
+msgstr "Guild ID"
+
+msgid "FIELD_LEVEL"
+msgstr "အဆင့်"
+
+msgid "FIELD_NAME"
+msgstr "နာမည်"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "အတွေ့အကြုံ"
+
+msgid "FIELD_SKILLS"
+msgstr "ကျွမ်းကျင်မှု"
+
+msgid "FIELD_GUILD"
+msgstr "အစည်းအရုံး"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "အောင်မြင်မှုများ"
+
+msgid "FIELD_QUESTS"
+msgstr "Quests များ"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "ဖော်ပြချက်"
+
+msgid "FIELD_SPELLS"
+msgstr "စာလုံးပေါင်း"
+
+msgid "FIELD_DUNGEONS"
+msgstr "ထောင်တွေ"
+
+msgid "FIELD_SERVER"
+msgstr "ဆာဗာ"
+
+msgid "FIELD_VISIBILITY"
+msgstr "အများသူငှာ မြင်နိုင်စွမ်း၊"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "1 တန်ဖိုးဆိုသည်မှာ ဇာတ်ကောင်၏အသေးစိတ်အချက်အလက်များကို အများသူငှာဖြစ်သည်။"
+
+msgid "FIELD_VERSION"
+msgstr "အသံသွင်းဗားရှင်း"
+
+msgid "FIELD_MERCENARIES"
+msgstr "ရဲဘော်ပိုင်"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "အတ္ထုပ္ပတ္တိ"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "စုစည်းမှုများ"
+
+msgid "FIELD_ASCENSION"
+msgstr "တက်ကြွမှုသင်တန်းများ"
+
+msgid "FIELD_HOUSES"
+msgstr "အိမ်ရာ"
+
+msgid "FIELD_FACTIONS"
+msgstr "ဂိုဏ်းကွဲများ"
+
+msgid "FIELD_LANGUAGES"
+msgstr "ဘာသာစကားများ"
+
+msgid "FIELD_ACCOUNT"
+msgstr "အကောင့်အချက်အလက်"
+
+msgid "FIELD_ARENA"
+msgstr "Arena ရလဒ်များ"
+
+msgid "FIELD_CHECKSUM"
+msgstr "ချက်လက်မှတ်ကို မှတ်တမ်းတင်ပါ။"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "မှတ်တမ်းတွင် ပြောင်းလဲမှုများကို သိရှိနိုင်ရန် ကူညီပေးသည့် နံပါတ်တစ်ခု။"
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "ကိုက်ညီမှုအရေအတွက်"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "အခြား…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "အခြား…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "ဒေတာအစု ရွေးပါ"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "%s ကို ရွေးပါ"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "ဇာတ်ကောင်များ"
+
+msgid "COLLECTION_ITEMS"
+msgstr "ပစ္စည်းများ"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "ပြိုင်ပွဲများ"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "ဒေတာအစုများ ဖွင့်၍မရပါ။ ထပ်စမ်းပါ သို့မဟုတ် အမည်ထည့်ပါ။"
+
+msgid "COLLECTION_INFO"
+msgstr "ဤစုစည်းမှုအကြောင်း"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "သန်းခေါင်စာရင်းအမည်- %s။ အဲဒါကို Other အောက်မှာ ရိုက်ထည့်ရင် ဒီနာမည်အတိအကျကို သုံးပါ။"
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "၎င်းတို့ကို ဂိမ်းမျှဝေသည့်နေရာတွင် အမည်များနှင့် တိုးတက်မှုများအပါအဝင် အများသူငှာ ကစားသမားပရိုဖိုင်များ။"
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "ရနိုင်သည့်အခါတွင် အမည်၊ ဖော်ပြချက်နှင့် အမျိုးအစားကဲ့သို့သော အသေးစိတ်အချက်များပါရှိသည့် ဂိမ်းတွင် ရနိုင်သည့်အရာများ။"
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "စီစဉ်ထားသော Magic Online ပြိုင်ပွဲများနှင့် ၎င်းတို့၏ ပွဲအသေးစိတ်များ။"
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "နှစ်ဖက်ကစားသမားများသည် ဂိမ်းတွင်ပါဝင်နိုင်သည်။"

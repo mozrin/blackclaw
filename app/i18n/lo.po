@@ -1,0 +1,557 @@
+# Blackclaw UI. Initial machine-assisted translation.
+msgid ""
+msgstr ""
+"Language: lo\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BROWSER_TITLE"
+msgstr "ສຳຫຼວດສຳມະໂນຄົວ"
+
+msgid "QUERY_HEADING"
+msgstr "ສ້າງແບບສອບຖາມ"
+
+msgid "SERVICE_ID"
+msgstr "ID ບໍລິການ"
+
+msgid "NAMESPACE"
+msgstr "ແຫຼ່ງຂໍ້ມູນເກມ"
+
+msgid "KNOWN_NAMESPACES"
+msgstr "ເລືອກ namespace"
+
+msgid "DISCOVER"
+msgstr "ຊອກຫາຄໍເລັກຊັນ"
+
+msgid "COLLECTION"
+msgstr "ຄໍເລັກຊັນ"
+
+msgid "DISCOVERED_COLLECTIONS"
+msgstr "ຄົ້ນພົບຄໍເລັກຊັນ"
+
+msgid "FILTERS"
+msgstr "ຕົວເລືອກການກັ່ນຕອງ ແລະການສໍາຫຼວດ"
+
+msgid "FILTER_HINT"
+msgstr "ໃສ່ຊ່ອງຂໍ້ມູນຫນຶ່ງ=ຄູ່ມູນຄ່າຕໍ່ແຖວ."
+
+msgid "RUN_QUERY"
+msgstr "ຊອກຫາ"
+
+msgid "RESULTS"
+msgstr "ຜົນໄດ້ຮັບ"
+
+msgid "RESULTS_FOR"
+msgstr "%s / %s"
+
+msgid "PREVIOUS"
+msgstr "ທີ່ຜ່ານມາ"
+
+msgid "NEXT"
+msgstr "ຕໍ່ໄປ"
+
+msgid "COPY_JSON"
+msgstr "ສຳເນົາ JSON"
+
+msgid "FIELD"
+msgstr "ພາກສະຫນາມ"
+
+msgid "VALUE"
+msgstr "ມູນຄ່າ"
+
+msgid "ARRAY"
+msgstr "ອາເຣ"
+
+msgid "OBJECT"
+msgstr "ວັດຖຸ"
+
+msgid "LANGUAGE"
+msgstr "ພາສາ"
+
+msgid "STATUS_IDLE"
+msgstr "ດໍາເນີນການສອບຖາມເພື່ອກວດກາຄໍາຕອບຂອງມັນ."
+
+msgid "STATUS_DISCOVERING"
+msgstr "ກຳລັງຄົ້ນພົບຄໍເລັກຊັນ..."
+
+msgid "STATUS_QUERYING"
+msgstr "ກຳລັງລໍຖ້າສຳມະໂນຄົວ..."
+
+msgid "STATUS_COLLECTIONS"
+msgstr "ພົບຄໍເລັກຊັນ: %d"
+
+msgid "STATUS_RETURNED"
+msgstr "ບັນທຶກກັບຄືນ: %d · Offset: %d"
+
+msgid "STATUS_NEED_NAMESPACE"
+msgstr "ໃສ່ namespace ເພື່ອຄົ້ນພົບຄໍເລັກຊັນ."
+
+msgid "STATUS_NEED_QUERY"
+msgstr "ໃສ່ namespace ແລະຄໍເລັກຊັນ."
+
+msgid "STATUS_FILTER_ERROR"
+msgstr "ກວດເບິ່ງຕົວກອງໃນສາຍ %d. ໃຊ້ field=value ແລະອອກຈາກ pagination ກັບການຄວບຄຸມຫນ້າ."
+
+msgid "STATUS_HTTP"
+msgstr "ການສໍາມະໂນຄົວກັບຄືນ HTTP %d."
+
+msgid "STATUS_CENSUS"
+msgstr "ການສໍາຫຼວດໄດ້ປະຕິເສດການຮ້ອງຂໍ. ກວດເບິ່ງ ID ການບໍລິການແລະການສອບຖາມ."
+
+msgid "STATUS_INVALID"
+msgstr "ການສໍາມະໂນຄົວສົ່ງຄືນເອກະສານທີ່ບໍ່ຄາດຄິດ."
+
+msgid "STATUS_NETWORK"
+msgstr "ບໍ່ສາມາດຕິດຕໍ່ສຳມະໂນຄົວໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່."
+
+msgid "STATUS_COPY_REQUESTED"
+msgstr "ຜົນໄດ້ຮັບຖືກສົ່ງໄປຫາ clipboard."
+
+msgid "HERO_DESCRIPTION"
+msgstr "ຊອກຫາຕົວລະຄອນ, ລາຍການ, ແລະບັນທຶກເກມ."
+
+msgid "GUIDE_CHARACTER"
+msgstr "ຊອກຫາຕົວລະຄອນ"
+
+msgid "GUIDE_ITEM"
+msgstr "ຊອກຫາລາຍການ"
+
+msgid "GUIDE_TOURNAMENT"
+msgstr "ຊອກຫາການແຂ່ງຂັນ"
+
+msgid "CUSTOM_NAMESPACE"
+msgstr "namespace ທີ່ກໍາຫນົດເອງ"
+
+msgid "OPERATION"
+msgstr "ສິ່ງທີ່ຈະດຶງຂໍ້ມູນ"
+
+msgid "OP_QUERY"
+msgstr "ເບິ່ງລາຍການ"
+
+msgid "OP_LOOKUP"
+msgstr "ຄົ້ນຫາດ້ວຍ ID"
+
+msgid "OP_COUNT"
+msgstr "ນັບຜົນການຄົ້ນຫາ"
+
+msgid "OP_XML_QUERY"
+msgstr "ສອບຖາມເປັນ XML"
+
+msgid "OP_XML_LOOKUP"
+msgstr "ຊອກຫາບັນທຶກເປັນ XML"
+
+msgid "OP_XML_COUNT"
+msgstr "ນັບເປັນ XML"
+
+msgid "OP_XML_DISCOVER"
+msgstr "ຄົ້ນພົບຄໍເລັກຊັນເປັນ XML"
+
+msgid "OP_IMAGE"
+msgstr "ເບິ່ງຮູບການສຳຫຼວດພົນລະເມືອງ"
+
+msgid "OP_EVENTS"
+msgstr "ເບິ່ງເຫດການ PlanetSide"
+
+msgid "RECORD_ID"
+msgstr "ID ບັນທຶກ"
+
+msgid "USE_EXAMPLE_ID"
+msgstr "ລອງບັນທຶກຕົວຢ່າງ"
+
+msgid "ASSET_PATH"
+msgstr "ເສັ້ນທາງຮູບພາບສາທາລະນະ"
+
+msgid "EVENT_CHARACTERS"
+msgstr "ID ຕົວອັກສອນ"
+
+msgid "EVENT_WORLDS"
+msgstr "ໄອດີໂລກ"
+
+msgid "EVENT_NAMES"
+msgstr "ຊື່ເຫດການ"
+
+msgid "EVENT_HINT"
+msgstr "ໃສ່ຢ່າງໜ້ອຍໜຶ່ງຕົວອັກສອນ ຫຼື ID ໂລກ. ແຍກຫຼາຍຄ່າດ້ວຍເຄື່ອງໝາຍຈຸດ."
+
+msgid "ADVANCED"
+msgstr "ຕົວເລືອກຂັ້ນສູງ"
+
+msgid "PROJECTION"
+msgstr "ຊ່ອງຂໍ້ມູນທີ່ຈະສະແດງ"
+
+msgid "SORT"
+msgstr "ຈັດຮຽງຕາມ"
+
+msgid "JOIN"
+msgstr "ເຂົ້າຮ່ວມ"
+
+msgid "RESOLVE"
+msgstr "ແກ້ໄຂ"
+
+msgid "PAGE_SIZE"
+msgstr "ບັນທຶກຕໍ່ຫນ້າ"
+
+msgid "DISCOVER_SHORT"
+msgstr "ຄໍເລັກຊັນ"
+
+msgid "COPY_RESULT"
+msgstr "ສຳເນົາ"
+
+msgid "LOAD_IMAGE"
+msgstr "ໂຫຼດຮູບ"
+
+msgid "LOOKUP_RECORD"
+msgstr "ຊອກຫາບັນທຶກ"
+
+msgid "START_EVENTS"
+msgstr "ເລີ່ມການຖ່າຍທອດ"
+
+msgid "STOP_EVENTS"
+msgstr "ຢຸດການຖ່າຍທອດ"
+
+msgid "STATUS_NEED_ID"
+msgstr "ໃສ່ ID ບັນທຶກ ຫຼືລອງຕົວຢ່າງ."
+
+msgid "STATUS_ASSET_PATH"
+msgstr "ໃສ່ເສັ້ນທາງຮູບພາບສາທາລະນະຈາກບັນທຶກສໍາມະໂນຄົວ."
+
+msgid "STATUS_PAGE_SIZE"
+msgstr "ໃສ່ຈໍານວນບັນທຶກບວກຕໍ່ຫນ້າ."
+
+msgid "STATUS_EMPTY"
+msgstr "ບໍ່ມີບັນທຶກທີ່ກົງກັນ. ລອງ ID ອື່ນ ຫຼືປັບຕົວກອງຂອງທ່ານ."
+
+msgid "STATUS_RECORD"
+msgstr "ພົບບັນທຶກ."
+
+msgid "STATUS_DOCUMENT"
+msgstr "ໄດ້ຮັບການຕອບຮັບ. ເປີດຊ່ອງຂໍ້ມູນຂ້າງລຸ່ມນີ້ເພື່ອກວດກາເບິ່ງມັນ."
+
+msgid "STATUS_COUNT"
+msgstr "ບັນທຶກການຈັບຄູ່: %s"
+
+msgid "STATUS_XML"
+msgstr "ໄດ້ຮັບຄໍາຕອບ XML."
+
+msgid "STATUS_IMAGE"
+msgstr "ໂຫຼດຮູບພາບສາທາລະນະແລ້ວ. ສໍາເນົາປະກອບມີທີ່ຢູ່ຂອງມັນ."
+
+msgid "STATUS_IMAGE_FORMAT"
+msgstr "ຮູບພາບນີ້ບໍ່ສາມາດສະແດງໄດ້. ລອງເສັ້ນທາງ PNG, JPEG, ຫຼື WebP."
+
+msgid "STATUS_UNSUPPORTED"
+msgstr "ການສໍາມະໂນຄົວບໍ່ສະຫນັບສະຫນູນການດໍາເນີນງານນີ້ສໍາລັບການລວບລວມ."
+
+msgid "STATUS_REQUEST"
+msgstr "ກວດເບິ່ງການດໍາເນີນງານທີ່ເລືອກແລະພາກສະຫນາມຂອງມັນ."
+
+msgid "STATUS_EVENTS_PLATFORM"
+msgstr "ເລືອກແພລະຕະຟອມ PlanetSide 2 ສໍາລັບການຖ່າຍທອດເຫດການ."
+
+msgid "STATUS_EVENTS_FILTER"
+msgstr "ໃສ່ຢ່າງໜ້ອຍໜຶ່ງຕົວອັກສອນ ຫຼື ID ໂລກ."
+
+msgid "STATUS_EVENTS_CONNECTING"
+msgstr "ກຳລັງເຊື່ອມຕໍ່ຫາ PlanetSide…"
+
+msgid "STATUS_EVENTS_CONNECTED"
+msgstr "ສະໝັກແລ້ວ. ກຳລັງລໍຖ້ານັດໝາຍ..."
+
+msgid "STATUS_EVENTS_CLOSING"
+msgstr "ກຳລັງຢຸດການຖ່າຍທອດ..."
+
+msgid "STATUS_EVENTS_CLOSED"
+msgstr "ປິດການຖ່າຍທອດເຫດການ."
+
+msgid "STATUS_EVENT_COUNT"
+msgstr "ສົດ · ໄດ້ຮັບຂໍ້ຄວາມ %d"
+
+msgid "CHARACTER_SUMMARY"
+msgstr "%s · ລະດັບ ຫຼື ອັນດັບ %s"
+
+msgid "VIEW_RECORD_IMAGE"
+msgstr "ສະແດງຮູບພາບບັນທຶກ"
+
+msgid "STATUS_RECORD_IMAGE"
+msgstr "ໂຫຼດຮູບບັນທຶກແລ້ວ. ບັນທຶກເຕັມແມ່ນຍັງມີຢູ່."
+
+msgid "HOME"
+msgstr "ບ້ານ"
+
+msgid "SEARCH_TITLE"
+msgstr "ຊອກຫາຂໍ້ມູນເກມ"
+
+msgid "BACK"
+msgstr "ກັບຄືນໄປບ່ອນ"
+
+msgid "BACK_TO_SEARCH"
+msgstr "ກັບໄປຫາການຄົ້ນຫາ"
+
+msgid "RETURN_TO_RESULTS"
+msgstr "ກັບໄປຫາຜົນໄດ້ຮັບ"
+
+msgid "DONE"
+msgstr "ສຳເລັດແລ້ວ"
+
+msgid "SEARCH_DETAILS"
+msgstr "ຄົ້ນຫາລາຍລະອຽດ"
+
+msgid "CHARACTER_LEVEL"
+msgstr "ລະດັບຫຼືອັນດັບ %s"
+
+msgid "LIST_ENTRY"
+msgstr "ເຂົ້າ %d"
+
+msgid "MATCHING_RECORDS"
+msgstr "ບັນທຶກການຈັບຄູ່"
+
+msgid "RESPONSE_INFORMATION"
+msgstr "ກ່ຽວກັບການຕອບໂຕ້ນີ້"
+
+msgid "UNKNOWN_FIELD_HELP"
+msgstr "ພື້ນທີ່ສໍາຫຼວດ: %s. ບໍ່ມີຄໍາອະທິບາຍ."
+
+msgid "MORE_FIELDS"
+msgstr "ສະແດງເພີ່ມເຕີມ"
+
+msgid "NOTHING_LISTED"
+msgstr "ບໍ່ມີຫຍັງຢູ່ໃນລາຍການ"
+
+msgid "VIEW_DETAILS"
+msgstr "ເບິ່ງລາຍລະອຽດ"
+
+msgid "NO_VALUE"
+msgstr "ບໍ່ມີຄ່າໃຫ້"
+
+msgid "EMPTY_TEXT"
+msgstr "ຫວ່າງ"
+
+msgid "YES"
+msgstr "ແມ່ນແລ້ວ"
+
+msgid "NO"
+msgstr "ບໍ່"
+
+msgid "FIELD_DATABASE_ID"
+msgstr "ID ຖານຂໍ້ມູນຕົວອັກສອນ"
+
+msgid "FIELD_DATABASE_ID_HELP"
+msgstr "ເດີມ EverQuest II ໃຊ້ຕົວເລກນີ້ຮ່ວມກັບ ID ເຊີບເວີເພື່ອລະບຸຕົວລະຄອນ. ໃຊ້ ID ຕົວອັກສອນສາທາລະນະສໍາລັບການຊອກຫາທີ່ນີ້."
+
+msgid "FIELD_SECONDARY_TRADES"
+msgstr "ທັກສະຫັດຖະກຳຂັ້ນສອງ"
+
+msgid "FIELD_TRADES"
+msgstr "ທັກສະຫັດຖະກໍາ"
+
+msgid "FIELD_STATS"
+msgstr "ຄຸນລັກສະນະຂອງລັກສະນະ"
+
+msgid "FIELD_STATISTICS"
+msgstr "ຈໍານວນການຫຼິ້ນເກມ ແລະການບັນທຶກ"
+
+msgid "FIELD_PVP"
+msgstr "ການ​ຕໍ່​ສູ້​ຜູ້ນ​ກັບ​ຜູ້ນ​"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS"
+msgstr "ຄວາມກ້າວຫນ້າທາງເລືອກ"
+
+msgid "FIELD_ALTERNATE_ADVANCEMENTS_ORDERED"
+msgstr "ສັ່ງ​ລ່ວງ​ຫນ້າ​ສະ​ລັບ​ກັນ​"
+
+msgid "FIELD_EQUIPMENT"
+msgstr "ອຸປະກອນ"
+
+msgid "FIELD_APPEARANCE"
+msgstr "ອຸປະກອນການປະກົດຕົວ"
+
+msgid "FIELD_EQUIPPED_MOUNT"
+msgstr "mount ປັດຈຸບັນ"
+
+msgid "FIELD_MOUNTS"
+msgstr "ພູ"
+
+msgid "FIELD_EQUIPPED_FAMILIAR"
+msgstr "ຄຸ້ນເຄີຍໃນປັດຈຸບັນ"
+
+msgid "FIELD_FAMILIARS"
+msgstr "ຄຸ້ນເຄີຍ"
+
+msgid "FIELD_APPEARANCE_MOUNT"
+msgstr "Mount ໃຊ້ສໍາລັບຮູບລັກສະນະ"
+
+msgid "FIELD_APPEARANCE_FAMILIAR"
+msgstr "ຄຸ້ນເຄີຍໃຊ້ສໍາລັບຮູບລັກສະນະ"
+
+msgid "FIELD_LOCATION"
+msgstr "ຂໍ້ມູນເຊີບເວີ"
+
+msgid "FIELD_SERVER_ID"
+msgstr "ID ເຊີບເວີ"
+
+msgid "FIELD_PLAY_TIME"
+msgstr "ເວລາຫຼິ້ນ"
+
+msgid "FIELD_PLAY_TIME_HELP"
+msgstr "ເວລາຫຼິ້ນທັງໝົດ, ເປັນວິນາທີ."
+
+msgid "FIELD_TIMESTAMP"
+msgstr "ເວລາສຳມະໂນຄົວ"
+
+msgid "FIELD_LAST_UPDATE"
+msgstr "ອັບເດດຫຼ້າສຸດ"
+
+msgid "FIELD_TIMESTAMP_HELP"
+msgstr "ເວລາບັນທຶກໂດຍສຳມະໂນຄົວ, ເປັນວິນາທີຕັ້ງແຕ່ວັນທີ 1 ມັງກອນ 1970 UTC."
+
+msgid "FIELD_PROFILE"
+msgstr "ໂປຣໄຟລ໌ຕົວອັກສອນ"
+
+msgid "FIELD_RESISTANCES"
+msgstr "ຄວາມຕ້ານທານຄວາມເສຍຫາຍ"
+
+msgid "FIELD_LAST_NAME"
+msgstr "ນາມສະກຸນ"
+
+msgid "FIELD_FIRST_NAME"
+msgstr "ຊື່"
+
+msgid "FIELD_SEARCH_NAME"
+msgstr "ຊື່ທີ່ໃຊ້ສໍາລັບການຊອກຫາຕົວພິມນ້ອຍ"
+
+msgid "FIELD_DISPLAY_NAME"
+msgstr "ສະແດງຊື່"
+
+msgid "FIELD_CHARACTER_ID"
+msgstr "ID ຕົວອັກສອນ"
+
+msgid "FIELD_ITEM_ID"
+msgstr "ID ລາຍການ"
+
+msgid "FIELD_PUBLIC_ID"
+msgstr "ID ສາທາລະນະ"
+
+msgid "FIELD_PUBLIC_ID_HELP"
+msgstr "ໃຊ້ຕົວເລກນີ້ເພື່ອຊອກຫາຕົວອັກສອນໃນການສໍາຫຼວດ."
+
+msgid "FIELD_GUILD_ID"
+msgstr "ໄອດີ Guild"
+
+msgid "FIELD_LEVEL"
+msgstr "ລະດັບ"
+
+msgid "FIELD_NAME"
+msgstr "ຊື່"
+
+msgid "FIELD_EXPERIENCE"
+msgstr "ປະສົບການ"
+
+msgid "FIELD_SKILLS"
+msgstr "ທັກສະ"
+
+msgid "FIELD_GUILD"
+msgstr "Guild"
+
+msgid "FIELD_ACHIEVEMENTS"
+msgstr "ຜົນສຳເລັດ"
+
+msgid "FIELD_QUESTS"
+msgstr "Quests"
+
+msgid "FIELD_DESCRIPTION"
+msgstr "ລາຍລະອຽດ"
+
+msgid "FIELD_SPELLS"
+msgstr "ການສະກົດຄໍາ"
+
+msgid "FIELD_DUNGEONS"
+msgstr "Dungeons"
+
+msgid "FIELD_SERVER"
+msgstr "ເຊີບເວີ"
+
+msgid "FIELD_VISIBILITY"
+msgstr "ການເບິ່ງເຫັນສາທາລະນະ"
+
+msgid "FIELD_VISIBILITY_HELP"
+msgstr "ຄ່າຂອງ 1 ໝາຍເຖິງລາຍລະອຽດຂອງຕົວອັກສອນເປັນສາທາລະນະ."
+
+msgid "FIELD_VERSION"
+msgstr "ສະບັບບັນທຶກ"
+
+msgid "FIELD_MERCENARIES"
+msgstr "ທະຫານຈ້າງເປັນເຈົ້າຂອງ"
+
+msgid "FIELD_BIOGRAPHY"
+msgstr "ຊີວະປະຫວັດ"
+
+msgid "FIELD_COLLECTIONS"
+msgstr "ຄໍເລັກຊັນ"
+
+msgid "FIELD_ASCENSION"
+msgstr "ຫ້ອງຮຽນ Ascension"
+
+msgid "FIELD_HOUSES"
+msgstr "ທີ່ຢູ່ອາໄສ"
+
+msgid "FIELD_FACTIONS"
+msgstr "ຝ່າຍຄ້ານ"
+
+msgid "FIELD_LANGUAGES"
+msgstr "ພາສາ"
+
+msgid "FIELD_ACCOUNT"
+msgstr "ຂໍ້ມູນບັນຊີ"
+
+msgid "FIELD_ARENA"
+msgstr "ຜົນການແຂ່ງຂັນ"
+
+msgid "FIELD_CHECKSUM"
+msgstr "ບັນທຶກ checksum"
+
+msgid "FIELD_CHECKSUM_HELP"
+msgstr "ຕົວເລກທີ່ຊ່ວຍກວດສອບການປ່ຽນແປງຂອງບັນທຶກ."
+
+msgid "FIELD_MATCH_COUNT"
+msgstr "ຈໍານວນການແຂ່ງຂັນ"
+
+msgid "CUSTOM_SOURCE_OPTION"
+msgstr "ອື່ນໆ…"
+
+msgid "CUSTOM_COLLECTION_OPTION"
+msgstr "ອື່ນໆ…"
+
+msgid "CHOOSE_COLLECTION"
+msgstr "ເລືອກຊຸດຂໍ້ມູນ"
+
+msgid "CHOOSE_NAMED_COLLECTION"
+msgstr "ເລືອກ %s"
+
+msgid "COLLECTION_CHARACTERS"
+msgstr "ຕົວລະຄອນ"
+
+msgid "COLLECTION_ITEMS"
+msgstr "ໄອເທັມ"
+
+msgid "COLLECTION_TOURNAMENTS"
+msgstr "ການແຂ່ງຂັນ"
+
+msgid "COLLECTION_LOAD_FAILED"
+msgstr "ໂຫຼດຊຸດຂໍ້ມູນບໍ່ໄດ້. ລອງໃໝ່ ຫຼືປ້ອນຊື່."
+
+msgid "COLLECTION_INFO"
+msgstr "ກ່ຽວກັບການເກັບກໍານີ້"
+
+msgid "COLLECTION_EXACT_NAME"
+msgstr "ຊື່ສໍາມະໂນຄົວ: %s. ຖ້າທ່ານໃສ່ມັນພາຍໃຕ້ ອື່ນ, ໃຊ້ຊື່ທີ່ແນ່ນອນນີ້."
+
+msgid "COLLECTION_INFO_CHARACTER"
+msgstr "ໂປຣໄຟລ໌ຜູ້ຫຼິ້ນສາທາລະນະ, ລວມທັງຊື່ແລະຄວາມຄືບຫນ້າທີ່ເກມແບ່ງປັນໃຫ້ເຂົາເຈົ້າ."
+
+msgid "COLLECTION_INFO_ITEM"
+msgstr "ລາຍ​ການ​ທີ່​ມີ​ຢູ່​ໃນ​ເກມ​, ມີ​ລາຍ​ລະ​ອຽດ​ເຊັ່ນ​: ຊື່​, ລາຍ​ລະ​ອຽດ​ແລະ​ປະ​ເພດ​ໃນ​ເວ​ລາ​ທີ່​ມີ​ຢູ່​."
+
+msgid "COLLECTION_INFO_TOURNAMENT"
+msgstr "ຕາຕະລາງການແຂ່ງຂັນ Magic Online ແລະລາຍລະອຽດເຫດການຂອງພວກເຂົາ."
+
+msgid "COLLECTION_INFO_FACTION"
+msgstr "ຜູ້ນທັງສອງສາມາດເຂົ້າຮ່ວມໃນເກມ."

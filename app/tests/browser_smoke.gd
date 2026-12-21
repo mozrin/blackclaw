@@ -1,58 +1,251 @@
 extends RefCounted
-## Drives the exported project's actual controls against the shared Census fixture.
+## Drives the real browser controls against the shared Census fixtures.
 
 
 static func run(browser: Control) -> void:
-	var tree := browser.get_tree()
-	var run_query := browser.get_node("%Query") as Button
-	var discover := browser.get_node("%Discover") as Button
-	browser.get_node("%Namespace").text = "ps2:v2"
-	discover.pressed.emit()
-	if not await _wait_for_action(tree, discover):
-		_finish(tree, "collection discovery timed out")
-		return
-	var discovered := browser.get_node("%Collections") as OptionButton
-	if discovered.item_count != 3 or discovered.get_item_text(2) != "faction":
-		_finish(tree, "collection discovery returned unexpected options")
-		return
-
-	browser.get_node("%Namespace").text = "eq2"
-	browser.get_node("%Collection").text = "character"
-	browser.get_node("%Filters").text = "id=9007199254740993"
-	run_query.pressed.emit()
-	if not await _wait_for_action(tree, run_query):
-		_finish(tree, "query timed out")
-		return
-	var result_tree := browser.get_node("%Results") as Tree
-	var response := result_tree.get_root()
-	if response == null or response.get_first_child() == null:
-		_finish(tree, "query response tree is empty")
-		return
-	var row := response.get_first_child()
-	if row.get_text(0) != "character_list":
-		_finish(tree, "query response has an unexpected root")
-		return
-	row.collapsed = false
-	var record := row.get_first_child()
-	record.collapsed = false
-	var identifier := record.get_first_child()
-	if identifier.get_text(1) != '"9007199254740993"':
-		_finish(tree, "identifier did not survive the result display")
-		return
-	_finish(tree, "")
-
-
-static func _wait_for_action(tree: SceneTree, button: Button) -> bool:
-	var end := Time.get_ticks_msec() + 18000
-	while button.disabled and Time.get_ticks_msec() < end:
-		await tree.process_frame
-	return not button.disabled
-
-
-static func _finish(tree: SceneTree, error: String) -> void:
+	var error := await _exercise(browser)
 	if error.is_empty():
 		print("BLACKCLAW_SMOKE_PASS")
 	else:
 		push_error("BLACKCLAW_SMOKE_FAIL: " + error)
 	if not OS.has_feature("web") and not OS.has_feature("android"):
-		tree.quit(0 if error.is_empty() else 1)
+		browser.get_tree().quit(0 if error.is_empty() else 1)
+
+
+static func _exercise(browser: Control) -> String:
+	var tree := browser.get_tree()
+	if browser.get_node("%Version").text != "Blackclaw v%s" % ProjectSettings.get_setting("application/config/version"):
+		return "sticky footer version"
+	var query := browser.get_node("%Query") as Button
+	var namespace_field := browser.get_node("%Namespace") as LineEdit
+	var collection := browser.get_node("%Collection") as LineEdit
+	var results: VBoxContainer = browser.get_node("%Results")
+	browser._apply_locale(0)
+	var source_picker := browser.get_node("%Presets") as OptionButton
+	var collection_button := browser.get_node("%Collections") as Button
+	var collections := browser.get_node("%CollectionPicker") as VBoxContainer
+	if namespace_field.visible or collection.visible:
+		return "preset fields should not be duplicated"
+	collection_button.pressed.emit()
+	var deadline := Time.get_ticks_msec() + 8000
+	while not _has_choice(collections, "Characters") and Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+	if not _pick(collections, "Characters") or not _has_choice(collections, "Choose Characters"):
+		return "collection discovery and Characters family"
+	var character_choice := _find_choice(collections, "Choose Characters")
+	var info := character_choice.get_parent().get_child(1) as Button
+	info.pressed.emit()
+	if not _has_label_fragment(collections, "Census name: character", true):
+		return "inline help explains the exact Census identifier"
+	if not _pick(collections, "Items") or not _has_choice(collections, "characters_item_stat"):
+		return "deeper collection hierarchy"
+	browser.get_node("%Back").pressed.emit()
+	if not _pick(collections, "Choose Characters") or collection.text != "character" or collection.visible:
+		return "select exact base collection from its family"
+	source_picker.select(source_picker.item_count - 1)
+	source_picker.item_selected.emit(source_picker.selected)
+	collection_button.pressed.emit()
+	if not _pick(collections, "Other") or not namespace_field.visible or not collection.visible:
+		return "custom source and collection reveal their fields"
+	for index: int in 4:
+		browser.get_node("%Games").game_selected.emit(index)
+		browser.get_node("%ExampleID").pressed.emit()
+		if not await _idle(tree, query) or not results.visible:
+			return "guided lookup %d" % index
+		if index == 0 and browser._response.get("id") != "9007199254740993":
+			return "typed EQ2 identifier precision"
+		browser.get_node("%Home").pressed.emit()
+		if not browser.get_node("%Hero").visible or not browser.get_node("%Home").is_visible_in_tree():
+			return "sticky Home navigation"
+	browser.get_node("%AdvancedToggle").pressed.emit()
+	if not browser.get_node("%AdvancedPage").visible or browser.get_node("%QueryPanel").visible:
+		return "advanced full-page navigation"
+	browser.get_node("%Back").pressed.emit()
+	if browser.get_node("%AdvancedPage").visible or not browser.get_node("%QueryPanel").visible:
+		return "advanced Back navigation"
+
+	_select(browser, browser.QUERY)
+	source_picker.select(source_picker.item_count - 1)
+	source_picker.item_selected.emit(source_picker.selected)
+	collection_button.pressed.emit()
+	if not _pick(collections, "Other"):
+		return "switch to arbitrary collection"
+	namespace_field.text = "future:v3"
+	collection.text = "future.collection"
+	browser.get_node("%Filters").text = "name=A+B & C"
+	browser.get_node("%PageSize").text = "1"
+	browser.get_node("%Projection").text = "id,children"
+	browser.get_node("%Sort").text = "id:-1"
+	browser.get_node("%Join").text = "parent^list:1"
+	browser.get_node("%Resolve").text = "parent"
+	query.pressed.emit()
+	if not await _idle(tree, query) or browser._response.is_empty():
+		return "advanced dynamic collection query"
+	var rows: Array = browser._response["future.collection_list"]
+	if rows[0].id != "9007199254740993" or rows[0].children[0].id != "9007199254740997":
+		return "nested identifier precision"
+	if not rows[0].has("optional") or rows[0].optional != null or rows[0].has("absent"):
+		return "null and absent response fields"
+	if rows[0].joined.sources.size() != 2:
+		return "joined data lost"
+	var address: String = browser.get_node("%Request").text
+	if not address.contains("s:[service-id]") or not address.contains("name=A%2BB%20%26%20C"):
+		return "redacted effective query encoding"
+	browser.get_node("%OpenRequest").pressed.emit()
+	if not browser.get_node("%RequestPage").visible or browser.get_node("%ResultPanel").visible:
+		return "search details page"
+	browser.get_node("%Back").pressed.emit()
+	_open_field(results, "Matching records")
+	var first_entry := _open_field(results, "Entry 1")
+	if not first_entry or results.at_root() or browser.get_node("%Summary").visible:
+		return "full-page record drilldown"
+	if not _has_label(results, "9007199254740993"):
+		return "exact ID on record details page"
+	if not _open_field(results, "Children") or not _open_field(results, "Entry 1"):
+		return "nested record drilldown"
+	if not _has_label(results, "9007199254740997"):
+		return "exact ID on nested details page"
+	browser.get_node("%Home").pressed.emit()
+	if not results.at_root() or not browser.get_node("%Hero").visible:
+		return "Home from nested details"
+	browser._open_results()
+	if not _open_field(results, "Matching records") or not _open_field(results, "Entry 1"):
+		return "reopen preserved results"
+	browser.get_node("%Back").pressed.emit()
+	if browser.get_node("%ResultTitle").text != "Matching records":
+		return "Back to results list"
+	browser.get_node("%Back").pressed.emit()
+	browser.get_node("%Copy").pressed.emit()
+	if browser._status_key != "STATUS_COPY_REQUESTED":
+		return "copy control"
+
+	var next := browser.get_node("%Next") as Button
+	next.pressed.emit()
+	if not await _idle(tree, query) or browser._offset != 1:
+		return "pagination offset"
+	next.pressed.emit()
+	if not await _idle(tree, query) or browser._status_key != "STATUS_EMPTY":
+		return "empty page status"
+
+	_select(browser, browser.COUNT)
+	query.pressed.emit()
+	if not await _idle(tree, query) or browser._response.get("count") != 1:
+		return "supported count"
+	collection.text = "unsupported-string"
+	query.pressed.emit()
+	if not await _idle(tree, query) or browser._status_key != "STATUS_UNSUPPORTED":
+		return "unsupported count"
+
+	_select(browser, browser.XML_QUERY)
+	namespace_field.text = "ps2:v2"
+	collection.text = "faction"
+	query.pressed.emit()
+	if not await _idle(tree, query) or not browser.get_node("%RawText").text.contains("faction_list"):
+		return "XML display"
+	namespace_field.text = "upstream-error"
+	query.pressed.emit()
+	if not await _idle(tree, query) or browser._status_key != "STATUS_CENSUS":
+		return "HTTP 200 Census XML error"
+
+	_select(browser, browser.QUERY)
+	for pair: Array in [["upstream-error", "STATUS_CENSUS"], ["unavailable", "STATUS_HTTP"]]:
+		namespace_field.text = pair[0]
+		query.pressed.emit()
+		if not await _idle(tree, query) or browser._status_key != pair[1]:
+			return "Census and HTTP errors should be distinct"
+
+	_select(browser, browser.IMAGE)
+	browser.get_node("%AssetPath").text = "/files/ps2/images/static/5391.png"
+	query.pressed.emit()
+	if not await _idle(tree, query) or browser.get_node("%ResultImage").texture == null:
+		return "public asset preview"
+
+	if not browser._fixture_stream_endpoint.is_empty():
+		_select(browser, browser.EVENTS)
+		namespace_field.text = "ps2:v2"
+		browser.get_node("%EventCharacters").text = "9007199254740997"
+		query.pressed.emit()
+		var stream_deadline := Time.get_ticks_msec() + 6000
+		while browser._event_count < 3 and Time.get_ticks_msec() < stream_deadline:
+			await tree.process_frame
+		if browser._response.get("payload", {}).get("character_id") != "9007199254740997":
+			return "scoped WebSocket subscription and exact payload"
+		query.pressed.emit()
+
+	var languages := browser.get_node("%Languages") as MenuButton
+	var menu := languages.get_popup()
+	if menu.item_count != 20 or not languages.text.is_empty() or languages.icon == null:
+		return "twenty-language icon menu"
+	for index: int in menu.item_count:
+		menu.index_pressed.emit(index)
+		await tree.process_frame
+		var expected: String = browser.LANGUAGES.keys()[index]
+		if TranslationServer.get_locale() != expected or browser.tr("FIELD_DATABASE_ID_HELP") == "FIELD_DATABASE_ID_HELP":
+			return "locale activation and catalog " + expected
+		if browser.is_layout_rtl() != (expected == "ar"):
+			return "locale direction " + expected
+	menu.index_pressed.emit(0)
+	return ""
+
+
+static func _has_choice(picker: VBoxContainer, title: String) -> bool:
+	return _find_choice(picker, title) != null
+
+
+static func _pick(picker: VBoxContainer, title: String) -> bool:
+	var button := _find_choice(picker, title)
+	if button == null:
+		return false
+	button.pressed.emit()
+	return true
+
+
+static func _find_choice(parent: Node, title: String) -> Button:
+	for child: Node in parent.get_children():
+		if child is Button and child.text.begins_with(title):
+			return child
+		if child is HBoxContainer:
+			var button := _find_choice(child, title)
+			if button != null:
+				return button
+	return null
+
+
+static func _open_field(results: VBoxContainer, title: String) -> bool:
+	for row: Node in results.get_children():
+		for child: Node in row.get_children():
+			if child is Button and child.accessibility_name.begins_with(title + "."):
+				child.pressed.emit()
+				return true
+	return false
+
+
+static func _has_label(parent: Node, value: String) -> bool:
+	for node: Node in parent.get_children():
+		if node is Label and node.text == value:
+			return true
+		if _has_label(node, value):
+			return true
+	return false
+
+
+static func _has_label_fragment(parent: Node, value: String, visible: bool) -> bool:
+	for child: Node in parent.get_children():
+		if child is Label and child.visible == visible and child.text.contains(value):
+			return true
+		if _has_label_fragment(child, value, visible):
+			return true
+	return false
+
+
+static func _select(browser: Control, mode: int) -> void:
+	var operation := browser.get_node("%Operation") as OptionButton
+	operation.select(mode)
+	operation.item_selected.emit(mode)
+
+
+static func _idle(tree: SceneTree, button: Button) -> bool:
+	var end := Time.get_ticks_msec() + 18000
+	while button.disabled and Time.get_ticks_msec() < end:
+		await tree.process_frame
+	return not button.disabled
