@@ -458,12 +458,15 @@ static func _exercise_equipment_captions(grid: Container) -> String:
 	for name: String in ["Ear", "Finger", "Wrist"]:
 		for side: String in ["Left", "Right"]:
 			var tile := _equipment_tile(grid, "%s · %s" % [name, side])
-			if tile == null or tile.get_node("SlotCaption").text != "%s\n%s" % [name, side]:
-				return "paired slots show the correct side"
+			if tile == null:
+				return "paired slots have distinct accessibility names"
+			var caption: Label = tile.get_node("SlotCaption")
+			if caption.text != "%s\n%s" % [name, side] or caption.get_visible_line_count() != 2:
+				return "both lines of each paired-slot caption are visible"
 	for name: String in ["Mount Adornment", "Mount Armor", "Event Slot", "Primary + Secondary"]:
 		var tile := _equipment_tile(grid, name)
 		var label: Label = tile.get_node("SlotCaption")
-		if label.get_line_count() > 2 or label.get_rect().end.y > tile.size.y + 0.5:
+		if label.get_line_count() != label.get_visible_line_count() or label.get_rect().end.y > tile.size.y + 0.5:
 			return "full equipment captions fit their tiles"
 		var font := label.get_theme_font("font")
 		var font_size := label.get_theme_font_size("font_size")

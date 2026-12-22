@@ -64,12 +64,13 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, pair
 	var button := Button.new()
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.theme_type_variation = &"EquipmentTile"
+	button.clip_contents = true
 	var occupied := not item(slot).is_empty()
 	var glyph := _label("◆" if occupied else "◇", &"EquipmentGlyph")
 	button.add_child(glyph)
 	glyph.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	glyph.offset_top = 7.0
-	glyph.offset_bottom = 37.0
+	glyph.offset_top = 5.0
+	glyph.offset_bottom = 31.0
 
 	var caption := _label(_tile_name(button, slot, paired_slot, "\n"), &"EquipmentSlot")
 	caption.name = "SlotCaption"
@@ -78,8 +79,8 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, pair
 	caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	caption.offset_left = 3.0
 	caption.offset_right = -3.0
-	caption.offset_top = 37.0
-	caption.offset_bottom = -4.0
+	caption.offset_top = 31.0
+	caption.offset_bottom = -3.0
 	caption.resized.connect(_fit_caption.bind(caption))
 	_fit_caption(caption)
 	describe_tile(button, slot, preview, paired_slot)
@@ -137,7 +138,6 @@ static func _label(text: String, variation: StringName) -> Label:
 	label.text_direction = Control.TEXT_DIRECTION_AUTO
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.clip_text = true
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 

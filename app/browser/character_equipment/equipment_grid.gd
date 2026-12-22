@@ -3,7 +3,7 @@ extends Container
 
 const COLUMNS := 4
 const GAP := 8.0
-const ROW_HEIGHT := 80.0
+const ROW_HEIGHT := 86.0
 
 
 func add_tile(tile: Button, joined_hands := false) -> void:
