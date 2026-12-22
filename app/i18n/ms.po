@@ -744,3 +744,9 @@ msgstr "Penampilan"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Slot"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Kiri"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Kanan"

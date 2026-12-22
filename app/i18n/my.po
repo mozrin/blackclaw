@@ -744,3 +744,9 @@ msgstr "အသွင်အပြင်"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "ပစ္စည်းနေရာ"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ဘယ်"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ညာ"

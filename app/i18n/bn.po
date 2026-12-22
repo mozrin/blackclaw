@@ -744,3 +744,9 @@ msgstr "চেহারা"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "সরঞ্জামের স্থান"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "বাম"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ডান"

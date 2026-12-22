@@ -744,3 +744,9 @@ msgstr "Aparência"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Espaço"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Esq."
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Dir."

@@ -744,3 +744,9 @@ msgstr "รูปลักษณ์"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "ช่องอุปกรณ์"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ซ้าย"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ขวา"

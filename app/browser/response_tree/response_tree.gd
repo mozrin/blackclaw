@@ -177,7 +177,7 @@ func _render(position := 0, focus_index := -1) -> void:
 	if page.has("equipment_slot"):
 		var selection: Dictionary = page.equipment_slot
 		_rows.append({
-			"key": "displayname", "label": "EQUIPMENT_SLOT", "value": Equipment.slot_name(selection), "help": "",
+			"key": "displayname", "label": "EQUIPMENT_SLOT", "value": Equipment.qualified_slot_name(self, selection), "help": "",
 		})
 		if page.get("item_loading", false):
 			add_child(_label(tr("STATUS_QUERYING"), "RecordHint"))
@@ -386,7 +386,7 @@ func _open_equipment_item(slot: Dictionary, index: int) -> void:
 	var identifier := _value_text(item.get("id"))
 	var parent: Dictionary = _pages.back()
 	var preview: Dictionary = parent.get("previews", {}).get(identifier, {})
-	var title: String = preview.get("displayname", item.get("displayname", Equipment.slot_name(slot)))
+	var title: String = preview.get("displayname", item.get("displayname", Equipment.qualified_slot_name(self, slot)))
 	var lookup := identifier.is_valid_int() and resolve_equipment_item.is_valid()
 	var page := {
 		"value": item, "row": {"title": title}, "scroll": scroll.scroll_vertical, "index": index,

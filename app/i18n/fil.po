@@ -744,3 +744,9 @@ msgstr "Hitsura"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Puwesto"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Kaliwa"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Kanan"

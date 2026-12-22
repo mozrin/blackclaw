@@ -374,11 +374,11 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 		return "closing the right drawer restores grid scrolling and focus"
 	var deadline := Time.get_ticks_msec() + 6000
 	var grid: Container = results.get_child(1)
-	while grid.get_child_count() != 7 and Time.get_ticks_msec() < deadline:
+	while grid.get_child(0).accessibility_name != "Primary + Secondary" and Time.get_ticks_msec() < deadline:
 		await tree.process_frame
 		grid = results.get_child(1)
 	var primary: Button = grid.get_child(0)
-	if grid.get_child_count() != 7 or primary.accessibility_name != "Primary + Secondary":
+	if primary.accessibility_name != "Primary + Secondary":
 		return "a confirmed two-handed weapon joins Primary and Secondary"
 	await tree.process_frame
 	var head: Button = grid.get_child(3)
@@ -394,6 +394,9 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 		var below: Button = grid.get_child(5 + column)
 		if not is_equal_approx(above.position.x, below.position.x) or not is_equal_approx(above.size.x, below.size.x):
 			return "ranged and ammo line up with the columns below"
+	var caption_error := _exercise_equipment_captions(grid)
+	if not caption_error.is_empty():
+		return caption_error
 	primary.pressed.emit()
 	deadline = Time.get_ticks_msec() + 6000
 	while not _has_label(results, "130") and Time.get_ticks_msec() < deadline:
@@ -406,9 +409,9 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	var restored := browser.get_viewport().gui_get_focus_owner()
 	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary + Secondary":
 		return "item Back restores the equipment slot and focus"
-	var unidentified: Button = results.get_child(1).get_child(6)
+	var unidentified: Button = _equipment_tile(results.get_child(1), "Ear · Right")
 	unidentified.pressed.emit()
-	if not _has_label(results, "9007199254740998"):
+	if not _has_label(results, "9007199254740998") or not _has_label(results, "Ear · Right"):
 		return "unavailable item details retain the exact ID from the character"
 	back.pressed.emit()
 	var appearance: Button = results.get_child(0).get_node("Appearance")
@@ -441,6 +444,32 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 		return "raw equipment retains its exact Census key"
 	back.pressed.emit()
 	back.pressed.emit()
+	return ""
+
+
+static func _equipment_tile(grid: Container, name: String) -> Button:
+	for tile: Button in grid.get_children():
+		if tile.accessibility_name == name:
+			return tile
+	return null
+
+
+static func _exercise_equipment_captions(grid: Container) -> String:
+	for name: String in ["Ear", "Finger", "Wrist"]:
+		for side: String in ["Left", "Right"]:
+			var tile := _equipment_tile(grid, "%s · %s" % [name, side])
+			if tile == null or tile.get_node("SlotCaption").text != "%s\n%s" % [name, side]:
+				return "paired slots show the correct side"
+	for name: String in ["Mount Adornment", "Mount Armor", "Event Slot", "Primary + Secondary"]:
+		var tile := _equipment_tile(grid, name)
+		var label: Label = tile.get_node("SlotCaption")
+		if label.get_line_count() > 2 or label.get_rect().end.y > tile.size.y + 0.5:
+			return "full equipment captions fit their tiles"
+		var font := label.get_theme_font("font")
+		var font_size := label.get_theme_font_size("font_size")
+		for word: String in name.split(" ", false):
+			if font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > label.size.x + 1.0:
+				return "an equipment caption word must fit without splitting"
 	return ""
 
 

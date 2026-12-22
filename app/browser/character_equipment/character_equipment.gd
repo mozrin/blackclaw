@@ -5,9 +5,13 @@ const EQUIPPED := "equipmentslot_list"
 const APPEARANCE := "appearanceslot_list"
 const SLOT_ORDER := [
 	"primary", "secondary", "ranged", "ammo",
-	"head", "chest", "shoulders", "forearms", "hands", "legs", "feet", "cloak", "neck", "ears", "ears2",
-	"left_ring", "right_ring", "left_wrist", "right_wrist", "waist", "activate1", "activate2",
+	"head", "chest", "shoulders", "forearms", "hands", "legs", "feet", "cloak",
+	"ears", "ears2", "left_ring", "right_ring", "left_wrist", "right_wrist", "neck", "waist", "activate1", "activate2",
 ]
+const SLOT_SIDES := {
+	"ears": "EQUIPMENT_LEFT", "left_ring": "EQUIPMENT_LEFT", "left_wrist": "EQUIPMENT_LEFT",
+	"ears2": "EQUIPMENT_RIGHT", "right_ring": "EQUIPMENT_RIGHT", "right_wrist": "EQUIPMENT_RIGHT",
+}
 
 
 static func slots(record: Dictionary, key: String) -> Array[Dictionary]:
@@ -60,16 +64,24 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, pair
 	var button := Button.new()
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.theme_type_variation = &"EquipmentTile"
-	var content := VBoxContainer.new()
-	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(content)
-	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	content.offset_left = 2
-	content.offset_right = -2
 	var occupied := not item(slot).is_empty()
-	content.add_child(_label("◆" if occupied else "◇", "EquipmentGlyph"))
-	content.add_child(_label(_tile_name(slot, paired_slot), "EquipmentSlot"))
+	var glyph := _label("◆" if occupied else "◇", &"EquipmentGlyph")
+	button.add_child(glyph)
+	glyph.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	glyph.offset_top = 7.0
+	glyph.offset_bottom = 37.0
+
+	var caption := _label(_tile_name(button, slot, paired_slot, "\n"), &"EquipmentSlot")
+	caption.name = "SlotCaption"
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD
+	button.add_child(caption)
+	caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	caption.offset_left = 3.0
+	caption.offset_right = -3.0
+	caption.offset_top = 37.0
+	caption.offset_bottom = -4.0
+	caption.resized.connect(_fit_caption.bind(caption))
+	_fit_caption(caption)
 	describe_tile(button, slot, preview, paired_slot)
 	if occupied:
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -80,7 +92,7 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, pair
 
 
 static func describe_tile(button: Button, slot: Dictionary, preview: Dictionary, paired_slot: Dictionary = {}) -> void:
-	var name := _tile_name(slot, paired_slot)
+	var name := _tile_name(button, slot, paired_slot, " · ")
 	var record := item(slot)
 	var description := String(preview.get("displayname", record.get("displayname", "")))
 	if record.is_empty():
@@ -92,9 +104,29 @@ static func describe_tile(button: Button, slot: Dictionary, preview: Dictionary,
 	button.tooltip_text = "%s\n%s" % [name, description]
 
 
-static func _tile_name(slot: Dictionary, paired_slot: Dictionary) -> String:
+static func qualified_slot_name(translator: Node, slot: Dictionary, separator := " · ") -> String:
 	var name := slot_name(slot)
+	var side_key: String = SLOT_SIDES.get(slot.get("name"), "")
+	return name if side_key.is_empty() else name + separator + translator.tr(side_key)
+
+
+static func _tile_name(translator: Node, slot: Dictionary, paired_slot: Dictionary, separator: String) -> String:
+	var name := qualified_slot_name(translator, slot, separator)
 	return name if paired_slot.is_empty() else "%s + %s" % [name, slot_name(paired_slot)]
+
+
+static func _fit_caption(label: Label) -> void:
+	if label.size.x <= 0.0:
+		return
+	var font := label.get_theme_font("font")
+	var widest := 0.0
+	const FONT_SIZE := 14
+	for word: String in label.text.replace("\n", " ").split(" ", false):
+		widest = maxf(widest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x)
+	var font_size := FONT_SIZE
+	if widest > label.size.x:
+		font_size = maxi(10, floori(FONT_SIZE * label.size.x / widest))
+	label.add_theme_font_size_override("font_size", font_size)
 
 
 static func _label(text: String, variation: StringName) -> Label:
@@ -104,7 +136,8 @@ static func _label(text: String, variation: StringName) -> Label:
 	label.text = text
 	label.text_direction = Control.TEXT_DIRECTION_AUTO
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.clip_text = true
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 

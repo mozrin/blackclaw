@@ -60,7 +60,15 @@
           {"id": 2, "name": "head", "displayname": "Head"},
           {"id": 3, "name": "chest", "displayname": "Chest"},
           {"id": 4, "name": "shoulders", "displayname": "Shoulders"},
-          {"id": 12, "name": "ears2", "displayname": "Ear", "item": {"id": 9007199254740998}}
+          {"id": 11, "name": "ears", "displayname": "Ear"},
+          {"id": 12, "name": "ears2", "displayname": "Ear", "item": {"id": 9007199254740998}},
+          {"id": 9, "name": "left_ring", "displayname": "Finger"},
+          {"id": 10, "name": "right_ring", "displayname": "Finger"},
+          {"id": 14, "name": "left_wrist", "displayname": "Wrist"},
+          {"id": 15, "name": "right_wrist", "displayname": "Wrist"},
+          {"id": 24, "name": "mount_adornment", "displayname": "Mount Adornment"},
+          {"id": 25, "name": "mount_armor", "displayname": "Mount Armor"},
+          {"id": 67, "name": "event_slot", "displayname": "Event Slot"}
         ],
         "appearanceslot_list": [
           {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 303100, "typeinfo": {"wieldstyle": "One-Handed"}}},

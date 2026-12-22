@@ -744,3 +744,9 @@ msgstr "ຮູບລັກ"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "ຊ່ອງອຸປະກອນ"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ຊ້າຍ"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ຂວາ"

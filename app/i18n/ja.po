@@ -744,3 +744,9 @@ msgstr "外見"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "スロット"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "左"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "右"

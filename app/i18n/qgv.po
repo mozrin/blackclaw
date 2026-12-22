@@ -744,3 +744,9 @@ msgstr "Kashaya"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Dor"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Aitlu"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Dif"

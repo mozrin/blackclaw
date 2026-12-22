@@ -744,3 +744,9 @@ msgstr "외형"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "장착 칸"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "왼쪽"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "오른쪽"

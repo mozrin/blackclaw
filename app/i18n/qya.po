@@ -744,3 +744,9 @@ msgstr "Canta"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Nómë"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Hyarya"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Forya"

@@ -744,3 +744,9 @@ msgstr "Apparence"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Emplacement"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Gauche"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Droite"

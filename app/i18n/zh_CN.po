@@ -744,3 +744,9 @@ msgstr "外观"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "装备栏位"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "左"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "右"

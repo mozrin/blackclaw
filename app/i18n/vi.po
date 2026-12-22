@@ -744,3 +744,9 @@ msgstr "Ngoại hình"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Ô trang bị"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Trái"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Phải"

@@ -744,3 +744,9 @@ msgstr "Aussehen"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Ausrüstungsplatz"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Links"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Rechts"

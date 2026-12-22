@@ -744,3 +744,9 @@ msgstr "Внешний вид"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "Ячейка"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Левая"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Правая"

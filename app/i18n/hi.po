@@ -744,3 +744,9 @@ msgstr "रूप"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "स्लॉट"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "बायाँ"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "दायाँ"

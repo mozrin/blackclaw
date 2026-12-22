@@ -744,3 +744,9 @@ msgstr "រូបរាង"
 
 msgid "EQUIPMENT_SLOT"
 msgstr "រន្ធឧបករណ៍"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ឆ្វេង"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ស្តាំ"
