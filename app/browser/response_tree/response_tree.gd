@@ -236,22 +236,50 @@ func _render_equipment(page: Dictionary) -> void:
 		tab.pressed.connect(_select_equipment_set.bind(key))
 		tabs.add_child(tab)
 		_buttons[-2 if key == Equipment.EQUIPPED else -3] = tab
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	add_child(grid)
 	var slots := Equipment.slots(owner, page.equipment_key)
 	if slots.is_empty():
 		add_child(_label(tr("NOTHING_LISTED"), "RecordHint"))
 		return
 	var previews: Dictionary = page.get("previews", {})
+	var hands := Equipment.hand_indices(slots)
+	var paired := hands.x >= 0 and hands.y >= 0
+	var joined := paired and _joined_hands(slots, hands, previews)
+	page.joined_hands = joined
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	var weapons: HBoxContainer
+	if paired:
+		weapons = HBoxContainer.new()
+		weapons.add_theme_constant_override("separation", 8)
+		add_child(weapons)
 	for index: int in slots.size():
+		if joined and index == hands.y:
+			continue
 		var slot := slots[index]
 		var preview: Dictionary = previews.get(_value_text(Equipment.item(slot).get("id")), {})
-		var button := Equipment.tile(slot, preview, _open_equipment_item.bind(slot, index))
-		grid.add_child(button)
+		var pair: Dictionary = slots[hands.y] if joined and index == hands.x else {}
+		var button := Equipment.tile(slot, preview, _open_equipment_item.bind(slot, index), pair)
+		if not pair.is_empty():
+			button.size_flags_stretch_ratio = 2.0
+		var weapon_slot: bool = slot.get("name") in ["primary", "secondary", "ranged", "ammo"]
+		var container: Container = weapons if paired and weapon_slot else grid
+		container.add_child(button)
 		_buttons[index] = button
+	if grid.get_child_count() > 0:
+		add_child(grid)
+	else:
+		grid.free()
+
+
+func _joined_hands(slots: Array[Dictionary], hands: Vector2i, previews: Dictionary) -> bool:
+	var primary := Equipment.item(slots[hands.x])
+	var secondary := Equipment.item(slots[hands.y])
+	var identifier := _value_text(primary.get("id"))
+	if not secondary.is_empty() and (not identifier.is_valid_int() or _value_text(secondary.get("id")) != identifier):
+		return false
+	return Equipment.is_two_handed(primary) or Equipment.is_two_handed(previews.get(identifier, {}))
 
 
 func _select_equipment_set(key: String) -> void:
@@ -268,10 +296,22 @@ func _load_equipment_previews(page: Dictionary) -> void:
 	if _pages.is_empty() or not is_same(_pages.back(), page) or not is_visible_in_tree():
 		return
 	var slots := Equipment.slots(page.equipment_owner, page.equipment_key)
+	var hands := Equipment.hand_indices(slots)
+	var joined := hands.x >= 0 and hands.y >= 0 and _joined_hands(slots, hands, page.previews)
+	if joined != page.get("joined_hands", false):
+		var focused := get_viewport().gui_get_focus_owner()
+		var focus_index: int = _buttons.find_key(focused) if focused in _buttons.values() else -1
+		_render(scroll.scroll_vertical, hands.x if joined and focus_index == hands.y else focus_index)
+		if focus_index < -1:
+			focus_row(focus_index)
+		return
 	for index: int in slots.size():
+		if not _buttons.has(index):
+			continue
 		var slot := slots[index]
 		var preview: Dictionary = page.previews.get(_value_text(Equipment.item(slot).get("id")), {})
-		Equipment.describe_tile(_buttons[index], slot, preview)
+		var pair: Dictionary = slots[hands.y] if joined and index == hands.x else {}
+		Equipment.describe_tile(_buttons[index], slot, preview, pair)
 
 
 func _open_equipment_item(slot: Dictionary, index: int) -> void:

@@ -78,7 +78,8 @@ screens show the four cards in one row.
    among the data fields. Game names and copied Census data retain their
    source values.
    A single EverQuest II character opens a profile with links to the Census
-   data available for that character. **Equipment** opens a labeled grid.
+   data available for that character. **Equipment** opens a four-column grid
+   with Primary and Secondary side by side. A two-handed weapon spans both slots.
    Switch between **Equipped** and **Appearance**, then tap an occupied slot
    for the item’s details. On desktop, hover over a slot to see the item name.
    Back returns to the same slot. The **Equipment** label stays next to the

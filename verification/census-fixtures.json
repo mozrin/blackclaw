@@ -54,10 +54,15 @@
         "stats": {"health": {"max": 16729732890}, "power": {"max": 666075499}},
         "equipmentslot_list": [
           {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 3109490644}},
+          {"id": 1, "name": "secondary", "displayname": "Secondary"},
+          {"id": 16, "name": "ranged", "displayname": "Ranged"},
+          {"id": 17, "name": "ammo", "displayname": "Ammo"},
           {"id": 2, "name": "head", "displayname": "Head"},
           {"id": 12, "name": "ears2", "displayname": "Ear", "item": {"id": 9007199254740998}}
         ],
         "appearanceslot_list": [
+          {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 303100, "typeinfo": {"wieldstyle": "One-Handed"}}},
+          {"id": 1, "name": "secondary", "displayname": "Secondary", "item": {"id": 303101}},
           {"id": 2, "name": "head", "displayname": "Head", "item": {"id": 3109490644}}
         ],
         "equipment": [{"id": 9007199254740997, "enchanted": null}]
@@ -69,6 +74,7 @@
     "item_list": [{
       "id": 3109490644,
       "displayname": "Fixture Staff of Balance",
+      "typeinfo": {"wieldstyle": "Two-Handed"},
       "leveltouse": 130,
       "modifiers": {"agility": {"displayname": "Agility", "value": 7534}}
     }],

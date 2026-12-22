@@ -42,9 +42,23 @@ static func world(record: Dictionary) -> String:
 	return value if value is String else ""
 
 
-static func tile(slot: Dictionary, preview: Dictionary, activate: Callable) -> Button:
+static func hand_indices(entries: Array[Dictionary]) -> Vector2i:
+	var hands := Vector2i(-1, -1)
+	for index: int in entries.size():
+		match entries[index].get("name"):
+			"primary": hands.x = index
+			"secondary": hands.y = index
+	return hands
+
+
+static func is_two_handed(record: Dictionary) -> bool:
+	var type_info: Variant = record.get("typeinfo")
+	return type_info is Dictionary and type_info.get("wieldstyle") == "Two-Handed"
+
+
+static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, paired_slot: Dictionary = {}) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size.y = 96
+	button.custom_minimum_size.y = 80
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.theme_type_variation = &"EquipmentTile"
 	var content := VBoxContainer.new()
@@ -56,8 +70,8 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable) -> B
 	content.offset_right = -5
 	var occupied := not item(slot).is_empty()
 	content.add_child(_label("◆" if occupied else "◇", "EquipmentGlyph"))
-	content.add_child(_label(slot_name(slot), "EquipmentSlot"))
-	describe_tile(button, slot, preview)
+	content.add_child(_label(_tile_name(slot, paired_slot), "EquipmentSlot"))
+	describe_tile(button, slot, preview, paired_slot)
 	if occupied:
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.pressed.connect(activate)
@@ -66,8 +80,8 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable) -> B
 	return button
 
 
-static func describe_tile(button: Button, slot: Dictionary, preview: Dictionary) -> void:
-	var name := slot_name(slot)
+static func describe_tile(button: Button, slot: Dictionary, preview: Dictionary, paired_slot: Dictionary = {}) -> void:
+	var name := _tile_name(slot, paired_slot)
 	var record := item(slot)
 	var description := String(preview.get("displayname", record.get("displayname", "")))
 	if record.is_empty():
@@ -77,6 +91,11 @@ static func describe_tile(button: Button, slot: Dictionary, preview: Dictionary)
 	button.accessibility_name = name
 	button.accessibility_description = description
 	button.tooltip_text = "%s\n%s" % [name, description]
+
+
+static func _tile_name(slot: Dictionary, paired_slot: Dictionary) -> String:
+	var name := slot_name(slot)
+	return name if paired_slot.is_empty() else "%s + %s" % [name, slot_name(paired_slot)]
 
 
 static func _label(text: String, variation: StringName) -> Label:

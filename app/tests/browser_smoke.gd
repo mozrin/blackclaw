@@ -344,15 +344,22 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	await tree.process_frame
 	if not heading.is_visible_in_tree() or heading.text != "EQUIPMENT" or viewport.is_ancestor_of(bar):
 		return "section label lives in the pinned character bar"
-	var empty: Button = results.get_child(1).get_child(0)
+	var grid := results.get_child(2) as GridContainer
+	if grid == null or grid.columns != 4:
+		return "equipment uses four columns"
+	var empty: Button = grid.get_child(0)
 	if empty.accessibility_name != "Head" or not empty.disabled:
 		return "an unoccupied slot is labeled and does not open item details"
-	var primary: Button = results.get_child(1).get_child(1)
 	var deadline := Time.get_ticks_msec() + 6000
-	while not primary.tooltip_text.contains("Fixture Staff of Balance") and Time.get_ticks_msec() < deadline:
+	var weapons: HBoxContainer = results.get_child(1)
+	while weapons.get_child_count() != 3 and Time.get_ticks_msec() < deadline:
 		await tree.process_frame
-	if not primary.tooltip_text.contains("Fixture Staff of Balance"):
-		return "occupied slot exposes the item name as a desktop preview"
+		weapons = results.get_child(1)
+	var primary: Button = weapons.get_child(0)
+	if weapons.get_child_count() != 3 or primary.accessibility_name != "Primary + Secondary":
+		return "a confirmed two-handed weapon joins Primary and Secondary"
+	if primary.size_flags_stretch_ratio != 2.0 or not primary.tooltip_text.contains("Fixture Staff of Balance"):
+		return "the joined tile takes two positions and previews the weapon"
 	primary.pressed.emit()
 	deadline = Time.get_ticks_msec() + 6000
 	while not _has_label(results, "130") and Time.get_ticks_msec() < deadline:
@@ -363,17 +370,25 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	await tree.process_frame
 	await tree.process_frame
 	var restored := browser.get_viewport().gui_get_focus_owner()
-	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary":
+	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary + Secondary":
 		return "item Back restores the equipment slot and focus"
-	var unidentified: Button = results.get_child(1).get_child(2)
+	var unidentified: Button = results.get_child(2).get_child(1)
 	unidentified.pressed.emit()
 	if not _has_label(results, "9007199254740998"):
 		return "unavailable item details retain the exact ID from the character"
 	back.pressed.emit()
 	var appearance: Button = results.get_child(0).get_child(1)
 	appearance.pressed.emit()
-	if results.get_child(1).get_child_count() != 1:
+	weapons = results.get_child(1)
+	if weapons.get_child_count() != 2 or results.get_child(2).get_child_count() != 1:
 		return "appearance shows its separate slot list"
+	var main_hand := weapons.get_child(0) as Button
+	var off_hand := weapons.get_child(1) as Button
+	if main_hand.accessibility_name != "Primary" or off_hand.accessibility_name != "Secondary":
+		return "a one-handed weapon and its off-hand item have separate controls"
+	await tree.process_frame
+	if not is_equal_approx(main_hand.position.y, off_hand.position.y):
+		return "Primary and Secondary share one row"
 	browser._apply_locale(browser.LANGUAGES.keys().find("ar"))
 	browser._update_language_text()
 	if heading.text != browser.tr("FIELD_EQUIPMENT") or not bar.is_layout_rtl():

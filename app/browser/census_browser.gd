@@ -673,12 +673,12 @@ func _resolve_equipment_previews(record: Dictionary) -> Dictionary:
 		return {}
 	_census.service_id = _submitted.service_id
 	var result := await _census.query(CensusClient.EQ2, "item", [
-		["id", ",".join(identifiers)], ["c:show", "id,displayname"], ["c:limit", str(identifiers.size())],
+		["id", ",".join(identifiers)], ["c:show", "id,displayname,typeinfo.wieldstyle"], ["c:limit", str(identifiers.size())],
 	])
 	var names := {}
 	if result.ok and result.data.get("item_list") is Array:
 		for item: Variant in result.data.item_list:
-			if item is Dictionary and item.get("displayname") is String:
+			if item is Dictionary and not _census_identifier(item.get("id")).is_empty():
 				names[_census_identifier(item.get("id"))] = item
 	return names
 
