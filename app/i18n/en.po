@@ -725,3 +725,27 @@ msgstr "Warders"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Advancement %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Raw data"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Max health"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Max power"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Equipped"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Appearance"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Slot"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Left"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Right"

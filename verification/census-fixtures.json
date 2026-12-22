@@ -44,16 +44,55 @@
       {
         "id": 9007199254740993,
         "name": {"first": "Fixture"},
-        "type": {"level": 125},
+        "type": {"level": 125, "class": "Conjuror"},
         "locationdata": {"world": "Example"},
         "pvp": {"deaths": 0, "last_killer": 4294967295},
         "alternateadvancements": {
           "availablepoints": 0,
           "alternateadvancement_list": [{"tier": 8, "treeID": 11, "id": 1123119477}]
         },
+        "stats": {"health": {"max": 16729732890}, "power": {"max": 666075499}},
+        "equipmentslot_list": [
+          {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 3109490644}},
+          {"id": 1, "name": "secondary", "displayname": "Secondary"},
+          {"id": 16, "name": "ranged", "displayname": "Ranged"},
+          {"id": 17, "name": "ammo", "displayname": "Ammo"},
+          {"id": 2, "name": "head", "displayname": "Head"},
+          {"id": 3, "name": "chest", "displayname": "Chest"},
+          {"id": 4, "name": "shoulders", "displayname": "Shoulders"},
+          {"id": 11, "name": "ears", "displayname": "Ear"},
+          {"id": 12, "name": "ears2", "displayname": "Ear", "item": {"id": 9007199254740998}},
+          {"id": 9, "name": "left_ring", "displayname": "Finger"},
+          {"id": 10, "name": "right_ring", "displayname": "Finger"},
+          {"id": 14, "name": "left_wrist", "displayname": "Wrist"},
+          {"id": 15, "name": "right_wrist", "displayname": "Wrist"},
+          {"id": 24, "name": "mount_adornment", "displayname": "Mount Adornment"},
+          {"id": 25, "name": "mount_armor", "displayname": "Mount Armor"},
+          {"id": 67, "name": "event_slot", "displayname": "Event Slot"}
+        ],
+        "appearanceslot_list": [
+          {"id": 0, "name": "primary", "displayname": "Primary", "item": {"id": 303100, "typeinfo": {"wieldstyle": "One-Handed"}}},
+          {"id": 1, "name": "secondary", "displayname": "Secondary", "item": {"id": 303101}},
+          {"id": 16, "name": "ranged", "displayname": "Ranged"},
+          {"id": 17, "name": "ammo", "displayname": "Ammo"},
+          {"id": 2, "name": "head", "displayname": "Head", "item": {"id": 3109490644}},
+          {"id": 3, "name": "chest", "displayname": "Chest"},
+          {"id": 4, "name": "shoulders", "displayname": "Shoulders"},
+          {"id": 5, "name": "forearms", "displayname": "Forearms"}
+        ],
         "equipment": [{"id": 9007199254740997, "enchanted": null}]
       }
     ],
+    "returned": 1
+  },
+  "eq2_item": {
+    "item_list": [{
+      "id": 3109490644,
+      "displayname": "Fixture Staff of Balance",
+      "typeinfo": {"wieldstyle": "Two-Handed"},
+      "leveltouse": 130,
+      "modifiers": {"agility": {"displayname": "Agility", "value": 7534}}
+    }],
     "returned": 1
   },
   "eq2_advancement": {

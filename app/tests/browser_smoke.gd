@@ -114,6 +114,9 @@ static func _exercise(browser: Control) -> String:
 		if index == 0 and browser._response.get("id") != "9007199254740993":
 			return "typed EQ2 identifier precision"
 		if index == 0:
+			var equipment_error := await _exercise_equipment(browser, results)
+			if not equipment_error.is_empty():
+				return equipment_error
 			var language_error := await _exercise_localized_advancements(browser, results)
 			if not language_error.is_empty():
 				return language_error
@@ -322,6 +325,154 @@ static func _exercise_collection_drilldown(browser: Control, results: VBoxContai
 		browser.get_node("%Back").pressed.emit()
 	if results.current_title() != origin:
 		return "Back restores the originating record"
+	return ""
+
+
+static func _exercise_equipment(browser: Control, results: VBoxContainer) -> String:
+	var tree := browser.get_tree()
+	var back: Button = browser.get_node("%Back")
+	var bar: Control = browser.get_node("%CharacterBar")
+	var heading: Label = browser.get_node("%CharacterSection")
+	var title: Label = browser.get_node("%ResultTitle")
+	var viewport: ScrollContainer = browser.get_node("%Viewport")
+	if not bar.visible or browser.get_node("%Brand").text != "Blackclaw EQ2":
+		return "EQ2 profile uses the game title and pinned character bar"
+	if browser.get_node("%CharacterContext").text != "Fixture · Example" or not _has_label(results, "16729732890"):
+		return "profile shows the Census server and exact health"
+	if not _open_field(results, "Equipment") or not results.on_equipment_grid() or title.visible:
+		return "Equipment opens a grid without a duplicate page heading"
+	await tree.process_frame
+	if not heading.is_visible_in_tree() or heading.text != "EQUIPMENT" or viewport.is_ancestor_of(bar):
+		return "section label lives in the pinned character bar"
+	var appearance_tab: Button = results.get_child(0).get_node("Appearance")
+	var appearance_label: Label = appearance_tab.get_child(0)
+	if appearance_label.text != "Appearance" or appearance_label.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING:
+		return "the full Appearance tab label remains visible"
+	if appearance_label.get_line_count() != 1 or appearance_label.size.y > appearance_tab.size.y:
+		return "Appearance fits the tested viewport"
+	var drawer: Control = browser.get_node("%CharacterDrawer")
+	var sections: Button = results.get_child(0).get_node("CharacterSections")
+	var stats: Button = results.get_child(0).get_node("CharacterStats")
+	sections.pressed.emit()
+	if not drawer.visible or not _find_choice(drawer._sections, "Equipment"):
+		return "the left drawer exposes the character sections"
+	back.pressed.emit()
+	if drawer.visible or not sections.has_focus() or not results.on_equipment_grid():
+		return "Back closes the left drawer and restores focus on the grid"
+	stats.pressed.emit()
+	if not drawer.visible or not _has_label(drawer, "Health") or drawer._sections.visible:
+		return "the right drawer displays character stats"
+	if browser.get_node("%SafeArea").scroll != drawer.drawer_scroll:
+		return "touch scrolling is sent to the open drawer"
+	if not _open_field(drawer._stats, "Health") or not _has_label(drawer, "16729732890"):
+		return "stats drill-down stays inside the drawer"
+	back.pressed.emit()
+	if not drawer.visible or not drawer._stats.at_root():
+		return "Back unwinds the stat group before closing the right drawer"
+	back.pressed.emit()
+	if drawer.visible or not stats.has_focus() or browser.get_node("%SafeArea").scroll != viewport:
+		return "closing the right drawer restores grid scrolling and focus"
+	var deadline := Time.get_ticks_msec() + 6000
+	var grid: Container = results.get_child(1)
+	while grid.get_child(0).accessibility_name != "Primary + Secondary" and Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+		grid = results.get_child(1)
+	var primary: Button = grid.get_child(0)
+	if primary.accessibility_name != "Primary + Secondary":
+		return "a confirmed two-handed weapon joins Primary and Secondary"
+	await tree.process_frame
+	var head: Button = grid.get_child(3)
+	var chest: Button = grid.get_child(4)
+	if head.accessibility_name != "Head" or not head.disabled:
+		return "an unoccupied slot is labeled and does not open item details"
+	if not primary.tooltip_text.contains("Fixture Staff of Balance"):
+		return "the joined tile previews the weapon"
+	if not is_equal_approx(primary.position.x, head.position.x) or not is_equal_approx(primary.get_rect().end.x, chest.get_rect().end.x):
+		return "the joined tile spans exactly the first two equipment columns"
+	for column in 2:
+		var above: Button = grid.get_child(1 + column)
+		var below: Button = grid.get_child(5 + column)
+		if not is_equal_approx(above.position.x, below.position.x) or not is_equal_approx(above.size.x, below.size.x):
+			return "ranged and ammo line up with the columns below"
+	var caption_error := _exercise_equipment_captions(grid)
+	if not caption_error.is_empty():
+		return caption_error
+	primary.pressed.emit()
+	deadline = Time.get_ticks_msec() + 6000
+	while not _has_label(results, "130") and Time.get_ticks_msec() < deadline:
+		await tree.process_frame
+	if drawer.visible or results.on_equipment_grid() or title.text != "Fixture Staff of Balance" or not _has_label(results, "130"):
+		return "tap opens the equipment item's Census details"
+	back.pressed.emit()
+	await tree.process_frame
+	await tree.process_frame
+	var restored := browser.get_viewport().gui_get_focus_owner()
+	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary + Secondary":
+		return "item Back restores the equipment slot and focus"
+	var unidentified: Button = _equipment_tile(results.get_child(1), "Ear · Right")
+	unidentified.pressed.emit()
+	if not _has_label(results, "9007199254740998") or not _has_label(results, "Ear · Right"):
+		return "unavailable item details retain the exact ID from the character"
+	back.pressed.emit()
+	var appearance: Button = results.get_child(0).get_node("Appearance")
+	appearance.pressed.emit()
+	grid = results.get_child(1)
+	if grid.get_child_count() != 8:
+		return "appearance shows its separate slot list"
+	var main_hand := grid.get_child(0) as Button
+	var off_hand := grid.get_child(1) as Button
+	if main_hand.accessibility_name != "Primary" or off_hand.accessibility_name != "Secondary":
+		return "a one-handed weapon and its off-hand item have separate controls"
+	await tree.process_frame
+	if not is_equal_approx(main_hand.position.y, off_hand.position.y):
+		return "Primary and Secondary share one row"
+	for column in 4:
+		var above: Button = grid.get_child(column)
+		var below: Button = grid.get_child(4 + column)
+		if not is_equal_approx(above.position.x, below.position.x) or not is_equal_approx(above.size.x, below.size.x):
+			return "all four unmerged weapon positions line up with the next row"
+	browser._apply_locale(browser.LANGUAGES.keys().find("ar"))
+	browser._update_language_text()
+	if heading.text != browser.tr("FIELD_EQUIPMENT") or not bar.is_layout_rtl():
+		return "equipment bar is localized and mirrored in Arabic"
+	browser._apply_locale(0)
+	browser._update_language_text()
+	back.pressed.emit()
+	if not _open_field(results, "Raw data") or not _open_field(results, "Equipment"):
+		return "profile exposes the original Census record"
+	if results.on_equipment_grid() or not _has_label(results, "Census key · equipmentslot_list"):
+		return "raw equipment retains its exact Census key"
+	back.pressed.emit()
+	back.pressed.emit()
+	return ""
+
+
+static func _equipment_tile(grid: Container, name: String) -> Button:
+	for tile: Button in grid.get_children():
+		if tile.accessibility_name == name:
+			return tile
+	return null
+
+
+static func _exercise_equipment_captions(grid: Container) -> String:
+	for name: String in ["Ear", "Finger", "Wrist"]:
+		for side: String in ["Left", "Right"]:
+			var tile := _equipment_tile(grid, "%s · %s" % [name, side])
+			if tile == null:
+				return "paired slots have distinct accessibility names"
+			var caption: Label = tile.get_node("SlotCaption")
+			if caption.text != "%s\n%s" % [name, side] or caption.get_visible_line_count() != 2:
+				return "both lines of each paired-slot caption are visible"
+	for name: String in ["Mount Adornment", "Mount Armor", "Event Slot", "Primary + Secondary"]:
+		var tile := _equipment_tile(grid, name)
+		var label: Label = tile.get_node("SlotCaption")
+		if label.get_line_count() != label.get_visible_line_count() or label.get_rect().end.y > tile.size.y + 0.5:
+			return "full equipment captions fit their tiles"
+		var font := label.get_theme_font("font")
+		var font_size := label.get_theme_font_size("font_size")
+		for word: String in name.split(" ", false):
+			if font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > label.size.x + 1.0:
+				return "an equipment caption word must fit without splitting"
 	return ""
 
 

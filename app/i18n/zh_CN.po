@@ -726,3 +726,27 @@ msgstr "守护兽"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "进阶项目 %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "原始数据"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "生命值上限"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "能量上限"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "已装备"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "外观"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "装备栏位"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "左"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "右"

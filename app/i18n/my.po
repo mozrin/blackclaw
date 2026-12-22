@@ -726,3 +726,27 @@ msgstr "အဖော်များ"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "တိုးတက်မှု %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "မူရင်းဒေတာ"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "အများဆုံး အသက်စွမ်း"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "အများဆုံး စွမ်းအင်"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "ဝတ်ဆင်ထားသည်"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "အသွင်အပြင်"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "ပစ္စည်းနေရာ"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ဘယ်"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ညာ"

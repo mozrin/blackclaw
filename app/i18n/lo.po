@@ -726,3 +726,27 @@ msgstr "ສັດຄູ່ຫູ"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "ຄວາມກ້າວໜ້າ %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "ຂໍ້ມູນດິບ"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "ພະລັງຊີວິດສູງສຸດ"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "ພະລັງງານສູງສຸດ"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "ທີ່ສວມຢູ່"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "ຮູບລັກ"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "ຊ່ອງອຸປະກອນ"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ຊ້າຍ"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ຂວາ"

@@ -84,6 +84,12 @@ class CensusFixtureHandler(BaseHTTPRequestHandler):
                 return
             self.send_fixture("empty" if page == "2" else "collection")
             return
+        if (namespace, collection) == ("eq2", "item"):
+            if identifiers and identifiers[0] != "3109490644":
+                self.send_document(200, "application/json", b'{"item_list":[],"returned":0}')
+            else:
+                self.send_fixture("eq2_item")
+            return
         if (namespace, collection) == ("eq2", "alternateadvancement"):
             self.send_fixture("eq2_advancement" if parameters.get("id") == ["11"] else "empty")
             return

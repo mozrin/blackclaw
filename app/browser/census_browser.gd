@@ -6,6 +6,7 @@ const EventStream := preload("res://addons/blackclaw_census/event_stream.gd")
 const QueryInput := preload("query_input/query_input.gd")
 const BrowserTheme := preload("browser_theme/browser_theme.gd")
 const GameGallery := preload("game_gallery/game_gallery.gd")
+const Equipment := preload("character_equipment/character_equipment.gd")
 const ServiceAccess := preload("service_access/service_access.gd")
 const BACK_ICON := preload("browser_theme/back.png")
 const PAGE_SIZE := 12
@@ -20,6 +21,7 @@ const LANGUAGES := {
 const PREFERENCES_PATH := "user://preferences.cfg"
 const GAME_NAMESPACES := [CensusClient.EQ2, CensusClient.PS2_PC, CensusClient.DCUO, CensusClient.MTGO]
 const PLANETSIDE_NAMESPACES := [CensusClient.PS2_PC, CensusClient.PS2_PLAYSTATION_US, CensusClient.PS2_PLAYSTATION_EU]
+const GAME_ABBREVIATIONS := ["EQ2", "PS2", "DCUO", "MTGO"]
 const GAME_COLLECTIONS := ["character", "item", "character", "tournament_calendar"]
 const EXAMPLE_IDS := ["502511604703", "80", "562949958882512", "184612"]
 const OPERATION_LABELS := [
@@ -92,7 +94,6 @@ var _has_results := false
 var _search_scroll := 0
 var _return_scroll := 0
 var _search_focus: Control
-var _details_heading := ""
 var _record_title := ""
 var _search_feedback := false
 var _collection_cache: Dictionary = {}
@@ -207,8 +208,13 @@ func _setup_controls() -> void:
 	%OpenRequest.pressed.connect(_open_request)
 	%PauseEvents.pressed.connect(_stream.stop)
 	_tree.changed.connect(_record_level_changed)
+	_tree.character_drawer_requested.connect(_open_character_drawer)
+	%CharacterDrawer.section_chosen.connect(_tree.open_character_section)
+	%CharacterDrawer.closed.connect(_close_character_drawer)
 	_tree.resolve_reference = _resolve_record_reference
 	_tree.resolve_advancement_names = _resolve_advancement_names
+	_tree.resolve_equipment_previews = _resolve_equipment_previews
+	_tree.resolve_equipment_item = _resolve_equipment_item
 	%ExampleID.pressed.connect(func() -> void:
 		if _selected_game >= 0:
 			_identifier.text = EXAMPLE_IDS[_selected_game]
@@ -432,6 +438,8 @@ func _update_page_visibility() -> void:
 	var root_result := _page != Page.DETAILS
 	%Back.visible = _page in [Page.CREDITS, Page.LANGUAGES_PAGE] or (_page != Page.HOME and _service_chosen)
 	_update_back_icon()
+	_result_title.visible = not (_page == Page.DETAILS and _tree.on_equipment_grid())
+	_copy.get_parent().visible = root_result
 	%StatusPanel.visible = root_result and (_record_title.is_empty() or _status_key not in ["STATUS_RECORD", "STATUS_RETURNED"])
 	_summary.visible = root_result and not _summary.text.is_empty()
 	%OpenRequest.visible = root_result and not _request_label.text.is_empty()
@@ -449,8 +457,33 @@ func _update_page_visibility() -> void:
 
 
 func _update_game_bar() -> void:
-	%GameBar.visible = _page in [Page.GAME, Page.PLATFORM, Page.RESULTS, Page.DETAILS, Page.ADVANCED, Page.COLLECTIONS, Page.REQUEST]
+	var game_page := _page in [
+		Page.GAME, Page.PLATFORM, Page.RESULTS, Page.DETAILS, Page.ADVANCED, Page.COLLECTIONS, Page.REQUEST,
+	]
+	var abbreviation := ""
+	if game_page and _selected_game >= 0:
+		abbreviation = GAME_ABBREVIATIONS[_selected_game]
+	%Brand.text = "Blackclaw" if abbreviation.is_empty() else "Blackclaw " + abbreviation
+	var equipment: bool = _page == Page.DETAILS and _tree.in_equipment()
+	var profile := _page == Page.RESULTS and _is_eq2_profile()
+	%GameBar.visible = game_page and not (equipment or profile)
 	%GameBarTitle.text = _game_heading if _game_platform.is_empty() else "%s · %s" % [_game_heading, tr(_game_platform)]
+	%CharacterBar.visible = equipment or profile
+	if not %CharacterBar.visible:
+		return
+	var record: Dictionary = _tree.equipment_owner() if equipment else _response
+	var name_data: Variant = record.get("name")
+	var name_text: Variant = name_data.get("first") if name_data is Dictionary else name_data
+	var character_name: String = name_text if name_text is String and not name_text.is_empty() else _record_title
+	var server := Equipment.world(record)
+	%CharacterContext.text = character_name if server.is_empty() else "%s · %s" % [character_name, server]
+	%CharacterSection.visible = equipment
+	%CharacterSection.text = tr("FIELD_EQUIPMENT").to_upper()
+
+
+func _is_eq2_profile() -> bool:
+	return _submitted.get("namespace") == CensusClient.EQ2 and _submitted.get("collection") == "character" \
+		and _submitted.get("operation") == LOOKUP and not _record_title.is_empty() and _tree.visible
 
 
 func _update_back_icon() -> void:
@@ -496,6 +529,7 @@ func _open_languages() -> void:
 
 func _close_languages() -> void:
 	_page = _language_origin
+	_update_result_title()
 	_update_page_visibility()
 	_scroll_to(_language_scroll, _languages)
 
@@ -564,10 +598,29 @@ func _close_request() -> void:
 	_scroll_to(_return_scroll, %OpenRequest)
 
 
+func _open_character_drawer(stats: bool, source: Control) -> void:
+	if stats:
+		var record: Dictionary = _tree.equipment_owner() if _tree.on_equipment_grid() else _response
+		var attributes: Variant = record.get("stats")
+		%CharacterDrawer.show_stats(attributes if attributes is Dictionary else {}, source)
+	else:
+		%CharacterDrawer.show_sections(_tree.character_sections(), _record_title, source)
+	%SafeArea.scroll = %CharacterDrawer.drawer_scroll
+
+
+func _close_character_drawer(source: Control, stats: bool) -> void:
+	%SafeArea.scroll = _scroll
+	if not is_instance_valid(source):
+		var replacement := _tree.find_child("CharacterStats" if stats else "CharacterSections", true, false) as Control
+		if replacement != null:
+			replacement.grab_focus()
+
+
 func _record_level_changed(position: int, focus_index: int) -> void:
+	if _page in [Page.LANGUAGES_PAGE, Page.CREDITS]:
+		return
 	if not _tree.at_root():
 		_page = Page.DETAILS
-		_details_heading = _tree.current_title()
 	elif _page == Page.DETAILS:
 		_page = Page.RESULTS
 	else:
@@ -630,6 +683,37 @@ func _resolve_advancement_names(entries: Array) -> Dictionary:
 	return names
 
 
+func _resolve_equipment_previews(record: Dictionary) -> Dictionary:
+	var identifiers := PackedStringArray()
+	for key: String in [Equipment.EQUIPPED, Equipment.APPEARANCE]:
+		for slot: Dictionary in Equipment.slots(record, key):
+			var identifier := _census_identifier(Equipment.item(slot).get("id"))
+			if not identifier.is_empty() and identifier not in identifiers:
+				identifiers.append(identifier)
+	if identifiers.is_empty():
+		return {}
+	_census.service_id = _submitted.service_id
+	var result := await _census.query(CensusClient.EQ2, "item", [
+		["id", ",".join(identifiers)], ["c:show", "id,displayname,typeinfo.wieldstyle"], ["c:limit", str(identifiers.size())],
+	])
+	var names := {}
+	if result.ok and result.data.get("item_list") is Array:
+		for item: Variant in result.data.item_list:
+			if item is Dictionary and not _census_identifier(item.get("id")).is_empty():
+				names[_census_identifier(item.get("id"))] = item
+	return names
+
+
+func _resolve_equipment_item(identifier: String) -> Dictionary:
+	_census.service_id = _submitted.service_id
+	var result := await _census.lookup(CensusClient.EQ2, "item", identifier)
+	if result.ok and result.data.get("item_list") is Array:
+		for item: Variant in result.data.item_list:
+			if item is Dictionary and _census_identifier(item.get("id")) == identifier:
+				return item
+	return {}
+
+
 func _census_identifier(value: Variant) -> String:
 	if value is float and value == floorf(value) and absf(value) < 9007199254740992.0:
 		return str(int(value))
@@ -664,6 +748,9 @@ func _notification(what: int) -> void:
 
 
 func _navigate_back() -> bool:
+	if %CharacterDrawer.visible:
+		%CharacterDrawer.back()
+		return true
 	if _page == Page.LANGUAGES_PAGE:
 		_close_languages()
 		return true
@@ -915,11 +1002,17 @@ func _show_json_records(data: Variant) -> void:
 		_set_status("STATUS_EMPTY")
 		return
 	if data is CensusClient.Character:
-		_show_document(data.raw)
+		var eq2: bool = _submitted.get("namespace") == CensusClient.EQ2
+		_show_document(data.raw, "", false, eq2)
 		_offer_record_image(data.raw)
 		var name_text: String = str(data.name) if data.name != null else data.id
 		_record_title = name_text
-		_show_summary(tr("CHARACTER_LEVEL") % str(data.level) if data.level != null else "")
+		var profile: Variant = data.raw.get("type")
+		var adventure_class: Variant = profile.get("class") if profile is Dictionary and eq2 else null
+		var level := tr("CHARACTER_LEVEL") % str(data.level) if data.level != null else ""
+		if adventure_class is String and not adventure_class.is_empty():
+			level = adventure_class if level.is_empty() else "%s · %s" % [level, adventure_class]
+		_show_summary(level)
 		_update_result_title()
 		_set_status("STATUS_RECORD")
 		return
@@ -1076,10 +1169,10 @@ func _csv(value: String) -> Array[String]:
 	return entries
 
 
-func _show_document(data: Dictionary, list_key := "", unwrap := false) -> void:
+func _show_document(data: Dictionary, list_key := "", unwrap := false, profile := false) -> void:
 	_response = data
 	var eq2_character: bool = _game_for(_submitted.get("namespace", "")) == 0 and _submitted.get("collection") == "character"
-	_tree.show_document(data, eq2_character, list_key, unwrap)
+	_tree.show_document(data, eq2_character, list_key, unwrap, profile)
 	_copy_text = JSON.stringify(data, "\t", false)
 	_show_result_control(_tree)
 
@@ -1107,7 +1200,7 @@ func _show_request(result: Dictionary) -> void:
 
 func _update_result_title() -> void:
 	if _page == Page.DETAILS:
-		_result_title.text = _details_heading
+		_result_title.text = _tree.current_title()
 	elif not _record_title.is_empty():
 		_result_title.text = _record_title
 	else:

@@ -726,3 +726,27 @@ msgstr "ghotvam De' tu'lu'be'."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Censusvo' ghotvam De' SuqlaHbe'."
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "De' motlh"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "pIvghach 'aqroS"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "HoS 'aqroS"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "tuQlu'bogh"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Doch tuQbogh"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Daq"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "poS"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "nIH"

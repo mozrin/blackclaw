@@ -77,6 +77,15 @@ screens show the four cards in one row.
    show their exact Census key in a caption. Open an object to see its key
    among the data fields. Game names and copied Census data retain their
    source values.
+   A single EverQuest II character opens a profile with links to the Census
+   data available for that character. **Equipment** opens a four-column grid
+   with Primary and Secondary side by side. A two-handed weapon spans both slots.
+   Finger, wrist, and ear slots show the character’s left or right side.
+   The left drawer opens character sections. The right drawer shows character stats.
+   Switch between **Equipped** and **Appearance**, then tap an occupied slot
+   for the item’s details. On desktop, hover over a slot to see the item name.
+   Back returns to the same slot. The **Equipment** label stays next to the
+   character name as the grid scrolls. Open **Raw data** for the full record.
    In an EverQuest II character’s **Player-versus-player combat** section,
    **Last killer** opens the linked character when Census returns a record.
    An empty or unavailable reference stays on the PvP page with its status.

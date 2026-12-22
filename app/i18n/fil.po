@@ -726,3 +726,27 @@ msgstr "Mga warder"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Pag-unlad %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Hilaw na datos"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Pinakamataas na kalusugan"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Pinakamataas na lakas"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Suot"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Hitsura"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Puwesto"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Kaliwa"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Kanan"

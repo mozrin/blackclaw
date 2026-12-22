@@ -726,3 +726,27 @@ msgstr "Dahshaya wak na-shau."
 
 msgid "STATUS_LINKED_CHARACTER_FAILED"
 msgstr "Census na-shau tor dahshaya wak."
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Nam-tor data"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Kahs tel"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Svi'khart tel"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Kashkau"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Kashaya"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Dor"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Aitlu"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Dif"

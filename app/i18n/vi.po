@@ -726,3 +726,27 @@ msgstr "Thú hộ vệ"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Mục phát triển %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Dữ liệu thô"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Máu tối đa"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Năng lượng tối đa"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Đang trang bị"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Ngoại hình"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Ô trang bị"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Trái"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Phải"

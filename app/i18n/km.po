@@ -726,3 +726,27 @@ msgstr "សត្វអមការពារ"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "ការអភិវឌ្ឍ %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "ទិន្នន័យដើម"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "សុខភាពអតិបរមា"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "ថាមពលអតិបរមា"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "បានបំពាក់"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "រូបរាង"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "រន្ធឧបករណ៍"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "ឆ្វេង"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "ស្តាំ"

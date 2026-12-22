@@ -726,3 +726,27 @@ msgstr "Wächter"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "Fortschritt %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "Rohdaten"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "Maximale Gesundheit"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "Maximale Kraft"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "Ausgerüstet"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "Aussehen"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "Ausrüstungsplatz"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "Links"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "Rechts"

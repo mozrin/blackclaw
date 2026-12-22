@@ -726,3 +726,27 @@ msgstr "수호수"
 
 msgid "FIELD_ADVANCEMENT_ENTRY"
 msgstr "성장 항목 %s"
+
+msgid "CHARACTER_RAW_DATA"
+msgstr "원시 데이터"
+
+msgid "CHARACTER_MAX_HEALTH"
+msgstr "최대 생명력"
+
+msgid "CHARACTER_MAX_POWER"
+msgstr "최대 마력"
+
+msgid "EQUIPMENT_EQUIPPED"
+msgstr "장착 중"
+
+msgid "EQUIPMENT_APPEARANCE"
+msgstr "외형"
+
+msgid "EQUIPMENT_SLOT"
+msgstr "장착 칸"
+
+msgid "EQUIPMENT_LEFT"
+msgstr "왼쪽"
+
+msgid "EQUIPMENT_RIGHT"
+msgstr "오른쪽"
