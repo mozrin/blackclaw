@@ -4,7 +4,9 @@ extends VBoxContainer
 signal changed(scroll_position: int, focus_index: int)
 signal character_drawer_requested(stats: bool, source: Control)
 
+const BrowserTheme := preload("../browser_theme/browser_theme.gd")
 const Equipment := preload("../character_equipment/character_equipment.gd")
+const EquipmentGrid := preload("../character_equipment/equipment_grid.gd")
 const BATCH_SIZE := 48
 const PROFILE_FIELDS := [
 	Equipment.EQUIPPED, Equipment.APPEARANCE, "stats", "alternateadvancements", "pvp",
@@ -262,17 +264,7 @@ func _render_equipment(page: Dictionary) -> void:
 	if _character_profile and is_same(owner, _pages.front().value):
 		tabs.add_child(_drawer_button(false, true))
 	for key: String in [Equipment.EQUIPPED, Equipment.APPEARANCE]:
-		var tab := Button.new()
-		tab.name = "Equipped" if key == Equipment.EQUIPPED else "Appearance"
-		tab.text = tr("EQUIPMENT_EQUIPPED" if key == Equipment.EQUIPPED else "EQUIPMENT_APPEARANCE")
-		tab.custom_minimum_size.y = 48
-		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		tab.toggle_mode = true
-		tab.set_pressed_no_signal(key == page.equipment_key)
-		if tab.button_pressed:
-			tab.theme_type_variation = &"PrimaryAction"
-		tab.pressed.connect(_select_equipment_set.bind(key))
+		var tab := _equipment_tab(key, key == page.equipment_key)
 		tabs.add_child(tab)
 		_buttons[-2 if key == Equipment.EQUIPPED else -3] = tab
 	tabs.add_child(_drawer_button(true, true))
@@ -285,15 +277,8 @@ func _render_equipment(page: Dictionary) -> void:
 	var paired := hands.x >= 0 and hands.y >= 0
 	var joined := paired and _joined_hands(slots, hands, previews)
 	page.joined_hands = joined
-	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	var weapons: HBoxContainer
-	if paired:
-		weapons = HBoxContainer.new()
-		weapons.add_theme_constant_override("separation", 8)
-		add_child(weapons)
+	var grid := EquipmentGrid.new()
+	add_child(grid)
 	for index: int in slots.size():
 		if joined and index == hands.y:
 			continue
@@ -301,16 +286,38 @@ func _render_equipment(page: Dictionary) -> void:
 		var preview: Dictionary = previews.get(_value_text(Equipment.item(slot).get("id")), {})
 		var pair: Dictionary = slots[hands.y] if joined and index == hands.x else {}
 		var button := Equipment.tile(slot, preview, _open_equipment_item.bind(slot, index), pair)
-		if not pair.is_empty():
-			button.size_flags_stretch_ratio = 2.0
-		var weapon_slot: bool = slot.get("name") in ["primary", "secondary", "ranged", "ammo"]
-		var container: Container = weapons if paired and weapon_slot else grid
-		container.add_child(button)
+		grid.add_tile(button, not pair.is_empty())
 		_buttons[index] = button
-	if grid.get_child_count() > 0:
-		add_child(grid)
-	else:
-		grid.free()
+
+
+func _equipment_tab(key: String, selected: bool) -> Button:
+	var tab := Button.new()
+	tab.name = "Equipped" if key == Equipment.EQUIPPED else "Appearance"
+	tab.custom_minimum_size.y = 48
+	tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tab.toggle_mode = true
+	tab.set_pressed_no_signal(selected)
+	tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tab.pressed.connect(_select_equipment_set.bind(key))
+	var title := tr("EQUIPMENT_EQUIPPED" if key == Equipment.EQUIPPED else "EQUIPMENT_APPEARANCE")
+	tab.accessibility_name = title
+	var label := _label(title, &"Label")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 15)
+	if selected:
+		tab.theme_type_variation = &"PrimaryAction"
+		label.add_theme_color_override("font_color", BrowserTheme.INK)
+	tab.add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.offset_left = 4
+	label.offset_right = -4
+	label.offset_top = 4
+	label.offset_bottom = -4
+	label.minimum_size_changed.connect(func() -> void:
+		tab.custom_minimum_size.y = maxf(48.0, label.get_minimum_size().y + 8.0)
+	)
+	return tab
 
 
 func _drawer_button(stats: bool, compact: bool) -> Button:
@@ -318,7 +325,11 @@ func _drawer_button(stats: bool, compact: bool) -> Button:
 	button.name = "CharacterStats" if stats else "CharacterSections"
 	var title := tr("FIELD_STATS" if stats else "FIELD_PROFILE")
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	button.text = ("▥" if stats else "☰") if compact else title
+	if compact:
+		button.icon = BrowserTheme.drawer_icon(stats)
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	else:
+		button.text = title
 	button.accessibility_name = title
 	button.tooltip_text = title
 	button.custom_minimum_size = Vector2(44.0 if compact else 0.0, 48.0)

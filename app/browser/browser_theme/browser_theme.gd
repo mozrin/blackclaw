@@ -11,6 +11,23 @@ const THAI := preload("res://fonts/noto_sans_thai.ttf")
 const ARABIC := preload("res://fonts/noto_sans_arabic.ttf")
 
 
+static var _drawer_icons: Dictionary = {}
+
+
+static func drawer_icon(stats: bool) -> Texture2D:
+	if _drawer_icons.has(stats):
+		return _drawer_icons[stats]
+	var icon := Image.create_empty(20, 20, false, Image.FORMAT_RGBA8)
+	var marks := [Rect2i(2, 4, 16, 2), Rect2i(2, 9, 16, 2), Rect2i(2, 14, 16, 2)]
+	if stats:
+		marks = [Rect2i(2, 12, 4, 6), Rect2i(8, 7, 4, 11), Rect2i(14, 2, 4, 16)]
+	for mark: Rect2i in marks:
+		icon.fill_rect(mark, TEXT)
+	var texture := ImageTexture.create_from_image(icon)
+	_drawer_icons[stats] = texture
+	return texture
+
+
 static func create(accent: Color) -> Theme:
 	var result := Theme.new()
 	var font := FontVariation.new()

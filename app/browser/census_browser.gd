@@ -604,7 +604,7 @@ func _open_character_drawer(stats: bool, source: Control) -> void:
 		var attributes: Variant = record.get("stats")
 		%CharacterDrawer.show_stats(attributes if attributes is Dictionary else {}, source)
 	else:
-		%CharacterDrawer.show_sections(_tree.character_sections(), source)
+		%CharacterDrawer.show_sections(_tree.character_sections(), _record_title, source)
 	%SafeArea.scroll = %CharacterDrawer.drawer_scroll
 
 

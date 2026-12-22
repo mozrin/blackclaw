@@ -61,11 +61,11 @@ func _ready() -> void:
 	get_viewport().gui_focus_changed.connect(_keep_focus_inside)
 
 
-func show_sections(sections: Array[Dictionary], source: Control) -> void:
+func show_sections(sections: Array[Dictionary], character: String, source: Control) -> void:
 	for old: Node in _sections.get_children():
 		_sections.remove_child(old)
 		old.queue_free()
-	_heading.text = tr("FIELD_PROFILE")
+	_heading.text = character
 	_stats.hide()
 	_vitals.hide()
 	_sections.show()

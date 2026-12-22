@@ -4,8 +4,8 @@ extends RefCounted
 const EQUIPPED := "equipmentslot_list"
 const APPEARANCE := "appearanceslot_list"
 const SLOT_ORDER := [
-	"head", "chest", "shoulders", "forearms", "hands", "legs", "feet", "cloak",
-	"primary", "secondary", "ranged", "ammo", "neck", "ears", "ears2",
+	"primary", "secondary", "ranged", "ammo",
+	"head", "chest", "shoulders", "forearms", "hands", "legs", "feet", "cloak", "neck", "ears", "ears2",
 	"left_ring", "right_ring", "left_wrist", "right_wrist", "waist", "activate1", "activate2",
 ]
 
@@ -58,7 +58,6 @@ static func is_two_handed(record: Dictionary) -> bool:
 
 static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, paired_slot: Dictionary = {}) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size.y = 80
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.theme_type_variation = &"EquipmentTile"
 	var content := VBoxContainer.new()

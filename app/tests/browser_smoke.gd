@@ -344,6 +344,12 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	await tree.process_frame
 	if not heading.is_visible_in_tree() or heading.text != "EQUIPMENT" or viewport.is_ancestor_of(bar):
 		return "section label lives in the pinned character bar"
+	var appearance_tab: Button = results.get_child(0).get_node("Appearance")
+	var appearance_label: Label = appearance_tab.get_child(0)
+	if appearance_label.text != "Appearance" or appearance_label.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING:
+		return "the full Appearance tab label remains visible"
+	if appearance_label.get_line_count() != 1 or appearance_label.size.y > appearance_tab.size.y:
+		return "Appearance fits the tested viewport"
 	var drawer: Control = browser.get_node("%CharacterDrawer")
 	var sections: Button = results.get_child(0).get_node("CharacterSections")
 	var stats: Button = results.get_child(0).get_node("CharacterStats")
@@ -366,22 +372,28 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	back.pressed.emit()
 	if drawer.visible or not stats.has_focus() or browser.get_node("%SafeArea").scroll != viewport:
 		return "closing the right drawer restores grid scrolling and focus"
-	var grid := results.get_child(2) as GridContainer
-	if grid == null or grid.columns != 4:
-		return "equipment uses four columns"
-	var empty: Button = grid.get_child(0)
-	if empty.accessibility_name != "Head" or not empty.disabled:
-		return "an unoccupied slot is labeled and does not open item details"
 	var deadline := Time.get_ticks_msec() + 6000
-	var weapons: HBoxContainer = results.get_child(1)
-	while weapons.get_child_count() != 3 and Time.get_ticks_msec() < deadline:
+	var grid: Container = results.get_child(1)
+	while grid.get_child_count() != 7 and Time.get_ticks_msec() < deadline:
 		await tree.process_frame
-		weapons = results.get_child(1)
-	var primary: Button = weapons.get_child(0)
-	if weapons.get_child_count() != 3 or primary.accessibility_name != "Primary + Secondary":
+		grid = results.get_child(1)
+	var primary: Button = grid.get_child(0)
+	if grid.get_child_count() != 7 or primary.accessibility_name != "Primary + Secondary":
 		return "a confirmed two-handed weapon joins Primary and Secondary"
-	if primary.size_flags_stretch_ratio != 2.0 or not primary.tooltip_text.contains("Fixture Staff of Balance"):
-		return "the joined tile takes two positions and previews the weapon"
+	await tree.process_frame
+	var head: Button = grid.get_child(3)
+	var chest: Button = grid.get_child(4)
+	if head.accessibility_name != "Head" or not head.disabled:
+		return "an unoccupied slot is labeled and does not open item details"
+	if not primary.tooltip_text.contains("Fixture Staff of Balance"):
+		return "the joined tile previews the weapon"
+	if not is_equal_approx(primary.position.x, head.position.x) or not is_equal_approx(primary.get_rect().end.x, chest.get_rect().end.x):
+		return "the joined tile spans exactly the first two equipment columns"
+	for column in 2:
+		var above: Button = grid.get_child(1 + column)
+		var below: Button = grid.get_child(5 + column)
+		if not is_equal_approx(above.position.x, below.position.x) or not is_equal_approx(above.size.x, below.size.x):
+			return "ranged and ammo line up with the columns below"
 	primary.pressed.emit()
 	deadline = Time.get_ticks_msec() + 6000
 	while not _has_label(results, "130") and Time.get_ticks_msec() < deadline:
@@ -394,23 +406,28 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	var restored := browser.get_viewport().gui_get_focus_owner()
 	if not results.on_equipment_grid() or restored == null or restored.accessibility_name != "Primary + Secondary":
 		return "item Back restores the equipment slot and focus"
-	var unidentified: Button = results.get_child(2).get_child(1)
+	var unidentified: Button = results.get_child(1).get_child(6)
 	unidentified.pressed.emit()
 	if not _has_label(results, "9007199254740998"):
 		return "unavailable item details retain the exact ID from the character"
 	back.pressed.emit()
 	var appearance: Button = results.get_child(0).get_node("Appearance")
 	appearance.pressed.emit()
-	weapons = results.get_child(1)
-	if weapons.get_child_count() != 2 or results.get_child(2).get_child_count() != 1:
+	grid = results.get_child(1)
+	if grid.get_child_count() != 8:
 		return "appearance shows its separate slot list"
-	var main_hand := weapons.get_child(0) as Button
-	var off_hand := weapons.get_child(1) as Button
+	var main_hand := grid.get_child(0) as Button
+	var off_hand := grid.get_child(1) as Button
 	if main_hand.accessibility_name != "Primary" or off_hand.accessibility_name != "Secondary":
 		return "a one-handed weapon and its off-hand item have separate controls"
 	await tree.process_frame
 	if not is_equal_approx(main_hand.position.y, off_hand.position.y):
 		return "Primary and Secondary share one row"
+	for column in 4:
+		var above: Button = grid.get_child(column)
+		var below: Button = grid.get_child(4 + column)
+		if not is_equal_approx(above.position.x, below.position.x) or not is_equal_approx(above.size.x, below.size.x):
+			return "all four unmerged weapon positions line up with the next row"
 	browser._apply_locale(browser.LANGUAGES.keys().find("ar"))
 	browser._update_language_text()
 	if heading.text != browser.tr("FIELD_EQUIPMENT") or not bar.is_layout_rtl():
