@@ -344,6 +344,28 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	await tree.process_frame
 	if not heading.is_visible_in_tree() or heading.text != "EQUIPMENT" or viewport.is_ancestor_of(bar):
 		return "section label lives in the pinned character bar"
+	var drawer: Control = browser.get_node("%CharacterDrawer")
+	var sections: Button = results.get_child(0).get_node("CharacterSections")
+	var stats: Button = results.get_child(0).get_node("CharacterStats")
+	sections.pressed.emit()
+	if not drawer.visible or not _find_choice(drawer._sections, "Equipment"):
+		return "the left drawer exposes the character sections"
+	back.pressed.emit()
+	if drawer.visible or not sections.has_focus() or not results.on_equipment_grid():
+		return "Back closes the left drawer and restores focus on the grid"
+	stats.pressed.emit()
+	if not drawer.visible or not _has_label(drawer, "Health") or drawer._sections.visible:
+		return "the right drawer displays character stats"
+	if browser.get_node("%SafeArea").scroll != drawer.drawer_scroll:
+		return "touch scrolling is sent to the open drawer"
+	if not _open_field(drawer._stats, "Health") or not _has_label(drawer, "16729732890"):
+		return "stats drill-down stays inside the drawer"
+	back.pressed.emit()
+	if not drawer.visible or not drawer._stats.at_root():
+		return "Back unwinds the stat group before closing the right drawer"
+	back.pressed.emit()
+	if drawer.visible or not stats.has_focus() or browser.get_node("%SafeArea").scroll != viewport:
+		return "closing the right drawer restores grid scrolling and focus"
 	var grid := results.get_child(2) as GridContainer
 	if grid == null or grid.columns != 4:
 		return "equipment uses four columns"
@@ -364,7 +386,7 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	deadline = Time.get_ticks_msec() + 6000
 	while not _has_label(results, "130") and Time.get_ticks_msec() < deadline:
 		await tree.process_frame
-	if results.on_equipment_grid() or title.text != "Fixture Staff of Balance" or not _has_label(results, "130"):
+	if drawer.visible or results.on_equipment_grid() or title.text != "Fixture Staff of Balance" or not _has_label(results, "130"):
 		return "tap opens the equipment item's Census details"
 	back.pressed.emit()
 	await tree.process_frame
@@ -377,7 +399,7 @@ static func _exercise_equipment(browser: Control, results: VBoxContainer) -> Str
 	if not _has_label(results, "9007199254740998"):
 		return "unavailable item details retain the exact ID from the character"
 	back.pressed.emit()
-	var appearance: Button = results.get_child(0).get_child(1)
+	var appearance: Button = results.get_child(0).get_node("Appearance")
 	appearance.pressed.emit()
 	weapons = results.get_child(1)
 	if weapons.get_child_count() != 2 or results.get_child(2).get_child_count() != 1:

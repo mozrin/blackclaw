@@ -2,6 +2,7 @@ extends VBoxContainer
 ## One level of a response at a time, with a single page scroll and in-place navigation.
 
 signal changed(scroll_position: int, focus_index: int)
+signal character_drawer_requested(stats: bool, source: Control)
 
 const Equipment := preload("../character_equipment/character_equipment.gd")
 const BATCH_SIZE := 48
@@ -102,6 +103,30 @@ func in_equipment() -> bool:
 
 func equipment_owner() -> Dictionary:
 	return _pages.back().get("equipment_owner", {})
+
+
+func character_sections() -> Array[Dictionary]:
+	var sections: Array[Dictionary] = [{"key": "", "title": tr("FIELD_PROFILE")}]
+	for row: Dictionary in _profile_rows(_pages.front().value):
+		if row.get("key") != "stats":
+			sections.append({"key": row.get("key", "raw"), "title": _title(row)})
+	return sections
+
+
+func open_character_section(key: String) -> void:
+	if key == Equipment.EQUIPPED and on_equipment_grid() and _pages.back().equipment_key == key:
+		return
+	if not at_root():
+		var position: int = _pages[1].scroll
+		_pages.resize(1)
+		_render(position)
+	if key.is_empty():
+		return
+	for index: int in _rows.size():
+		var row: Dictionary = _rows[index]
+		if row.get("key", "raw") == key:
+			_open(row, index)
+			return
 
 
 func back() -> void:
@@ -210,12 +235,23 @@ func _render_profile(record: Dictionary) -> void:
 		add_child(vitals)
 	else:
 		vitals.free()
+	var drawers := HBoxContainer.new()
+	drawers.add_theme_constant_override("separation", 8)
+	drawers.add_child(_drawer_button(false, false))
+	drawers.add_child(_drawer_button(true, false))
+	add_child(drawers)
+	_rows = _profile_rows(record)
+
+
+func _profile_rows(record: Dictionary) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
 	var has_equipment := not Equipment.slots(record, Equipment.EQUIPPED).is_empty()
 	for key: String in PROFILE_FIELDS:
-		if (key == Equipment.APPEARANCE and has_equipment) or not _has_data(record.get(key)):
+		if key == "stats" or (key == Equipment.APPEARANCE and has_equipment) or not _has_data(record.get(key)):
 			continue
-		_rows.append(_describe(key, record[key], false, true))
-	_rows.append({"label": "CHARACTER_RAW_DATA", "value": record, "help": "", "raw": true})
+		rows.append(_describe(key, record[key], false, true))
+	rows.append({"label": "CHARACTER_RAW_DATA", "value": record, "help": "", "raw": true})
+	return rows
 
 
 func _render_equipment(page: Dictionary) -> void:
@@ -223,8 +259,11 @@ func _render_equipment(page: Dictionary) -> void:
 	tabs.add_theme_constant_override("separation", 8)
 	add_child(tabs)
 	var owner: Dictionary = page.equipment_owner
+	if _character_profile and is_same(owner, _pages.front().value):
+		tabs.add_child(_drawer_button(false, true))
 	for key: String in [Equipment.EQUIPPED, Equipment.APPEARANCE]:
 		var tab := Button.new()
+		tab.name = "Equipped" if key == Equipment.EQUIPPED else "Appearance"
 		tab.text = tr("EQUIPMENT_EQUIPPED" if key == Equipment.EQUIPPED else "EQUIPMENT_APPEARANCE")
 		tab.custom_minimum_size.y = 48
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -236,6 +275,7 @@ func _render_equipment(page: Dictionary) -> void:
 		tab.pressed.connect(_select_equipment_set.bind(key))
 		tabs.add_child(tab)
 		_buttons[-2 if key == Equipment.EQUIPPED else -3] = tab
+	tabs.add_child(_drawer_button(true, true))
 	var slots := Equipment.slots(owner, page.equipment_key)
 	if slots.is_empty():
 		add_child(_label(tr("NOTHING_LISTED"), "RecordHint"))
@@ -271,6 +311,22 @@ func _render_equipment(page: Dictionary) -> void:
 		add_child(grid)
 	else:
 		grid.free()
+
+
+func _drawer_button(stats: bool, compact: bool) -> Button:
+	var button := Button.new()
+	button.name = "CharacterStats" if stats else "CharacterSections"
+	var title := tr("FIELD_STATS" if stats else "FIELD_PROFILE")
+	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	button.text = ("▥" if stats else "☰") if compact else title
+	button.accessibility_name = title
+	button.tooltip_text = title
+	button.custom_minimum_size = Vector2(44.0 if compact else 0.0, 48.0)
+	button.size_flags_horizontal = Control.SIZE_FILL if compact else Control.SIZE_EXPAND_FILL
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.pressed.connect(func() -> void: character_drawer_requested.emit(stats, button))
+	return button
 
 
 func _joined_hands(slots: Array[Dictionary], hands: Vector2i, previews: Dictionary) -> bool:

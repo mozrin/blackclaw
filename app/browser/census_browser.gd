@@ -208,6 +208,9 @@ func _setup_controls() -> void:
 	%OpenRequest.pressed.connect(_open_request)
 	%PauseEvents.pressed.connect(_stream.stop)
 	_tree.changed.connect(_record_level_changed)
+	_tree.character_drawer_requested.connect(_open_character_drawer)
+	%CharacterDrawer.section_chosen.connect(_tree.open_character_section)
+	%CharacterDrawer.closed.connect(_close_character_drawer)
 	_tree.resolve_reference = _resolve_record_reference
 	_tree.resolve_advancement_names = _resolve_advancement_names
 	_tree.resolve_equipment_previews = _resolve_equipment_previews
@@ -595,6 +598,24 @@ func _close_request() -> void:
 	_scroll_to(_return_scroll, %OpenRequest)
 
 
+func _open_character_drawer(stats: bool, source: Control) -> void:
+	if stats:
+		var record: Dictionary = _tree.equipment_owner() if _tree.on_equipment_grid() else _response
+		var attributes: Variant = record.get("stats")
+		%CharacterDrawer.show_stats(attributes if attributes is Dictionary else {}, source)
+	else:
+		%CharacterDrawer.show_sections(_tree.character_sections(), source)
+	%SafeArea.scroll = %CharacterDrawer.drawer_scroll
+
+
+func _close_character_drawer(source: Control, stats: bool) -> void:
+	%SafeArea.scroll = _scroll
+	if not is_instance_valid(source):
+		var replacement := _tree.find_child("CharacterStats" if stats else "CharacterSections", true, false) as Control
+		if replacement != null:
+			replacement.grab_focus()
+
+
 func _record_level_changed(position: int, focus_index: int) -> void:
 	if _page in [Page.LANGUAGES_PAGE, Page.CREDITS]:
 		return
@@ -727,6 +748,9 @@ func _notification(what: int) -> void:
 
 
 func _navigate_back() -> bool:
+	if %CharacterDrawer.visible:
+		%CharacterDrawer.back()
+		return true
 	if _page == Page.LANGUAGES_PAGE:
 		_close_languages()
 		return true

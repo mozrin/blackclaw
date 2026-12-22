@@ -80,6 +80,7 @@ screens show the four cards in one row.
    A single EverQuest II character opens a profile with links to the Census
    data available for that character. **Equipment** opens a four-column grid
    with Primary and Secondary side by side. A two-handed weapon spans both slots.
+   The left drawer opens character sections. The right drawer shows character stats.
    Switch between **Equipped** and **Appearance**, then tap an occupied slot
    for the item’s details. On desktop, hover over a slot to see the item name.
    Back returns to the same slot. The **Equipment** label stays next to the

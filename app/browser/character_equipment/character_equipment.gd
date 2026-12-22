@@ -66,8 +66,8 @@ static func tile(slot: Dictionary, preview: Dictionary, activate: Callable, pair
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(content)
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	content.offset_left = 5
-	content.offset_right = -5
+	content.offset_left = 2
+	content.offset_right = -2
 	var occupied := not item(slot).is_empty()
 	content.add_child(_label("◆" if occupied else "◇", "EquipmentGlyph"))
 	content.add_child(_label(_tile_name(slot, paired_slot), "EquipmentSlot"))
@@ -105,7 +105,7 @@ static func _label(text: String, variation: StringName) -> Label:
 	label.text = text
 	label.text_direction = Control.TEXT_DIRECTION_AUTO
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 

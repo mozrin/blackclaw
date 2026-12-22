@@ -118,7 +118,7 @@ static func create(accent: Color) -> Theme:
 	result.set_stylebox("pressed", "EquipmentTile", _box(plum.lightened(0.12), brass))
 	result.set_stylebox("disabled", "EquipmentTile", _box(Color("#1b1c25"), OUTLINE))
 	_label(result, "EquipmentGlyph", 24, brass)
-	_label(result, "EquipmentSlot", 15, TEXT)
+	_label(result, "EquipmentSlot", 14, TEXT)
 	_label(result, "BrandText", 23, TEXT)
 	_label(result, "GameBarText", 14, accent.lightened(0.24))
 	_label(result, "SectionTitle", 23, TEXT)
